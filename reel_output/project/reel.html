@@ -1,0 +1,533 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Jakarta';src:url(PlusJakartaSans-normal.woff2) format('woff2');font-weight:200 800;font-style:normal}
+@font-face{font-family:'News';src:url(Newsreader-normal.woff2) format('woff2');font-weight:200 800;font-style:normal}
+@font-face{font-family:'News';src:url(Newsreader-italic.woff2) format('woff2');font-weight:200 800;font-style:italic}
+:root{--g:#0e4b38;--g2:#125641;--olive:#5f7f3a;--ink:#14241e;--cream:#fbfbfa;--mint:#10b981;--gold:#e5b83f;--red:#b91c1c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000;font-family:'Jakarta',sans-serif;-webkit-font-smoothing:antialiased}
+#vid{position:absolute;left:0;top:0;width:1080px;height:1920px;will-change:transform}
+#frame{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.layer{position:absolute;inset:0;pointer-events:none}
+#tint{background:linear-gradient(180deg,rgba(18,34,58,.55),rgba(18,34,58,.25));mix-blend-mode:multiply;opacity:0}
+#vignette{background:radial-gradient(ellipse 85% 70% at 50% 46%,rgba(0,0,0,0) 58%,rgba(10,20,16,.30) 100%)}
+#flash{background:#f4f8ff;opacity:0}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:.07;mix-blend-mode:overlay}
+#outro{opacity:0}
+
+/* ---------- glass card ---------- */
+.card{position:absolute;border-radius:40px;background:rgba(251,251,250,.78);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
+  border:1.5px solid rgba(255,255,255,.9);box-shadow:0 30px 70px rgba(14,75,56,.20),0 4px 14px rgba(14,75,56,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+.eyebrow{font-family:'Jakarta';font-weight:700;font-size:21px;letter-spacing:.22em;text-transform:uppercase;color:var(--olive)}
+.eyebrow .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--olive);margin-right:14px;vertical-align:2px}
+.ttl{font-family:'News';font-weight:500;color:var(--g);letter-spacing:-.01em}
+.ttl i{font-style:italic;color:var(--olive)}
+.pill{position:absolute;display:flex;align-items:center;gap:16px;border-radius:999px;padding:18px 34px 18px 20px;font-family:'Jakarta';font-weight:700;font-size:38px;color:var(--g);
+  background:rgba(251,251,250,.84);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1.5px solid rgba(255,255,255,.95);
+  box-shadow:0 22px 50px rgba(14,75,56,.18),0 3px 10px rgba(14,75,56,.10)}
+.ic{display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.ic svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- captions ---------- */
+#caps{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.grp{position:absolute;left:60px;width:960px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lead{font-family:'Jakarta';font-weight:700;font-size:50px;line-height:1.15;color:var(--ink);letter-spacing:-.01em;
+  text-shadow:0 0 22px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9),0 1px 1px rgba(255,255,255,.8);white-space:nowrap}
+.lead span{display:inline-block;margin:0 .13em}
+.hero{position:relative;display:inline-block;white-space:nowrap;line-height:1.02;margin-top:4px}
+.hero.serif{font-family:'News';font-style:italic;font-weight:600;font-size:124px;color:var(--g);letter-spacing:-.02em;
+  text-shadow:0 0 30px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}
+.hero.sans{font-family:'Jakarta';font-weight:800;font-size:104px;color:var(--g);letter-spacing:-.035em;
+  text-shadow:0 0 30px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}
+.hero.storm{font-family:'Jakarta';font-weight:800;font-size:108px;color:#1d3557;letter-spacing:-.035em;
+  text-shadow:0 0 30px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}
+.hero.alert{font-family:'Jakarta';font-weight:800;font-size:112px;color:var(--red);letter-spacing:-.035em;text-transform:uppercase;
+  text-shadow:0 0 30px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}
+.hero.pill{position:relative;font-family:'Jakarta';font-weight:800;font-size:70px;color:var(--cream);background:var(--g);border-radius:999px;padding:16px 46px 22px;letter-spacing:-.02em;
+  box-shadow:0 18px 40px rgba(14,75,56,.35);backdrop-filter:none;border:none;gap:0}
+.hero .part{display:inline-block}
+.hero svg.swoosh{position:absolute;left:4%;width:92%;bottom:-26px;height:34px;overflow:visible}
+.hero svg.strike{position:absolute;left:-3%;width:106%;top:46%;height:20px;overflow:visible}
+.tail{font-family:'Jakarta';font-weight:700;font-size:50px;color:var(--ink);margin-top:14px;white-space:nowrap;
+  text-shadow:0 0 22px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9)}
+.tail span{display:inline-block;margin:0 .13em}
+</style></head>
+<body>
+<div id="stage">
+  <div id="vid"><img id="frame"><svg id="ring" width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible"></svg></div>
+  <canvas id="rain" class="layer" width="1080" height="1920"></canvas>
+  <div id="tint" class="layer"></div>
+  <div id="vignette" class="layer"></div>
+  <div id="flash" class="layer"></div>
+  <div id="head" class="layer"></div>
+  <div id="caps"></div>
+  <div id="outro" class="layer"></div>
+  <canvas id="grain" width="540" height="960"></canvas>
+</div>
+<script>
+// ================= helpers =================
+const FPS = 30;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eOut5 = x => 1 - Math.pow(1 - x, 5);
+const eIn = x => x * x * x;
+const eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+// enter/exit envelope: returns {v (0..1 visibility), e (enter progress), x (exit progress)}
+function env(t, t0, t1, din = .32, dout = .22) { const e = eOut(prog(t, t0, t0 + din)); const x = prog(t, t1 - dout, t1); return { v: t < t0 || t > t1 ? 0 : e * (1 - eIn(x)), e, x, on: t >= t0 && t <= t1 }; }
+function setT(el, o) { // o: {x,y,s,r,o,b}
+  el.style.transform = `translate(${(o.x || 0).toFixed(2)}px,${(o.y || 0).toFixed(2)}px) scale(${(o.s ?? 1).toFixed(4)}) rotate(${(o.r || 0).toFixed(3)}deg)`;
+  el.style.opacity = (o.o ?? 1).toFixed(3);
+  el.style.filter = o.b > 0.05 ? `blur(${o.b.toFixed(2)}px)` : 'none';
+}
+const ICON = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  trend: '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  rain: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+  tractor: '<path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/><path d="M16 18h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573"/><path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246"/><path d="M4 11V4"/><path d="M7 15h.01"/><path d="M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  rupee: '<path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/>',
+  arrowR: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  arrowUR: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  sprout: '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+};
+const svgI = (name, size, sw = 1.8) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:${sw}">${ICON[name]}</svg>`;
+const STAR = 'M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z';
+const starSvg = (size, color) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="${STAR}" fill="${color}"/></svg>`;
+const swooshSvg = (color = '#e5b83f') => `<svg class="swoosh" viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M4 22 C 90 8, 250 6, 396 14" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M40 30 C 140 20, 260 20, 360 24" stroke="${color}" stroke-width="4" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity=".75"/></svg>`;
+
+// ================= VIDEO: framing, cuts, punch-ins =================
+const SEGS = [ // [start, end, cx, cy, s0, s1]
+  [0, 11.1, 577, 925, 1.00, 1.05],
+  [11.1, 17.47, 561, 975, 1.09, 1.13],
+  [17.47, 25.4, 519, 835, 1.03, 1.07],
+  [25.4, 32.47, 525, 835, 1.09, 1.13],
+  [32.47, 99, 545, 820, 1.03, 1.08],
+];
+const CUTS = [11.1, 17.47, 25.4, 32.47];
+const PUNCH = [[6.62, 7.15, .09], [9.62, 10.7, .07], [12.02, 12.68, .10], [23.52, 25.2, .06], [30.12, 32.35, .07], [39.66, 41.1, .07]];
+function videoXf(t) {
+  let seg = SEGS.find(s => t >= s[0] && t < s[1]) || SEGS[SEGS.length - 1];
+  const p = prog(t, seg[0], Math.min(seg[1], 42));
+  let s = lerp(seg[4], seg[5], eIO(p));
+  for (const [a, b, amt] of PUNCH) { const up = eOut(prog(t, a, a + .16)); const dn = eIO(prog(t, b, b + .3)); s += amt * up * (1 - dn); }
+  let blur = 0;
+  for (const c of CUTS) { if (t >= c && t < c + .24) { const k = 1 - eOut(prog(t, c, c + .24)); s += .07 * k; blur = Math.max(blur, 5 * k); } }
+  return { s, cx: seg[2], cy: seg[3], blur };
+}
+
+// ================= CAPTIONS =================
+// lead: [[word,t],...]  hero:{style, parts:[[text,t],...]}  tail: [[word,t]]
+const G = [
+  { t0: .85, t1: 2.42, lead: [['A', .88], ['farmer', 1.06], ['works', 1.45]], hero: { style: 'serif', parts: [['for months', 1.76]] } },
+  { t0: 2.42, t1: 3.95, lead: [['hard,', 2.46], ['just', 2.62], ['to', 2.76]], hero: { style: 'serif', parts: [['grow a crop', 3.02]] } },
+  { t0: 3.95, t1: 5.5, lead: [['but', 4.0], ['one', 4.4]], hero: { style: 'storm', parts: [['heavy rain', 4.72]] } },
+  { t0: 5.5, t1: 7.22, lead: [['and', 5.56], ['the', 5.66], ['entire', 5.76], ['crop', 5.95], ['is', 6.3]], hero: { style: 'alert', strike: true, parts: [['lost', 6.62]] } },
+  { t0: 7.45, t1: 9.55, lead: [['setting', 7.5], ['up', 7.68], ['a', 7.8]], hero: { style: 'serif', parts: [['greenhouse?', 7.94]] } },
+  { t0: 9.55, t1: 10.72, lead: [['means', 9.1 + .48], ['a', 9.6]], hero: { style: 'alert', parts: [['heavy cost', 9.66]] } },
+  { t0: 10.8, t1: 12.68, lead: [['for', 10.85], ['this', 11.2], ['exact', 11.5]], hero: { style: 'sans', parts: [['problem', 12.02]] } },
+  { t0: 12.68, t1: 13.55, lead: [['in', 12.7]], hero: { style: 'serif', parts: [['Hyderabad', 12.76]] } },
+  { t0: 13.55, t1: 14.8, lead: [], hero: { style: 'pill', parts: [['Kaushik', 13.6], [' & Sathya', 14.3]] } },
+  { t0: 14.8, t1: 17.35, lead: [['together', 14.84], ['built', 15.1], ['a', 15.3]], hero: { style: 'serif', parts: [['solution', 15.5]] } },
+  { t0: 17.5, t1: 18.7, lead: [['for', 17.55]], hero: { style: 'serif', parts: [['small farmers', 17.94]] } },
+  { t0: 18.7, t1: 20.3, lead: [['affordable', 18.74]], hero: { style: 'serif', parts: [['greenhouses', 19.3]] } },
+  { t0: 20.3, t1: 21.75, lead: [['farming', 20.36]], hero: { style: 'serif', parts: [['guidance', 20.92]] } },
+  { t0: 21.75, t1: 22.75, lead: [['finance', 21.8]], hero: { style: 'serif', parts: [['access', 22.22]] } },
+  { t0: 22.75, t1: 25.3, lead: [['all', 22.78], ['in', 22.95], ['one:', 23.1]], hero: { style: 'serif', big: true, parts: [['Kheyti', 23.52]] } },
+  { t0: 25.42, t1: 27.85, lead: [['giving', 25.45], ['farmers', 25.7], ['a', 26.1]], hero: { style: 'serif', parts: [['greenhouse system', 26.28]] } },
+  { t0: 27.85, t1: 30.05, lead: [['and', 27.88], ['in', 28.0]], hero: { style: 'pill', parts: [['FY25', 28.1]] } },
+  { t0: 30.05, t1: 32.4, lead: [], hero: { style: 'sans', parts: [['₹8 Crore', 30.12]] }, tail: [['revenue', 30.92], ['reported', 31.46]] },
+  { t0: 32.55, t1: 33.85, lead: [['in', 32.6], ['our', 32.8]], hero: { style: 'serif', parts: [['villages', 33.08]] } },
+  { t0: 33.85, t1: 36.0, lead: [['farmers', 33.9]], hero: { style: 'alert', parts: [['can\u2019t buy', 34.54]] }, tail: [['this', 35.0], ['equipment', 35.06]] },
+  { t0: 36.0, t1: 38.75, lead: [['if', 36.02], ['we', 36.2], ['offer', 36.4], ['it', 36.6], ['on', 36.82], ['a', 36.95]], hero: { style: 'serif', parts: [['rental model', 37.08]] } },
+  { t0: 38.75, t1: 41.15, lead: [['there', 38.82], ['too,', 39.0], ['it', 39.2], ['can', 39.3], ['be', 39.42], ['a', 39.52]], hero: { style: 'serif', parts: [['business', 39.66], ['opportunity', 39.92]], wrap: true } },
+];
+const CAP_Y = 1250; // top of caption block
+function buildCaps() {
+  const root = document.getElementById('caps');
+  for (const g of G) {
+    const el = $(`<div class="grp"></div>`); el.style.top = CAP_Y + 'px';
+    if (g.lead.length) { const l = $(`<div class="lead"></div>`); g.leadEls = g.lead.map(([w]) => { const s = document.createElement('span'); s.textContent = w; l.appendChild(s); return s; }); el.appendChild(l); }
+    const h = $(`<div class="hero ${g.hero.style}"></div>`);
+    if (g.hero.wrap) { h.style.whiteSpace = 'normal'; h.style.display = 'flex'; h.style.flexDirection = 'column'; h.style.alignItems = 'center'; }
+    g.partEls = g.hero.parts.map(([w]) => { const s = document.createElement('span'); s.className = 'part'; s.textContent = w; h.appendChild(s); return s; });
+    if (g.hero.style === 'serif') { h.insertAdjacentHTML('beforeend', swooshSvg()); }
+    if (g.hero.strike) { h.insertAdjacentHTML('beforeend', `<svg class="strike" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M2 12 L398 8" stroke="#b91c1c" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`); }
+    if (g.hero.big) { h.style.fontSize = '170px'; }
+    el.appendChild(h); g.heroEl = h;
+    if (g.tail) { const tl = $(`<div class="tail"></div>`); g.tailEls = g.tail.map(([w]) => { const s = document.createElement('span'); s.textContent = w; tl.appendChild(s); return s; }); el.appendChild(tl); }
+    root.appendChild(el); g.el = el;
+  }
+}
+function fitCaps() {
+  for (const g of G) {
+    const h = g.heroEl; const w = h.getBoundingClientRect().width; const max = 930;
+    if (w > max) { const fs = parseFloat(getComputedStyle(h).fontSize); h.style.fontSize = (fs * max / w).toFixed(1) + 'px'; }
+  }
+}
+function wordAnim(el, t, t0, dist = 26) { const p = eOut(prog(t, t0, t0 + .22)); setT(el, { y: (1 - p) * dist, o: p, b: (1 - p) * 8 }); }
+function updateCaps(t) {
+  for (const g of G) {
+    const on = t >= g.t0 - .02 && t <= g.t1 + .01;
+    g.el.style.display = on ? 'flex' : 'none'; if (!on) continue;
+    const ex = eIn(prog(t, g.t1 - .14, g.t1));
+    setT(g.el, { y: -ex * 30, o: 1 - ex, b: ex * 10 });
+    (g.leadEls || []).forEach((s, i) => wordAnim(s, t, g.lead[i][1]));
+    (g.tailEls || []).forEach((s, i) => wordAnim(s, t, g.tail[i][1]));
+    const ht0 = g.hero.parts[0][1];
+    g.partEls.forEach((s, i) => {
+      const t0 = g.hero.parts[i][1]; const p = prog(t, t0, t0 + .30);
+      if (g.hero.style === 'pill' && i > 0) { const q = eOut(p); setT(s, { x: (1 - q) * 30, o: q, b: (1 - q) * 8 }); return; }
+      const q = eBack(p); const qo = eOut(prog(t, t0, t0 + .16));
+      setT(s, { y: (1 - eOut(p)) * 40, s: lerp(1.35, 1, clamp(q, 0, 1.2)), o: qo, b: (1 - eOut(p)) * 14 });
+    });
+    if (g.hero.style === 'pill') { const p = eBack(prog(t, ht0 - .04, ht0 + .3)); g.heroEl.style.transform = `scale(${lerp(.6, 1, p).toFixed(4)})`; g.heroEl.style.opacity = eOut(prog(t, ht0 - .04, ht0 + .12)); }
+    if (g.hero.style === 'alert') { // shake on impact
+      const k = prog(t, ht0 + .05, ht0 + .5); const amp = (1 - k) * 9 * (k > 0 ? 1 : 0);
+      g.heroEl.style.transform = `translateX(${(Math.sin(t * 95) * amp).toFixed(2)}px) rotate(${(Math.sin(t * 70) * amp * .12).toFixed(2)}deg)`;
+    }
+    const sw = g.heroEl.querySelectorAll('svg.swoosh path');
+    sw.forEach((p, i) => p.setAttribute('stroke-dashoffset', (1 - eOut(prog(t, ht0 + .18 + i * .08, ht0 + .6 + i * .08))).toFixed(4)));
+    const st = g.heroEl.querySelector('svg.strike path');
+    if (st) st.setAttribute('stroke-dashoffset', (1 - eOut(prog(t, ht0 + .14, ht0 + .36))).toFixed(4));
+  }
+}
+
+// ================= HEADROOM SECTIONS =================
+const head = () => document.getElementById('head');
+const S = {};
+// ---- A: months of work -> heavy rain -> crop lost (0.85 - 7.25)
+function buildA() {
+  const c = $(`<div class="card" style="left:90px;top:200px;width:900px;padding:46px 54px 50px"></div>`);
+  c.innerHTML = `
+   <div class="eyebrow" id="aEb"><span class="dot"></span>months of hard work</div>
+   <div style="display:flex;align-items:center;gap:40px;margin-top:34px">
+     <div id="aIc" class="ic" style="width:150px;height:150px;background:#e2ece6;color:var(--g)">
+       <svg id="aPlant" width="96" height="96" viewBox="0 0 24 24" style="stroke-width:1.6;overflow:visible">
+         <path id="aSoil" d="M5 20.5h14" stroke-width="2"/>
+         <g id="aStemG"><path id="aStem" d="M12 20.5 C12 16, 11.4 13, 12 8.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+         <path id="aL1" d="M12 15 C9.2 15.4, 6.8 14, 6 10.8 C9 10.6, 11.2 12, 12 15Z" fill="#cfe3c4"/>
+         <path id="aL2" d="M12 12 C14.6 12.2, 17 10.8, 17.8 7.8 C14.8 7.6, 12.6 9, 12 12Z" fill="#cfe3c4"/>
+         <circle id="aBud" cx="12" cy="7" r="2.2" fill="#e5b83f" stroke="#c99a22"/></g>
+       </svg>
+     </div>
+     <div style="flex:1">
+       <div class="ttl" id="aTtl" style="font-size:60px;line-height:1.05">Growing the <i>crop</i></div>
+       <div style="position:relative;margin-top:26px;height:18px;border-radius:99px;background:#e2ece6;overflow:hidden">
+         <div id="aBar" style="position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#7fa35a,#0e4b38)"></div>
+       </div>
+       <div style="display:flex;justify-content:space-between;margin-top:14px;font-weight:600;font-size:22px;color:#6b7f74;letter-spacing:.02em"><span id="aS1">Sowing</span><span id="aS2">Growing</span><span id="aS3">Harvest</span></div>
+     </div>
+   </div>`;
+  const cloud = $(`<div class="ic" style="position:absolute;right:-26px;top:-38px;width:124px;height:124px;background:#1d3557;color:#fff;box-shadow:0 16px 40px rgba(29,53,87,.45)">${svgI('rain', 64, 2)}</div>`);
+  c.appendChild(cloud);
+  const stamp = $(`<div style="position:absolute;left:50%;top:50%;width:560px;margin-left:-280px;margin-top:-70px;height:140px;border:8px solid var(--red);border-radius:26px;color:var(--red);font-family:'Jakarta';font-weight:800;font-size:76px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;background:rgba(254,242,242,.92);box-shadow:0 20px 50px rgba(185,28,28,.25)">CROP LOST</div>`);
+  c.appendChild(stamp);
+  head().appendChild(c);
+  S.A = { c, cloud, stamp, bar: c.querySelector('#aBar'), ttl: c.querySelector('#aTtl'), eb: c.querySelector('#aEb'), stem: c.querySelector('#aStem'), l1: c.querySelector('#aL1'), l2: c.querySelector('#aL2'), bud: c.querySelector('#aBud'), stemG: c.querySelector('#aStemG'), ic: c.querySelector('#aIc'), labs: [c.querySelector('#aS1'), c.querySelector('#aS2'), c.querySelector('#aS3')] };
+}
+function updA(t) {
+  const A = S.A; const E = env(t, .85, 7.3, .5, .3); A.c.style.display = E.v > 0 ? 'block' : 'none'; if (!E.v) return;
+  setT(A.c, { y: (1 - E.e) * -60 - E.x * 40, s: lerp(.92, 1, E.e), o: E.v, b: (1 - E.e) * 14 + E.x * 10 });
+  const grow = eIO(prog(t, 1.3, 4.6)); const rain = prog(t, 4.72, 4.95); const drain = eIO(prog(t, 4.9, 6.75));
+  const fill = rain > 0 ? lerp(1, 0.04, drain) * Math.max(grow, .9) : grow;
+  A.bar.style.width = (fill * 100).toFixed(2) + '%';
+  A.bar.style.background = rain > 0 ? `linear-gradient(90deg,#ef4444,#b91c1c)` : 'linear-gradient(90deg,#7fa35a,#0e4b38)';
+  A.labs.forEach((l, i) => { const on = grow >= i * .5 - .001 && rain === 0; l.style.color = on ? '#0e4b38' : '#9aa8a0'; });
+  // plant growth
+  A.stem.setAttribute('stroke-dashoffset', (1 - eOut(prog(t, 1.4, 2.6))).toFixed(3));
+  const l1 = eBack(prog(t, 2.2, 2.6)), l2 = eBack(prog(t, 2.9, 3.3)), bud = eBack(prog(t, 3.5, 3.9));
+  A.l1.style.transformOrigin = '12px 15px'; A.l1.style.transform = `scale(${clamp(l1, 0, 1.3)})`;
+  A.l2.style.transformOrigin = '12px 12px'; A.l2.style.transform = `scale(${clamp(l2, 0, 1.3)})`;
+  A.bud.style.transformOrigin = '12px 7px'; A.bud.style.transform = `scale(${clamp(bud, 0, 1.3)})`;
+  const wilt = eOut(prog(t, 5.0, 6.6));
+  A.stemG.style.transformOrigin = '12px 20.5px'; A.stemG.style.transform = `rotate(${(-38 * wilt).toFixed(2)}deg) scaleY(${(1 - .25 * wilt).toFixed(3)})`;
+  A.ic.style.background = wilt > 0 ? `rgb(${lerp(226, 254, wilt)},${lerp(236, 226, wilt)},${lerp(230, 226, wilt)})` : '#e2ece6';
+  A.ic.style.color = wilt > .5 ? '#8a5a3b' : 'var(--g)';
+  if (t >= 4.72) { A.ttl.innerHTML = 'Then, <i style="color:#1d3557">heavy rain</i>'; A.eb.innerHTML = '<span class="dot" style="background:#1d3557"></span>one storm'; A.eb.style.color = '#1d3557'; }
+  else { A.ttl.innerHTML = 'Growing the <i>crop</i>'; A.eb.innerHTML = '<span class="dot"></span>months of hard work'; A.eb.style.color = ''; }
+  const cl = eBack(prog(t, 4.68, 5.0)); setT(A.cloud, { s: clamp(cl, 0, 1.3), o: prog(t, 4.68, 4.8), y: Math.sin(t * 6) * 4 * (t > 5 ? 1 : 0) });
+  const sp = prog(t, 6.62, 6.86); const sq = eOut(sp);
+  setT(A.stamp, { s: lerp(2.3, 1, sq), r: -7, o: eOut(prog(t, 6.62, 6.72)), b: (1 - sq) * 10 });
+  if (t >= 6.62 && t < 7.1) { const k = 1 - prog(t, 6.7, 7.1); A.c.style.transform += ` translateX(${(Math.sin(t * 90) * 12 * k).toFixed(2)}px)`; }
+}
+// ---- B: greenhouse = heavy cost (7.45 - 10.75)
+function buildB() {
+  const c = $(`<div class="card" style="left:90px;top:200px;width:900px;padding:46px 54px 50px"></div>`);
+  c.innerHTML = `
+   <div class="eyebrow"><span class="dot"></span>the protection</div>
+   <div style="display:flex;align-items:center;gap:40px;margin-top:30px">
+     <svg width="200" height="170" viewBox="0 0 200 170" style="flex:none;overflow:visible">
+       <path id="bGh" d="M14 160 V78 C14 30, 186 30, 186 78 V160 Z" fill="#e2ece6" stroke="#0e4b38" stroke-width="5" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+       <g id="bRibs" stroke="#0e4b38" stroke-width="3.5" fill="none" opacity="0">
+         <path d="M57 160 V58 C57 46, 66 40, 72 38"/><path d="M100 160 V36"/><path d="M143 160 V58 C143 46, 134 40, 128 38"/><path d="M14 104 H186"/></g>
+       <g id="bPlants" fill="#7fa35a" opacity="0"><path d="M36 160 c0-14 8-20 8-20 c0 0 8 6 8 20z"/><path d="M78 160 c0-14 8-20 8-20 c0 0 8 6 8 20z"/><path d="M120 160 c0-14 8-20 8-20 c0 0 8 6 8 20z"/><path d="M160 160 c0-14 8-20 8-20 c0 0 8 6 8 20z"/></g>
+       <path d="M4 162 H196" stroke="#0e4b38" stroke-width="5" stroke-linecap="round"/>
+     </svg>
+     <div style="flex:1">
+       <div class="ttl" style="font-size:60px;line-height:1.05">A <i>greenhouse</i></div>
+       <div style="display:flex;gap:12px;margin-top:26px" id="bCoins"></div>
+     </div>
+   </div>
+   <div id="bCost" style="position:absolute;right:46px;top:38px;padding:12px 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:30px;letter-spacing:.08em">HEAVY COST</div>`;
+  head().appendChild(c);
+  const coins = c.querySelector('#bCoins');
+  const cs = []; for (let i = 0; i < 5; i++) { const k = $(`<div class="ic" style="width:78px;height:78px;background:#fde68a;color:#7c5a06;border:3px solid #e5b83f">${svgI('rupee', 40, 2.4)}</div>`); coins.appendChild(k); cs.push(k); }
+  S.B = { c, coins: cs, gh: c.querySelector('#bGh'), ribs: c.querySelector('#bRibs'), plants: c.querySelector('#bPlants'), cost: c.querySelector('#bCost') };
+}
+function updB(t) {
+  const B = S.B; const E = env(t, 7.45, 10.75, .45, .25); B.c.style.display = E.v > 0 ? 'block' : 'none'; if (!E.v) return;
+  setT(B.c, { y: (1 - E.e) * 60 - E.x * 40, s: lerp(.92, 1, E.e), o: E.v, b: (1 - E.e) * 14 + E.x * 10 });
+  B.gh.setAttribute('stroke-dashoffset', (1 - eOut(prog(t, 7.6, 8.4))).toFixed(3));
+  B.ribs.setAttribute('opacity', eOut(prog(t, 8.1, 8.5)).toFixed(3));
+  B.plants.setAttribute('opacity', eOut(prog(t, 8.3, 8.7)).toFixed(3));
+  B.coins.forEach((k, i) => { const t0 = 8.6 + i * .2; const p = eBack(prog(t, t0, t0 + .28)); setT(k, { y: (1 - clamp(p)) * -40, s: clamp(p, 0, 1.25), o: prog(t, t0, t0 + .1) });
+    k.style.background = t >= 9.66 ? '#fee2e2' : '#fde68a'; k.style.color = t >= 9.66 ? '#b91c1c' : '#7c5a06'; k.style.borderColor = t >= 9.66 ? '#ef4444' : '#e5b83f'; });
+  const cp = eBack(prog(t, 9.66, 9.95)); setT(B.cost, { s: clamp(cp, 0, 1.3), r: -4, o: prog(t, 9.66, 9.75) });
+}
+// ---- C: Hyderabad + founders + solution (10.8 - 17.35)
+function buildC() {
+  const pin = $(`<div class="pill" style="left:0;top:210px"><div class="ic" style="width:68px;height:68px;background:var(--g);color:#fff">${svgI('pin', 38, 2.2)}</div><span>Hyderabad</span></div>`);
+  const k = $(`<div class="pill" style="left:0;top:380px;font-size:40px"><div class="ic" style="width:72px;height:72px;background:#f1dcd0;color:var(--g);font-family:'News';font-weight:600;font-size:40px">K</div><span>Kaushik</span></div>`);
+  const s = $(`<div class="pill" style="left:0;top:380px;font-size:40px"><div class="ic" style="width:72px;height:72px;background:#dfe6d2;color:var(--g);font-family:'News';font-weight:600;font-size:40px">S</div><span>Sathya</span></div>`);
+  const plus = $(`<div class="ic" style="position:absolute;left:0;top:383px;width:100px;height:100px;background:var(--g);color:#fff;box-shadow:0 14px 34px rgba(14,75,56,.35)"><div id="cPlus" style="position:absolute;font-family:'Jakarta';font-weight:700;font-size:58px;line-height:1">&amp;</div><div id="cBulb" style="position:absolute;display:flex">${svgI('bulb', 54, 2)}</div></div>`);
+  const glow = $(`<div style="position:absolute;left:0;top:333px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(229,184,63,.75),rgba(229,184,63,0) 70%)"></div>`);
+  const stars = [0, 1, 2].map(i => $(`<div style="position:absolute">${starSvg([44, 28, 34][i], ['#e5b83f', '#5f7f3a', '#e5b83f'][i])}</div>`));
+  [glow, pin, k, s, plus, ...stars].forEach(e => head().appendChild(e));
+  S.C = { pin, k, s, plus, glow, stars, plusTxt: plus.querySelector('#cPlus'), bulb: plus.querySelector('#cBulb') };
+}
+function layoutC() { // center pins horizontally once fonts are ready
+  const C = S.C; const w = C.pin.getBoundingClientRect().width; C.pin.style.left = (540 - w / 2) + 'px';
+  const kw = C.k.getBoundingClientRect().width, sw = C.s.getBoundingClientRect().width; const gap = 130; const total = kw + sw + gap; const x0 = 540 - total / 2;
+  C.k.style.left = x0 + 'px'; C.s.style.left = (x0 + kw + gap) + 'px'; C.plus.style.left = (x0 + kw + gap / 2 - 50) + 'px'; C.glow.style.left = (x0 + kw + gap / 2 - 100) + 'px';
+  const cx = x0 + kw + gap / 2; C.starPos = [[cx - 160, 300], [cx + 140, 316], [cx + 40, 520]];
+}
+function updC(t) {
+  const C = S.C; const on = t > 12.6 && t < 17.4;
+  [C.pin, C.k, C.s, C.plus, C.glow, ...C.stars].forEach(e => e.style.display = on ? '' : 'none'); if (!on) return;
+  const X = eIn(prog(t, 17.12, 17.38));
+  const pe = eBack(prog(t, 12.74, 13.1)); setT(C.pin, { y: (1 - clamp(pe)) * -90 - X * 40, s: clamp(lerp(.7, 1, pe), 0, 1.2), o: prog(t, 12.74, 12.86) * (1 - X), b: X * 10 });
+  const ke = eOut(prog(t, 13.6, 13.95)); setT(C.k, { x: (1 - ke) * -120, o: ke * (1 - X), b: (1 - ke) * 12 + X * 10, y: -X * 40 });
+  const se = eOut(prog(t, 14.3, 14.65)); setT(C.s, { x: (1 - se) * 120, o: se * (1 - X), b: (1 - se) * 12 + X * 10, y: -X * 40 });
+  const pl = eBack(prog(t, 14.25, 14.6)); setT(C.plus, { s: clamp(pl, 0, 1.3) * (1 + .06 * Math.sin(prog(t, 15.5, 15.9) * Math.PI)), o: prog(t, 14.25, 14.35) * (1 - X), y: -X * 40, b: X * 10 });
+  const sw = prog(t, 15.42, 15.7); C.plusTxt.style.opacity = 1 - sw; C.plusTxt.style.transform = `rotate(${sw * 90}deg) scale(${1 - .5 * sw})`;
+  C.bulb.style.opacity = sw; C.bulb.style.transform = `scale(${lerp(.4, 1, eBack(sw))})`;
+  C.plus.style.background = sw > .5 ? '#e5b83f' : 'var(--g)'; C.plus.style.color = sw > .5 ? '#0e4b38' : '#fff';
+  const gl = prog(t, 15.5, 15.9); setT(C.glow, { s: lerp(.4, 1.25, eOut(gl)) + Math.sin(t * 5) * .04, o: (gl > 0 ? .85 : 0) * (1 - X), y: -X * 40 });
+  C.stars.forEach((st, i) => { const t0 = 15.55 + i * .1; const p = eBack(prog(t, t0, t0 + .35)); const [x, y] = C.starPos[i];
+    setT(st, { x, y: y - X * 40, s: clamp(p, 0, 1.3) * (1 + .12 * Math.sin(t * 4 + i * 2)), r: t * 40 + i * 30, o: prog(t, t0, t0 + .12) * (1 - X) }); });
+}
+// ---- D: three pillars -> Kheyti (17.5 - 25.3)
+function buildD() {
+  const eb = $(`<div class="pill" style="left:0;top:180px;font-size:30px;padding:14px 30px 14px 16px;letter-spacing:.14em;font-weight:800"><div class="ic" style="width:54px;height:54px;background:#e2ece6;color:var(--g)">${svgI('users', 30, 2)}</div><span>FOR SMALL FARMERS</span></div>`);
+  head().appendChild(eb);
+  const items = [['Affordable greenhouses', 18.74], ['Farming guidance', 20.36], ['Finance access', 21.8]];
+  const rows = items.map(([txt, t0], i) => {
+    const r = $(`<div class="pill" style="left:150px;top:${300 + i * 118}px;width:780px;font-size:42px;padding:16px 30px 16px 18px"><div class="ic" style="width:70px;height:70px;background:var(--g);color:#fff"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M20 6 9 17l-5-5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><span>${txt}</span><div style="margin-left:auto;color:var(--olive);font-family:'News';font-style:italic;font-weight:500;font-size:34px">0${i + 1}</div></div>`);
+    head().appendChild(r); return { r, t0, chk: r.querySelector('path') };
+  });
+  const word = $(`<div style="position:absolute;left:0;top:250px;width:1080px;text-align:center"></div>`);
+  word.innerHTML = `<div style="display:inline-block;position:relative;padding:20px 80px 34px;border-radius:44px;background:rgba(251,251,250,.80);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:1.5px solid #fff;box-shadow:0 30px 70px rgba(14,75,56,.22)">
+    <div class="eyebrow" style="font-size:22px;margin-top:10px"><span class="dot"></span>built in hyderabad</div>
+    <div id="dWord" style="font-family:'News';font-style:italic;font-weight:600;font-size:200px;line-height:1;color:var(--g);letter-spacing:-.03em;margin-top:6px"></div>
+    <div id="dS1" style="position:absolute;right:26px;top:22px">${starSvg(46, '#e5b83f')}</div><div id="dS2" style="position:absolute;left:30px;bottom:30px">${starSvg(30, '#5f7f3a')}</div></div>`;
+  head().appendChild(word);
+  const wEl = word.querySelector('#dWord'); const letters = 'Kheyti'.split('').map(ch => { const s = document.createElement('span'); s.textContent = ch; s.style.display = 'inline-block'; wEl.appendChild(s); return s; });
+  S.D = { eb, rows, word, letters, s1: word.querySelector('#dS1'), s2: word.querySelector('#dS2') };
+}
+function layoutD() { const w = S.D.eb.getBoundingClientRect().width; S.D.eb.style.left = (540 - w / 2) + 'px'; S.D.rows.forEach(o => o.r.style.left = (540 - 390) + 'px'); }
+function updD(t) {
+  const D = S.D; const on = t > 17.5 && t < 25.35; [D.eb, D.word, ...D.rows.map(o => o.r)].forEach(e => e.style.display = on ? '' : 'none'); if (!on) return;
+  const X = eIn(prog(t, 25.05, 25.33));
+  const ee = eOut(prog(t, 17.6, 18.0)); const ebHide = eIO(prog(t, 23.2, 23.5));
+  setT(D.eb, { y: (1 - ee) * -40 - X * 30, o: ee * (1 - ebHide), b: (1 - ee) * 10 + ebHide * 6 });
+  const collapse = eIO(prog(t, 22.9, 23.45));
+  D.rows.forEach((o, i) => { const p = eOut(prog(t, o.t0, o.t0 + .38));
+    setT(o.r, { x: (1 - p) * (i % 2 ? 160 : -160), y: collapse * (-(i - 1) * 118) - collapse * 30, s: lerp(1, .8, collapse), o: p * (1 - collapse), b: (1 - p) * 14 + collapse * 12 });
+    o.chk.setAttribute('stroke-dashoffset', (1 - eOut(prog(t, o.t0 + .2, o.t0 + .5))).toFixed(3)); });
+  const we = prog(t, 23.45, 23.8); D.word.style.display = t > 23.4 ? '' : 'none';
+  setT(D.word, { s: lerp(.85, 1, eBack(we)), o: eOut(we) * (1 - X), b: (1 - eOut(we)) * 16 + X * 12, y: -X * 40 });
+  D.letters.forEach((l, i) => { const t0 = 23.52 + i * .06; const p = prog(t, t0, t0 + .3); setT(l, { y: (1 - eOut(p)) * 60, o: eOut(p), b: (1 - eOut(p)) * 10, s: lerp(1.2, 1, eOut(p)) }); });
+  [D.s1, D.s2].forEach((s, i) => { const p = eBack(prog(t, 23.9 + i * .12, 24.25 + i * .12)); s.style.transform = `scale(${clamp(p, 0, 1.3) * (1 + .12 * Math.sin(t * 4 + i))}) rotate(${t * 45}deg)`; });
+}
+// ---- E: greenhouse systems -> FY25 -> ₹8 Crore (25.42 - 32.4)
+function buildE() {
+  const c = $(`<div class="card" style="left:90px;top:200px;width:900px;height:390px;padding:44px 54px"></div>`);
+  c.innerHTML = `
+   <div id="eP1">
+     <div class="eyebrow"><span class="dot"></span>delivered to farmers</div>
+     <div style="display:flex;align-items:center;justify-content:center;gap:34px;margin-top:40px">
+       <div class="ic" style="width:150px;height:150px;background:#e2ece6;color:var(--g)"><svg width="96" height="82" viewBox="0 0 200 170" style="overflow:visible"><path d="M14 160 V78 C14 30, 186 30, 186 78 V160 Z" fill="#cfe3c4" stroke="#0e4b38" stroke-width="10" stroke-linejoin="round"/><path d="M100 160 V36 M14 104 H186" stroke="#0e4b38" stroke-width="8"/></svg></div>
+       <svg id="eArr" width="180" height="30" viewBox="0 0 180 30" style="overflow:visible"><path d="M4 15 H170" stroke="#5f7f3a" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M156 4 L172 15 L156 26" stroke="#5f7f3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+       <div class="ic" style="width:150px;height:150px;background:#f1dcd0;color:var(--g)">${svgI('users', 80, 1.7)}</div>
+     </div>
+   </div>
+   <div id="eP2" style="position:absolute;inset:44px 54px">
+     <div style="display:flex;justify-content:space-between;align-items:center"><div class="eyebrow"><span class="dot"></span>revenue reported</div>
+       <div id="eFy" style="padding:10px 24px;border-radius:999px;background:var(--g);color:#fff;font-weight:800;font-size:30px;letter-spacing:.06em">FY25</div></div>
+     <div style="display:flex;align-items:flex-end;gap:26px;margin-top:22px">
+       <div id="eNum" style="font-family:'News';font-weight:600;font-size:190px;line-height:.9;color:var(--g);letter-spacing:-.03em;font-variant-numeric:tabular-nums">₹0</div>
+       <div style="padding-bottom:18px"><div style="font-family:'News';font-style:italic;font-weight:500;font-size:74px;color:var(--olive);line-height:1">Crore</div></div>
+       <div id="eUp" class="ic" style="margin-left:auto;margin-bottom:24px;width:104px;height:104px;background:#d1fae5;color:#047857">${svgI('trend', 58, 2.4)}</div>
+     </div>
+   </div>`;
+  head().appendChild(c);
+  S.E = { c, p1: c.querySelector('#eP1'), p2: c.querySelector('#eP2'), num: c.querySelector('#eNum'), up: c.querySelector('#eUp'), fy: c.querySelector('#eFy'), arr: c.querySelector('#eArr path') };
+}
+function updE(t) {
+  const E = S.E; const V = env(t, 25.42, 32.42, .45, .28); E.c.style.display = V.v > 0 ? 'block' : 'none'; if (!V.v) return;
+  setT(E.c, { y: (1 - V.e) * -60 - V.x * 40, s: lerp(.92, 1, V.e), o: V.v, b: (1 - V.e) * 14 + V.x * 10 });
+  const sw = eIO(prog(t, 27.75, 28.15));
+  setT(E.p1, { y: -sw * 40, o: 1 - sw, b: sw * 10 }); setT(E.p2, { y: (1 - sw) * 40, o: sw, b: (1 - sw) * 10 });
+  E.arr.setAttribute('stroke-dashoffset', (-t * 40).toFixed(1));
+  const n = eOut5(prog(t, 30.12, 30.95)); E.num.textContent = '₹' + Math.max(1, Math.round(n * 8));
+  const rv = eOut(prog(t, 30.05, 30.3)); setT(E.num.parentElement, { y: (1 - rv) * 40, o: rv, b: (1 - rv) * 12 });
+  const pop = Math.sin(prog(t, 30.9, 31.2) * Math.PI); E.num.style.transform = `scale(${1 + pop * .08})`; E.num.style.transformOrigin = 'left bottom';
+  const up = eBack(prog(t, 30.95, 31.3)); setT(E.up, { s: clamp(up, 0, 1.3), o: prog(t, 30.95, 31.05) });
+  const fy = eBack(prog(t, 28.1, 28.4)); setT(E.fy, { s: clamp(fy, 0, 1.3), o: prog(t, 28.1, 28.2) });
+}
+// ---- F: villages -> equipment -> rental model -> opportunity (32.55 - 41.15)
+function buildF() {
+  const root = $(`<div style="position:absolute;left:0;top:0;width:1080px;height:760px"></div>`);
+  const nodes = [
+    { x: 160, y: 330, icon: 'home', label: 'Villages', t0: 33.08, bg: '#f1dcd0' },
+    { x: 400, y: 450, icon: 'tractor', label: 'Equipment', t0: 35.06, bg: '#fde68a' },
+    { x: 660, y: 330, icon: 'repeat', label: 'Rental model', t0: 37.08, bg: '#dfe6d2' },
+    { x: 905, y: 430, icon: 'trend', label: 'Opportunity', t0: 39.66, bg: '#0e4b38', fg: '#fff', big: true },
+  ];
+  const pathD = `M160 330 C 260 330, 300 450, 400 450 S 560 330, 660 330 S 820 430, 905 430`;
+  root.innerHTML = `<svg width="1080" height="760" style="position:absolute;left:0;top:0;overflow:visible">
+     <defs><mask id="fMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="760"><path id="fMp" d="${pathD}" stroke="#fff" stroke-width="30" fill="none"/></mask></defs>
+     <path d="${pathD}" stroke="rgba(14,75,56,.22)" stroke-width="7" fill="none" stroke-dasharray="0.1 20" stroke-linecap="round"/>
+     <path id="fPath" d="${pathD}" stroke="#0e4b38" stroke-width="9" fill="none" stroke-dasharray="0.1 20" stroke-linecap="round" mask="url(#fMask)"/></svg>`;
+  nodes.forEach(n => {
+    const sz = n.big ? 168 : 138;
+    n.el = $(`<div style="position:absolute;left:${n.x - sz / 2}px;top:${n.y - sz / 2}px;width:${sz}px;display:flex;flex-direction:column;align-items:center">
+      <div class="ic" style="width:${sz}px;height:${sz}px;background:${n.bg};color:${n.fg || 'var(--g)'};border:5px solid #fff;box-shadow:0 20px 44px rgba(14,75,56,.25)">${svgI(n.icon, n.big ? 80 : 64, n.big ? 2.2 : 1.8)}</div>
+      <div style="margin-top:16px;padding:8px 22px;border-radius:999px;background:rgba(251,251,250,.9);box-shadow:0 8px 22px rgba(14,75,56,.14);font-weight:800;font-size:30px;color:var(--g);white-space:nowrap">${n.label}</div></div>`);
+    root.appendChild(n.el);
+  });
+  const badge = $(`<div style="position:absolute;left:${400 + 40}px;top:${450 - 110}px;display:flex;align-items:center;gap:8px;padding:8px 18px 8px 10px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:26px;box-shadow:0 10px 26px rgba(185,28,28,.35)"><span class="ic" style="width:34px;height:34px;background:rgba(255,255,255,.2)">${svgI('x', 22, 3)}</span><span id="fBadgeT">Can\u2019t buy</span></div>`);
+  root.appendChild(badge);
+  const halo = $(`<div style="position:absolute;left:${905 - 170}px;top:${430 - 170}px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(229,184,63,.7),rgba(229,184,63,0) 68%)"></div>`);
+  root.insertBefore(halo, root.children[1]);
+  const stars = [[800, 270, 40], [1010, 330, 26], [990, 560, 32]].map(([x, y, s]) => { const e = $(`<div style="position:absolute;left:${x}px;top:${y}px">${starSvg(s, '#e5b83f')}</div>`); root.appendChild(e); return e; });
+  head().appendChild(root);
+  const path = root.querySelector('#fMp'); const len = path.getTotalLength(); path.setAttribute('stroke-dasharray', `0 ${len + 10}`);
+  S.F = { root, nodes, path, len, badge, badgeT: badge.querySelector('#fBadgeT'), halo, stars };
+}
+function updF(t) {
+  const F = S.F; const on = t > 32.5 && t < 41.3; F.root.style.display = on ? '' : 'none'; if (!on) return;
+  const X = eIn(prog(t, 40.95, 41.3)); setT(F.root, { o: 1 - X, b: X * 12, y: -X * 40 });
+  // reveal dotted path up to the latest node (via clip with dashoffset trick: use mask by drawing a solid overlay length)
+  const marks = [[33.08, 0], [35.06, .34], [37.08, .66], [39.66, 1]];
+  let f = 0; for (let i = 0; i < marks.length; i++) { const [tt, v] = marks[i]; if (t >= tt) { const nx = marks[i + 1]; f = nx ? lerp(v, nx[1], eIO(prog(t, tt + .2, Math.min(nx[0], tt + 1.4)))) : v; } }
+  F.path.setAttribute('stroke-dasharray', `${(f * F.len).toFixed(1)} ${(F.len + 10).toFixed(1)}`);
+  F.nodes.forEach((n, i) => { const p = eBack(prog(t, n.t0, n.t0 + .4)); setT(n.el, { s: clamp(lerp(.3, 1, p), 0, 1.25) * (n.big && t > 39.9 ? 1 + .03 * Math.sin((t - 39.9) * 6) : 1), o: prog(t, n.t0, n.t0 + .12), y: (1 - clamp(p)) * 30 }); });
+  const bp = eBack(prog(t, 34.54, 34.85)); setT(F.badge, { s: clamp(bp, 0, 1.3), o: prog(t, 34.54, 34.62), r: -4 });
+  if (t >= 37.08) { const k = eOut(prog(t, 37.08, 37.35)); F.badge.style.background = '#047857'; F.badgeT.textContent = 'Rent it'; F.badge.querySelector('.ic').innerHTML = svgI('check', 22, 3); F.badge.style.transform += ` scale(${1 + .15 * Math.sin(k * Math.PI)})`; }
+  else { F.badge.style.background = 'var(--red)'; F.badgeT.textContent = 'Can\u2019t buy'; F.badge.querySelector('.ic').innerHTML = svgI('x', 22, 3); }
+  const hp = prog(t, 39.66, 40.1); setT(F.halo, { s: lerp(.3, 1, eOut(hp)) + .05 * Math.sin(t * 5), o: hp > 0 ? .9 : 0 });
+  F.stars.forEach((s, i) => { const t0 = 39.8 + i * .1; const p = eBack(prog(t, t0, t0 + .35)); setT(s, { s: clamp(p, 0, 1.3) * (1 + .15 * Math.sin(t * 4 + i * 2)), r: t * 50 + i * 40, o: prog(t, t0, t0 + .1) }); });
+}
+// ---- face ring on "problem"
+function buildRing() { document.getElementById('ring').innerHTML = `<circle id="rc" cx="561" cy="960" r="250" fill="none" stroke="#fff" stroke-width="5" opacity="0"/><circle id="rc2" cx="561" cy="960" r="268" fill="none" stroke="#e5b83f" stroke-width="3" stroke-dasharray="4 12" opacity="0"/>`; }
+function updRing(t) {
+  const a = document.getElementById('rc'), b = document.getElementById('rc2');
+  const p = prog(t, 12.0, 12.3), x = prog(t, 12.5, 12.68), o = eOut(p) * (1 - x);
+  a.setAttribute('opacity', (o * .95).toFixed(3)); b.setAttribute('opacity', (o * .9).toFixed(3));
+  a.setAttribute('r', (lerp(330, 250, eOut(p))).toFixed(1)); b.setAttribute('r', (lerp(360, 268, eOut(p))).toFixed(1));
+  b.style.transformOrigin = '561px 960px'; b.style.transform = `rotate(${t * 60}deg)`;
+  a.style.filter = 'drop-shadow(0 0 12px rgba(255,255,255,.9))';
+}
+// ---- OUTRO (Taara ERP end card)
+const OUT0 = 41.25, OUT_END = 44.4;
+function buildOutro() {
+  const o = document.getElementById('outro');
+  o.innerHTML = `<div id="oBg" style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 45%,#fbfbfa 0%,#f2f7f4 60%,#e2ece6 100%)"></div>
+   <div id="oCard" style="position:absolute;left:90px;top:560px;width:900px;padding:70px 60px 64px;border-radius:48px;background:#fbfbfa;box-shadow:0 40px 90px rgba(14,75,56,.22),0 4px 14px rgba(14,75,56,.08);text-align:center;border:1.5px solid #fff">
+     <img id="oLogo" src="logo.png" style="width:720px;height:auto;display:block;margin:0 auto">
+     <div id="oTag" style="margin-top:34px;font-family:'News';font-weight:500;font-size:62px;line-height:1.05;color:#14241e;letter-spacing:-.01em">Your school.<br>One <i style="color:#5f7f3a">connected</i> ERP.</div>
+     <svg id="oSw" width="520" height="34" viewBox="0 0 400 34" preserveAspectRatio="none" style="display:block;margin:28px auto 0;overflow:visible"><path d="M4 22 C 90 8, 250 6, 396 14" stroke="#e5b83f" stroke-width="6" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+     <div id="oUrl" style="margin-top:30px;display:inline-flex;align-items:center;gap:14px;padding:20px 40px;border-radius:999px;background:#0e4b38;color:#fbfbfa;font-weight:700;font-size:40px;letter-spacing:.01em">taaraerp.com <span style="display:flex">${svgI('arrowUR', 34, 2.4)}</span></div>
+   </div>
+   <div id="oS1" style="position:absolute;left:150px;top:560px">${starSvg(56, '#e5b83f')}</div>
+   <div id="oS2" style="position:absolute;left:880px;top:1250px">${starSvg(44, '#5f7f3a')}</div>
+   <div id="oS3" style="position:absolute;left:930px;top:600px">${starSvg(28, '#5f7f3a')}</div>`;
+  S.O = { tag: o.querySelector('#oTag'), o, bg: o.querySelector('#oBg'), card: o.querySelector('#oCard'), logo: o.querySelector('#oLogo'), sw: o.querySelector('#oSw path'), url: o.querySelector('#oUrl'), stars: ['#oS1', '#oS2', '#oS3'].map(s => o.querySelector(s)) };
+}
+function updOutro(t) {
+  const O = S.O; const p = prog(t, OUT0, OUT0 + .55); O.o.style.opacity = eOut(p); O.o.style.display = p > 0 ? '' : 'none'; if (!p) return;
+  const c = prog(t, OUT0 + .2, OUT0 + .75); setT(O.card, { y: (1 - eOut(c)) * 80, s: lerp(.9, 1, eBack(c)), o: eOut(c), b: (1 - eOut(c)) * 16 });
+  O.sw.setAttribute('stroke-dashoffset', (1 - eOut(prog(t, OUT0 + .7, OUT0 + 1.2))).toFixed(3));
+  const tg = eOut(prog(t, OUT0 + .55, OUT0 + .95)); setT(O.tag, { y: (1 - tg) * 30, o: tg, b: (1 - tg) * 10 });
+  const u = eBack(prog(t, OUT0 + .85, OUT0 + 1.2)); setT(O.url, { s: clamp(u, 0, 1.2), o: prog(t, OUT0 + .85, OUT0 + .95) });
+  O.stars.forEach((s, i) => { const t0 = OUT0 + .9 + i * .12; const q = eBack(prog(t, t0, t0 + .4)); s.style.transform = `scale(${clamp(q, 0, 1.3) * (1 + .12 * Math.sin(t * 3.5 + i * 2))}) rotate(${t * 35 + i * 30}deg)`; s.style.opacity = prog(t, t0, t0 + .1); });
+  const lz = 1 + .025 * prog(t, OUT0 + .5, OUT_END); O.logo.style.transform = `scale(${lz})`;
+}
+// ================= RAIN + LIGHTNING =================
+function updRain(t, f) {
+  const cv = document.getElementById('rain'); const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, 1080, 1920);
+  const I = eOut(prog(t, 4.62, 4.95)) * (1 - eIO(prog(t, 6.95, 7.4)));
+  document.getElementById('tint').style.opacity = (I * .38).toFixed(3);
+  const fl = Math.max(.75 * (1 - eOut(prog(t, 4.72, 4.98))) * (t >= 4.72 ? 1 : 0), .45 * (1 - eOut(prog(t, 5.08, 5.3))) * (t >= 5.08 ? 1 : 0), .3 * (1 - eOut(prog(t, 6.62, 6.8))) * (t >= 6.62 ? 1 : 0));
+  document.getElementById('flash').style.opacity = fl.toFixed(3);
+  if (I <= 0) return;
+  const r = rng(f * 7919 + 13); ctx.lineCap = 'round';
+  for (let i = 0; i < 260; i++) {
+    const x = r() * 1240 - 80, y = r() * 2000 - 60, L = 50 + r() * 90, w = 1.2 + r() * 2.2, a = (.18 + r() * .35) * I;
+    ctx.strokeStyle = `rgba(225,236,255,${a.toFixed(3)})`; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - L * .22, y + L); ctx.stroke();
+  }
+  // a few close, blurred drops
+  ctx.filter = 'blur(3px)';
+  for (let i = 0; i < 16; i++) { const x = r() * 1080, y = r() * 1920, L = 160 + r() * 140; ctx.strokeStyle = `rgba(235,242,255,${(.22 * I).toFixed(3)})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - L * .22, y + L); ctx.stroke(); }
+  ctx.filter = 'none';
+}
+// ================= GRAIN =================
+let gctx, gimg;
+function updGrain(f) {
+  if (!gctx) { gctx = document.getElementById('grain').getContext('2d'); gimg = gctx.createImageData(540, 960); }
+  const r = rng(f * 104729 + 7); const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = 128 + (r() - .5) * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  gctx.putImageData(gimg, 0, 0);
+}
+// ================= MAIN =================
+const vid = document.getElementById('vid'), img = document.getElementById('frame');
+function update(t, f) {
+  const V = videoXf(t);
+  vid.style.transformOrigin = `${V.cx}px ${V.cy}px`;
+  vid.style.transform = `scale(${V.s.toFixed(5)})`;
+  const ob = t > OUT0 ? eOut(prog(t, OUT0, OUT0 + .6)) * 18 : 0;
+  vid.style.filter = `contrast(1.05) saturate(1.06)` + ((V.blur + ob) > .05 ? ` blur(${(V.blur + ob).toFixed(2)}px)` : '');
+  document.getElementById('ring').style.display = (t > 11.9 && t < 12.75) ? '' : 'none';
+  updRing(t); updRain(t, f); updA(t); updB(t); updC(t); updD(t); updE(t); updF(t); updateCaps(t); updOutro(t); updGrain(f);
+  document.getElementById('caps').style.display = t < OUT0 + .3 ? '' : 'none';
+}
+window.renderFrame = async (src, f) => {
+  if (img.getAttribute('src') !== src) { img.src = src; await img.decode(); }
+  update((f - 1) / FPS, f);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+(async () => {
+  await document.fonts.load('800 50px Jakarta'); await document.fonts.load('italic 600 100px News'); await document.fonts.load('500 60px News'); await document.fonts.load('700 50px Jakarta');
+  await document.fonts.ready;
+  buildRing(); buildA(); buildB(); buildC(); buildD(); buildE(); buildF(); buildCaps(); buildOutro();
+  const lg = document.getElementById('oLogo'); if (!lg.complete) await new Promise(r => lg.onload = r);
+  layoutC(); layoutD();
+  // fit captions: temporarily show all
+  for (const g of G) g.el.style.display = 'flex'; fitCaps(); for (const g of G) g.el.style.display = 'none';
+  window.__ready = true;
+})();
+</script>
+</body></html>
