@@ -232,7 +232,7 @@ for k, tt0 in enumerate([6.80, 9.62, 12.40, 16.12]):                            
     add(sfx, whoosh(0.35, 900, 4200, 0.16), tt0 - 0.12, 0.4); add(sfx, paper(0.10), tt0 + 0.15, 0.2)
 add(sfx, pop(900, 0.08), 6.90, 0.4)
 for k, tt0 in enumerate([19.88, 20.08, 20.28, 20.48]): add(sfx, pop(760 + k * 90, 0.09), tt0, [-.4, .4, -.4, .4][k])
-add(sfx, shimmer(0.06), 22.24, 0); add(sfx, shimmer(0.06), 38.74, 0)                       # face ring
+# (face-ring shimmer removed with the rings)
 PENTA = [65, 67, 69, 72]
 for k, tt0 in enumerate([26.34, 26.46, 26.58, 26.70]): add(sfx, pop(mtof(PENTA[k] + 12), 0.13, 0.12), tt0, [-.4, .4, -.4, .4][k])
 add(sfx, pop(620, 0.10), 26.88, 0)

@@ -124,7 +124,7 @@ DIMWIN = [(4.85, 6.40), (37.40, 38.70)]
 def dim_amt(t):
     return max([0.5 * P(t, a, .25) * (1 - P(t, b - .2, .2)) for a, b in DIMWIN] + [0])
 
-RINGWIN = [(22.20, 25.90), (38.70, 42.10)]
+RINGWIN = []   # face rings removed on request
 def ring_amt(t):
     for a, b in RINGWIN:
         if a <= t < b: return oc(P(t, a + .04, .28)) * (1 - P(t, b - .18, .18)), P(t, a + .04, .28)
