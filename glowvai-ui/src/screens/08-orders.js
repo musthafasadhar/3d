@@ -67,7 +67,7 @@ function mapView(o = {}) {
   </svg>`;
   const pin = (x, y, html) => `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%)">${html}</div>`;
   const store = pin(ROUTE[0][0], ROUTE[0][1], `<div style="width:40px;height:40px;border-radius:14px;background:#fff;box-shadow:0 6px 14px -4px rgba(10,30,80,.35);display:flex;align-items:center;justify-content:center;border:2px solid #fff">${icon('store', 20, '#0050FF', 2.2)}</div>`);
-  const home = pin(ROUTE[4][0], ROUTE[4][1] - 16, `<div class="col" style="align-items:center"><div style="height:30px;padding:0 10px 0 6px;border-radius:999px;background:#151A25;color:#fff;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;box-shadow:0 8px 16px -6px rgba(0,0,0,.4)"><span style="width:20px;height:20px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">${icon('house', 12, '#151A25', 2.6)}</span>Home</div><i style="width:2px;height:12px;background:#151A25"></i><i style="width:10px;height:5px;border-radius:50%;background:rgba(0,0,0,.25)"></i></div>`);
+  const home = pin(ROUTE[4][0], ROUTE[4][1] - 22, `<div class="col" style="align-items:center"><div style="height:30px;padding:0 10px 0 6px;border-radius:999px;background:#151A25;color:#fff;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;box-shadow:0 8px 16px -6px rgba(0,0,0,.4)"><span style="width:20px;height:20px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">${icon('house', 12, '#151A25', 2.6)}</span>Home</div><i style="width:2px;height:12px;background:#151A25"></i><i style="width:10px;height:5px;border-radius:50%;background:rgba(0,0,0,.25)"></i></div>`);
   let rider = '';
   if (t !== undefined && o.mode !== 'plan') {
     const p = pointAt(t);
@@ -111,7 +111,7 @@ const PAST = [P.salicylic, P.ceramide, P.lipbalm];
 
 /* ---------------------------------------------------- 105 store packing */
 function s105() {
-  return `${mapView({ h: 420, mode: 'plan', view: { z: .82, cx: 196, cy: 220, tx: 190, ty: 224 }, extra: `<div style="position:absolute;left:${ROUTE[0][0] - 12}px;top:${ROUTE[0][1] + 28}px;background:#fff;border-radius:10px;padding:5px 9px;font-size:11px;font-weight:800;box-shadow:0 6px 14px -6px rgba(10,30,80,.35);white-space:nowrap">Sri Durga Beauty Store</div>` })}
+  return `${mapView({ h: 420, mode: 'plan', view: { z: .82, cx: 196, cy: 220, tx: 190, ty: 224 }, extra: `<div style="position:absolute;left:${ROUTE[0][0] + 26}px;top:${ROUTE[0][1] - 13}px;background:#fff;border-radius:10px;padding:5px 9px;font-size:11px;font-weight:800;box-shadow:0 6px 14px -6px rgba(10,30,80,.35);white-space:nowrap">Sri Durga Beauty Store</div>` })}
   <div style="position:absolute;top:0;left:0;right:0;z-index:6">${statusBar(false)}</div>
   ${floatBtn('arrow-left', 'left:16px')}${floatBtn('headphones', 'right:16px', 'Help')}
   <div style="position:absolute;left:0;right:0;top:330px;bottom:0;background:#F5F7FB;border-radius:28px 28px 0 0;box-shadow:0 -10px 30px -12px rgba(10,30,80,.25);overflow:hidden;z-index:8">
@@ -133,6 +133,7 @@ function s105() {
       <div class="row gap10" style="margin-top:14px">${ORDER.map((p) => thumb(p, 48)).join('')}<div style="flex:1"></div><span class="row f13 w8 blue">View items${icon('chevron-right', 16, '#0050FF', 2.6)}</span></div>
     </div>
     <div style="margin:12px 16px 0">${protectRow()}</div>
+    <div class="row gap10" style="margin:14px 18px 0">${icon('map-pin-house', 18, '#6B7385', 2.2)}<span class="f12 w6 muted ellipsis">Delivering to <b style="color:#151A25">Home</b> · A8 FF6, Vambay Colony A Block</span></div>
   </div>`;
 }
 
@@ -168,7 +169,7 @@ function s106() {
 
 /* ------------------------------------------------------- 107 arriving */
 function s107() {
-  return `${mapView({ h: 420, t: 0.93, view: { z: 1.5, cx: 300, cy: 140, tx: 220, ty: 214 } })}
+  return `${mapView({ h: 420, t: 0.915, view: { z: 1.5, cx: 300, cy: 140, tx: 220, ty: 214 } })}
   <div style="position:absolute;top:0;left:0;right:0;z-index:6">${statusBar(false)}</div>
   ${floatBtn('arrow-left', 'left:16px')}${floatBtn('headphones', 'right:16px', 'Help')}
   <div style="position:absolute;left:0;right:0;top:340px;bottom:0;background:#F5F7FB;border-radius:28px 28px 0 0;box-shadow:0 -10px 30px -12px rgba(10,30,80,.25);z-index:8;overflow:hidden">
@@ -192,7 +193,7 @@ function s107() {
 function s108() {
   const confetti = Array.from({ length: 34 }, (_, i) => {
     const c = ['#FFE15A', '#FF8FB1', '#8FDCFF', '#fff', '#7CF0C4'][i % 5];
-    const x = i % 2 ? 8 + (i * 13) % 80 : 300 + (i * 11) % 80, y = 60 + (i * 61) % 240, r = (i * 37) % 180;
+    const x = i % 2 ? 10 + (i * 13) % 56 : 318 + (i * 11) % 56, y = 64 + (i * 61) % 140, r = (i * 37) % 180;
     return i % 3 === 0 ? `<i style="position:absolute;left:${x}px;top:${y}px;width:6px;height:6px;border-radius:50%;background:${c};opacity:.85"></i>` : `<i style="position:absolute;left:${x}px;top:${y}px;width:${5 + i % 4}px;height:${11 + i % 5}px;border-radius:2px;background:${c};transform:rotate(${r}deg);opacity:.9"></i>`;
   }).join('');
   const tips = [

@@ -115,7 +115,7 @@ ${statusBar()}
   ${ibub(300, 88, 112, photo('w-smile'), '50% 22%')}
   ${pbub(-10, 214, 86, P.spf)}
   ${ibub(78, 156, 132, photo('w-hero-pink'), '50% 28%')}
-  ${ibub(214, 160, 120, photo('m-cap'), '50% 22%')}
+  ${ibub(214, 160, 120, photo('m-smile'), '50% 22%')}
   ${pbub(330, 226, 78, P.mBeardoil)}
   ${ibub(14, 312, 90, photo('w-denim'), '50% 25%')}
   ${pbub(110, 300, 70, P.hydrator)}
