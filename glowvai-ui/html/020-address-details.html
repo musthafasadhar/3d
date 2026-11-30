@@ -1,0 +1,334 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Address details form</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><style>/* ==========================================================================
+   GLOWVAI DESIGN SYSTEM — mobile app (390 × 844 base frame)
+   Display: Syne (brand + hero moments only)
+   UI:      Plus Jakarta Sans (everything functional)
+   Accent:  Instrument Serif italic (one emotional word, sparingly)
+   ========================================================================== */
+:root{
+  /* brand */
+  --blue:#0050FF; --blue-600:#0042D6; --blue-700:#0034AA; --blue-800:#0A2478; --blue-900:#061647;
+  --blue-400:#3D7BFF; --blue-300:#7FA8FF; --blue-200:#B9CFFF; --blue-100:#E3ECFF; --blue-50:#F1F5FF;
+  /* neutrals */
+  --ink:#151A25; --ink-2:#3A4152; --muted:#6B7385; --muted-2:#9AA1B2; --line:#E6E9F0; --line-2:#EEF1F6;
+  --bg:#F5F7FB; --white:#FFFFFF;
+  /* semantic */
+  --green:#0E9F6E; --green-50:#E7F8F0; --red:#E5484D; --red-50:#FDEDEE; --amber:#F5A524; --amber-50:#FFF6E5;
+  --price:#FFE15A;         /* price/flash highlight */
+  --coral:#FF6B4A;
+  /* radii + shadow */
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:20px; --r-xl:28px;
+  --sh-1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.06);
+  --sh-2:0 6px 18px -6px rgba(16,36,94,.16),0 2px 6px rgba(16,36,94,.06);
+  --sh-3:0 18px 40px -12px rgba(0,40,140,.28);
+  --sh-blue:0 12px 28px -8px rgba(0,80,255,.45);
+  --f-ui:'Plus Jakarta Sans',system-ui,sans-serif;
+  --f-display:'Syne','Plus Jakarta Sans',sans-serif;
+  --f-serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:var(--f-ui);color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01" on,"cv11" on;}
+.screen{position:relative;width:390px;height:844px;overflow:hidden;background:var(--bg)}
+.screen.long{height:auto;min-height:844px;overflow:visible}
+img{display:block}
+.tnum{font-variant-numeric:tabular-nums}
+.display{font-family:var(--f-display);letter-spacing:-.02em}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.between{justify-content:space-between}
+.center{justify-content:center;align-items:center}
+.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}
+.px16{padding-left:16px;padding-right:16px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.f10{font-size:10px}.f11{font-size:11px}.f12{font-size:12px}.f13{font-size:13px}.f14{font-size:14px}.f15{font-size:15px}.f16{font-size:16px}.f18{font-size:18px}.f20{font-size:20px}.f22{font-size:22px}.f24{font-size:24px}.f28{font-size:28px}
+.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}.w8{font-weight:800}
+.muted{color:var(--muted)}.muted2{color:var(--muted-2)}.blue{color:var(--blue)}.green{color:var(--green)}.red{color:var(--red)}.white{color:#fff}
+.strike{text-decoration:line-through;color:var(--muted-2)}
+.ico{display:inline-flex;flex:none}
+.ico svg{display:block}
+.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- status bar ---------- */
+.status{height:50px;padding:0 26px 0 34px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15.5px;letter-spacing:-.01em;position:relative;z-index:5}
+.status.light{color:#fff}
+.status .island{position:absolute;left:50%;top:11px;width:122px;height:35px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#0b0d12;z-index:60}
+.home-ind.light{background:#fff}
+
+/* ---------- buttons ---------- */
+.btn{height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:-.01em;border:0;width:100%}
+.btn-primary{background:linear-gradient(180deg,#1A63FF 0%,#0050FF 55%,#0046E6 100%);color:#fff;box-shadow:var(--sh-blue),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-dark{background:#111622;color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-soft{background:var(--blue-100);color:var(--blue)}
+.btn-disabled{background:#E4E8F0;color:#9AA1B2}
+.btn-sm{height:38px;border-radius:12px;font-size:13.5px;padding:0 14px;width:auto}
+.btn-md{height:46px;border-radius:14px;font-size:15px;padding:0 18px}
+
+/* ---------- glass ---------- */
+.glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.glass-light{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(160%)}
+.glass-dark{background:rgba(10,20,50,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px) saturate(150%)}
+
+/* ---------- cards ---------- */
+.card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.card-b{background:#fff;border-radius:var(--r-lg);border:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on-blue{background:var(--blue-100);border-color:var(--blue-200);color:var(--blue)}
+.pill{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.divider{height:1px;background:var(--line)}
+.sec-title{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sec-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.dash-line{flex:1;height:0;border-top:1.5px dashed #D9DEE8;margin-left:12px}
+
+/* ---------- product card ---------- */
+.pc{width:124px;flex:none;position:relative}
+.pc .shot{height:132px;border-radius:16px;background:#F3F5FA;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:1px solid #EDF0F6}
+.pc .shot > svg{height:118px;width:auto}
+.pc .heart{position:absolute;top:8px;right:8px;color:#9AA1B2}
+.pc .add{position:absolute;right:6px;bottom:6px;height:32px;min-width:58px;padding:0 10px;border-radius:10px;background:#fff;border:1.5px solid var(--blue);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -4px rgba(0,80,255,.35);gap:2px}
+.pc .add.qty{background:var(--blue);color:#fff;justify-content:space-between;min-width:78px}
+.pc .off{position:absolute;top:0;left:10px;background:var(--blue);color:#fff;font-size:9.5px;font-weight:800;line-height:1.05;text-align:center;padding:5px 5px 7px;border-radius:0 0 7px 7px;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+.pc .eta{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;color:var(--ink-2);background:#F1F3F8;border-radius:5px;padding:2px 5px;letter-spacing:.02em}
+.pc .name{font-size:12.5px;font-weight:600;line-height:1.3;margin-top:5px;height:33px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pc .size{font-size:11px;color:var(--muted);margin-top:3px}
+.pc .prices{display:flex;align-items:baseline;gap:5px;margin-top:5px}
+.pc .p{font-size:14px;font-weight:800}
+.pc .m{font-size:11px;color:var(--muted-2);text-decoration:line-through}
+.pc .match{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:6px;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0050FF,#3D7BFF)}
+.rating{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--ink-2)}
+.rating .st{color:#F5A524}
+
+/* ---------- bottom nav ---------- */
+.bnav{position:absolute;left:0;right:0;bottom:0;height:88px;padding:8px 10px 26px;display:flex;justify-content:space-around;align-items:flex-start;background:rgba(255,255,255,.975);backdrop-filter:blur(24px) saturate(180%);border-top:1px solid rgba(220,226,238,.9);z-index:50}
+.bnav .it{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#7A8193}
+.bnav .it.on{color:var(--ink);font-weight:800}
+.bnav .it.on .ic{color:var(--blue)}
+.bnav .ic{height:26px;display:flex;align-items:center;justify-content:center;position:relative}
+.bnav .scan{margin-top:-24px;width:58px;height:58px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 30% 20%,#5B93FF 0%,#0050FF 55%,#0039C7 100%);box-shadow:0 10px 24px -6px rgba(0,80,255,.6),inset 0 1px 0 rgba(255,255,255,.4);color:#fff;border:3px solid #fff}
+.bnav .dot{position:absolute;top:0;right:-6px;width:8px;height:8px;border-radius:50%;background:var(--red);border:1.5px solid #fff}
+
+/* ---------- top bar (inner pages) ---------- */
+.topbar{height:56px;padding:0 12px;display:flex;align-items:center;gap:6px;position:relative;z-index:5}
+.topbar .t{font-size:17px;font-weight:800;letter-spacing:-.02em;flex:1}
+.iconbtn{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.iconbtn.bg{background:#fff;border:1px solid var(--line)}
+
+/* ---------- inputs ---------- */
+.input{height:54px;border-radius:16px;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:10px;font-size:15.5px;font-weight:600}
+.input.focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,80,255,.1)}
+.input .ph{color:var(--muted-2);font-weight:500}
+.label{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+
+/* ---------- sheet ---------- */
+.scrim{position:absolute;inset:0;background:rgba(8,14,32,.48);z-index:70}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;z-index:80;padding:10px 16px 34px}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:#D9DEE8;margin:0 auto 14px}
+.sheet-x{position:absolute;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:rgba(20,26,40,.8);color:#fff;display:flex;align-items:center;justify-content:center;z-index:81;border:1px solid rgba(255,255,255,.2)}
+
+/* ---------- misc ---------- */
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.avatar{border-radius:50%;object-fit:cover}
+.toggle{width:44px;height:26px;border-radius:13px;background:#D5DAE4;position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--blue)}
+.toggle.on::after{left:21px}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #C9CFDB;flex:none;position:relative}
+.radio.on{border-color:var(--blue)}
+.radio.on::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--blue)}
+.check{width:22px;height:22px;border-radius:7px;border:2px solid #C9CFDB;flex:none;display:flex;align-items:center;justify-content:center}
+.check.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.progress{height:6px;border-radius:3px;background:#E6EAF2;overflow:hidden}
+.progress>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#0050FF,#4D8DFF)}
+.hscroll{display:flex;gap:10px;overflow:hidden;padding:0 16px}
+.list-row{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.list-row+.list-row{border-top:1px solid var(--line-2)}
+.kbd{position:absolute;left:0;right:0;bottom:0;background:#D3D7DF;padding:8px 6px 40px;z-index:60}
+.kbd .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kbd .k{height:50px;border-radius:9px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:25px;font-weight:500;line-height:1}
+.kbd .k small{font-size:9.5px;font-weight:700;letter-spacing:.14em;margin-top:2px;color:#222}
+.kbd .k.fn{background:transparent;box-shadow:none}
+.toast{position:absolute;left:16px;right:16px;z-index:90;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;color:#fff;background:#151A25;box-shadow:var(--sh-3);font-size:13.5px;font-weight:600}
+.pc .matchchip{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px;border-radius:5px;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0050FF,#3D7BFF)}
+
+@font-face{font-family:'NotoTe';src:url('../assets/fonts/indic/telugu.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'NotoDe';src:url('../assets/fonts/indic/deva.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'NotoTa';src:url('../assets/fonts/indic/tamil.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'NotoKa';src:url('../assets/fonts/indic/kannada.woff2') format('woff2');font-weight:700}
+.h1{font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1.04;letter-spacing:-.04em}
+.h2{font-weight:800;font-size:26px;line-height:1.12;letter-spacing:-.04em}
+.lead{font-size:14.5px;font-weight:500;color:var(--muted);line-height:1.5;margin-top:8px}
+.foot{position:absolute;left:16px;right:16px;bottom:34px}
+.bubble{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 18px 30px -14px rgba(0,30,110,.35),inset 0 0 0 1px rgba(255,255,255,.6)}
+.bubble img{width:100%;height:100%;object-fit:cover}
+.bubble::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(60% 45% at 32% 22%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),radial-gradient(80% 80% at 70% 85%,rgba(255,255,255,0) 60%,rgba(255,255,255,.35) 100%);box-shadow:inset 0 -6px 14px rgba(255,255,255,.35),inset 0 2px 2px rgba(255,255,255,.8)}
+.dots{display:flex;gap:6px}
+.dots i{display:block;height:6px;width:6px;border-radius:3px;background:#D5DBE6}
+.dots i.on{width:22px;background:#0050FF}
+.seg{display:flex;gap:5px;flex:1}
+.seg i{flex:1;height:5px;border-radius:3px;background:#E1E6EF}
+.seg i.on{background:#0050FF}
+.otp{display:flex;gap:9px}
+.otp .b{width:50px;height:60px;border-radius:15px;background:#fff;border:1.5px solid #E6E9F0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.otp .b.focus{border-color:#0050FF;box-shadow:0 0 0 4px rgba(0,80,255,.1)}
+.otp .b.ok{border-color:#B9CFFF;background:#F1F5FF;color:#0034AA}
+.otp .b.err{border-color:#E5484D;background:#FFF5F5;color:#C4262B}
+.caret{display:inline-block;width:2px;height:24px;background:#0050FF;border-radius:1px;margin-left:1px;vertical-align:middle}
+.akbd{position:absolute;left:0;right:0;bottom:0;background:#D3D7DF;padding:8px 3px 40px;z-index:60}
+.akbd .r{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
+.akbd .k{width:33px;height:44px;border-radius:6px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;color:#111;font-family:system-ui,sans-serif}
+.akbd .k.fn{background:#ABB1BC;width:44px}
+.gchip{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px 0 12px;border-radius:999px;background:#fff;border:1.5px solid #E6E9F0;font-size:13.5px;font-weight:700;color:#3A4152}
+.gchip.on{background:#0050FF;border-color:#0050FF;color:#fff;box-shadow:0 8px 18px -8px rgba(0,80,255,.6)}
+.opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#fff;border:1.5px solid #E6E9F0}
+.opt.on{border-color:#0050FF;background:#F4F7FF;box-shadow:0 0 0 4px rgba(0,80,255,.08)}
+.field{background:#fff;border:1.5px solid #E6E9F0;border-radius:16px;padding:9px 14px 10px}
+.field .fl{font-size:11px;font-weight:700;color:#6B7385}
+.field .fv{font-size:15px;font-weight:600;margin-top:2px;color:#151A25}
+.field.focus{border-color:#0050FF;box-shadow:0 0 0 4px rgba(0,80,255,.1)}
+</style></head>
+<body><div class="screen " style=""><div class="status ">
+  <span class="tnum">9:41</span><span class="island"></span>
+  <span class="row gap6">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#0b0d12"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#0b0d12"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#0b0d12"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#0b0d12"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.1-1.2A10.3 10.3 0 0 0 8 1 10.3 10.3 0 0 0 .9 3.8L2 5a8.6 8.6 0 0 1 6-2.4zm0 3.3c1.4 0 2.7.5 3.7 1.4l1.1-1.2A7 7 0 0 0 8 4.3 7 7 0 0 0 3.2 6.1l1.1 1.2c1-.9 2.3-1.4 3.7-1.4zm0 3.3c.6 0 1.1.2 1.5.6L8 11.4 6.5 9.8c.4-.4.9-.6 1.5-.6z" fill="#0b0d12"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#0b0d12" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2.4" fill="#0b0d12"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="#0b0d12" opacity=".45"/></svg>
+  </span></div>
+<div class="row gap12" style="padding:6px 16px 0"><div class="iconbtn bg" style="border-radius:14px"><span class="ico"><svg
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#151A25"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg></span></div><div style="flex:1"><div class="w8 f17" style="font-size:17px;letter-spacing:-.02em">Add address details</div><div class="f12 muted w6">Helps the rider find you faster</div></div></div>
+<div style="margin:12px 16px 0;height:104px;border-radius:20px;overflow:hidden;position:relative;border:1px solid #E6E9F0"><svg width="358" height="104" viewBox="0 0 390 600" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
+  <rect width="390" height="600" fill="#EEF2F7"/>
+  <rect x="20" y="30" width="110" height="90" rx="8" fill="#E3E8F0"/><rect x="150" y="20" width="90" height="70" rx="8" fill="#E3E8F0"/><rect x="270" y="40" width="110" height="80" rx="8" fill="#E3E8F0"/><rect x="30" y="150" width="80" height="110" rx="8" fill="#E3E8F0"/><rect x="140" y="140" width="110" height="90" rx="8" fill="#E3E8F0"/><rect x="280" y="160" width="90" height="120" rx="8" fill="#E3E8F0"/><rect x="10" y="300" width="120" height="80" rx="8" fill="#E3E8F0"/><rect x="160" y="260" width="90" height="100" rx="8" fill="#E3E8F0"/><rect x="290" y="320" width="90" height="90" rx="8" fill="#E3E8F0"/><rect x="40" y="410" width="100" height="90" rx="8" fill="#E3E8F0"/><rect x="170" y="400" width="120" height="70" rx="8" fill="#E3E8F0"/><rect x="300" y="440" width="80" height="90" rx="8" fill="#E3E8F0"/><rect x="20" y="520" width="140" height="70" rx="8" fill="#E3E8F0"/><rect x="200" y="500" width="90" height="90" rx="8" fill="#E3E8F0"/>
+  <rect x="150" y="150" width="80" height="60" rx="10" fill="#D8EFD9"/><rect x="40" y="420" width="70" height="50" rx="10" fill="#D8EFD9"/>
+  <path d="M-20 560 C 80 520, 140 600, 260 560 S 380 590, 420 560 L420 620 L-20 620z" fill="#CFE3F7"/>
+  <g stroke="#fff" stroke-linecap="round" fill="none">
+    <path d="M0 125 H390" stroke-width="14"/><path d="M0 285 H390" stroke-width="10"/><path d="M0 395 C 120 380, 260 410, 390 390" stroke-width="12"/>
+    <path d="M135 0 V600" stroke-width="12"/><path d="M262 0 V520" stroke-width="10"/><path d="M0 0 L390 520" stroke-width="16"/>
+  </g>
+  <g stroke="#FFE7A3" stroke-linecap="round" fill="none"><path d="M0 0 L390 520" stroke-width="6"/></g>
+  <circle cx="199" cy="265" r="26" fill="#fff"/><circle cx="199" cy="265" r="18" fill="#D8EFD9"/>
+  <text x="199" y="306" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="10" fill="#8A93A6">BENZ CIRCLE</text>
+  <text x="70" y="118" font-family="Plus Jakarta Sans" font-weight="700" font-size="9" fill="#9AA1B2">MG ROAD</text>
+  <text x="290" y="380" font-family="Plus Jakarta Sans" font-weight="700" font-size="9" fill="#9AA1B2">ELURU RD</text>
+  <text x="300" y="585" font-family="Plus Jakarta Sans" font-weight="700" font-size="10" fill="#7FA7D6" font-style="italic">Krishna river</text>
+  <text x="168" y="186" font-family="Plus Jakarta Sans" font-weight="600" font-size="8" fill="#6FA675">Park</text>
+  
+  </svg>
+  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-80%)"><svg width="30" height="38" viewBox="0 0 54 68"><path d="M27 2C41 2 52 13 52 27C52 45 27 66 27 66S2 45 2 27C2 13 13 2 27 2z" fill="#0050FF"/><circle cx="27" cy="27" r="10" fill="#fff"/></svg></div>
+  <div class="row gap8" style="position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.95);border-radius:12px;padding:7px 10px"><span class="ico"><svg
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0050FF"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg></span><span class="f12 w7 ellipsis" style="flex:1">Vambay Colony, A Block, Ajit Singh Nagar</span><span class="f12 w8 blue">Edit pin</span></div></div>
+<div class="col gap10" style="padding:14px 16px 0">
+  <div class="field focus"><div class="fl">House / Flat / Floor *</div><div class="fv">A8, FF6 — First floor<span class="caret" style="height:18px"></span></div></div>
+  <div class="field"><div class="fl">Apartment / Building</div><div class="fv">A Block, Vambay Colony</div></div>
+  <div class="field"><div class="fl">Nearby landmark (optional)</div><div class="fv">Opp. Water tank, near Sai Baba temple</div></div>
+  <div class="row gap10"><div class="field" style="flex:1"><div class="fl">Receiver's name</div><div class="fv">Lakshmi Priya</div></div><div class="field" style="flex:1"><div class="fl">Phone</div><div class="fv tnum">98480 22146</div></div></div>
+</div>
+<div style="padding:16px 16px 0"><div class="label">Save as</div>
+  <div class="row gap8"><span class="chip on-blue" style="height:38px"><span class="ico"><svg
+  class="lucide lucide-house"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0050FF"
+  stroke-width="2.3"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg></span>Home</span><span class="chip " style="height:38px"><span class="ico"><svg
+  class="lucide lucide-building-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.3"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+  <path d="M10 6h4" />
+  <path d="M10 10h4" />
+  <path d="M10 14h4" />
+  <path d="M10 18h4" />
+</svg></span>Office</span><span class="chip " style="height:38px"><span class="ico"><svg
+  class="lucide lucide-graduation-cap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.3"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg></span>Hostel</span><span class="chip " style="height:38px"><span class="ico"><svg
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.3"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg></span>Other</span></div>
+  <div class="row gap10" style="margin-top:14px"><span class="check on"><span class="ico"><svg
+  class="lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="3.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" />
+</svg></span></span><span class="f13 w6" style="color:#3A4152">Leave at the door if I'm not available</span></div>
+</div>
+<div class="foot"><div class="btn btn-primary">Save address</div></div><div class="home-ind "></div></div></body></html>

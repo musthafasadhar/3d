@@ -1,0 +1,753 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Cart — scrolled, upsell & bill</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><style>/* ==========================================================================
+   GLOWVAI DESIGN SYSTEM — mobile app (390 × 844 base frame)
+   Display: Syne (brand + hero moments only)
+   UI:      Plus Jakarta Sans (everything functional)
+   Accent:  Instrument Serif italic (one emotional word, sparingly)
+   ========================================================================== */
+:root{
+  /* brand */
+  --blue:#0050FF; --blue-600:#0042D6; --blue-700:#0034AA; --blue-800:#0A2478; --blue-900:#061647;
+  --blue-400:#3D7BFF; --blue-300:#7FA8FF; --blue-200:#B9CFFF; --blue-100:#E3ECFF; --blue-50:#F1F5FF;
+  /* neutrals */
+  --ink:#151A25; --ink-2:#3A4152; --muted:#6B7385; --muted-2:#9AA1B2; --line:#E6E9F0; --line-2:#EEF1F6;
+  --bg:#F5F7FB; --white:#FFFFFF;
+  /* semantic */
+  --green:#0E9F6E; --green-50:#E7F8F0; --red:#E5484D; --red-50:#FDEDEE; --amber:#F5A524; --amber-50:#FFF6E5;
+  --price:#FFE15A;         /* price/flash highlight */
+  --coral:#FF6B4A;
+  /* radii + shadow */
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:20px; --r-xl:28px;
+  --sh-1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.06);
+  --sh-2:0 6px 18px -6px rgba(16,36,94,.16),0 2px 6px rgba(16,36,94,.06);
+  --sh-3:0 18px 40px -12px rgba(0,40,140,.28);
+  --sh-blue:0 12px 28px -8px rgba(0,80,255,.45);
+  --f-ui:'Plus Jakarta Sans',system-ui,sans-serif;
+  --f-display:'Syne','Plus Jakarta Sans',sans-serif;
+  --f-serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:var(--f-ui);color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01" on,"cv11" on;}
+.screen{position:relative;width:390px;height:844px;overflow:hidden;background:var(--bg)}
+.screen.long{height:auto;min-height:844px;overflow:visible}
+img{display:block}
+.tnum{font-variant-numeric:tabular-nums}
+.display{font-family:var(--f-display);letter-spacing:-.02em}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.between{justify-content:space-between}
+.center{justify-content:center;align-items:center}
+.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}
+.px16{padding-left:16px;padding-right:16px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.f10{font-size:10px}.f11{font-size:11px}.f12{font-size:12px}.f13{font-size:13px}.f14{font-size:14px}.f15{font-size:15px}.f16{font-size:16px}.f18{font-size:18px}.f20{font-size:20px}.f22{font-size:22px}.f24{font-size:24px}.f28{font-size:28px}
+.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}.w8{font-weight:800}
+.muted{color:var(--muted)}.muted2{color:var(--muted-2)}.blue{color:var(--blue)}.green{color:var(--green)}.red{color:var(--red)}.white{color:#fff}
+.strike{text-decoration:line-through;color:var(--muted-2)}
+.ico{display:inline-flex;flex:none}
+.ico svg{display:block}
+.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- status bar ---------- */
+.status{height:50px;padding:0 26px 0 34px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15.5px;letter-spacing:-.01em;position:relative;z-index:5}
+.status.light{color:#fff}
+.status .island{position:absolute;left:50%;top:11px;width:122px;height:35px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#0b0d12;z-index:60}
+.home-ind.light{background:#fff}
+
+/* ---------- buttons ---------- */
+.btn{height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:-.01em;border:0;width:100%}
+.btn-primary{background:linear-gradient(180deg,#1A63FF 0%,#0050FF 55%,#0046E6 100%);color:#fff;box-shadow:var(--sh-blue),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-dark{background:#111622;color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-soft{background:var(--blue-100);color:var(--blue)}
+.btn-disabled{background:#E4E8F0;color:#9AA1B2}
+.btn-sm{height:38px;border-radius:12px;font-size:13.5px;padding:0 14px;width:auto}
+.btn-md{height:46px;border-radius:14px;font-size:15px;padding:0 18px}
+
+/* ---------- glass ---------- */
+.glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.glass-light{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(160%)}
+.glass-dark{background:rgba(10,20,50,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px) saturate(150%)}
+
+/* ---------- cards ---------- */
+.card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.card-b{background:#fff;border-radius:var(--r-lg);border:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on-blue{background:var(--blue-100);border-color:var(--blue-200);color:var(--blue)}
+.pill{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.divider{height:1px;background:var(--line)}
+.sec-title{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sec-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.dash-line{flex:1;height:0;border-top:1.5px dashed #D9DEE8;margin-left:12px}
+
+/* ---------- product card ---------- */
+.pc{width:124px;flex:none;position:relative}
+.pc .shot{height:132px;border-radius:16px;background:#F3F5FA;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:1px solid #EDF0F6}
+.pc .shot > svg{height:118px;width:auto}
+.pc .heart{position:absolute;top:8px;right:8px;color:#9AA1B2}
+.pc .add{position:absolute;right:6px;bottom:6px;height:32px;min-width:58px;padding:0 10px;border-radius:10px;background:#fff;border:1.5px solid var(--blue);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -4px rgba(0,80,255,.35);gap:2px}
+.pc .add.qty{background:var(--blue);color:#fff;justify-content:space-between;min-width:78px}
+.pc .off{position:absolute;top:0;left:10px;background:var(--blue);color:#fff;font-size:9.5px;font-weight:800;line-height:1.05;text-align:center;padding:5px 5px 7px;border-radius:0 0 7px 7px;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+.pc .eta{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;color:var(--ink-2);background:#F1F3F8;border-radius:5px;padding:2px 5px;letter-spacing:.02em}
+.pc .name{font-size:12.5px;font-weight:600;line-height:1.3;margin-top:5px;height:33px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pc .size{font-size:11px;color:var(--muted);margin-top:3px}
+.pc .prices{display:flex;align-items:baseline;gap:5px;margin-top:5px}
+.pc .p{font-size:14px;font-weight:800}
+.pc .m{font-size:11px;color:var(--muted-2);text-decoration:line-through}
+.pc .match{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:6px;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0050FF,#3D7BFF)}
+.rating{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--ink-2)}
+.rating .st{color:#F5A524}
+
+/* ---------- bottom nav ---------- */
+.bnav{position:absolute;left:0;right:0;bottom:0;height:88px;padding:8px 10px 26px;display:flex;justify-content:space-around;align-items:flex-start;background:rgba(255,255,255,.975);backdrop-filter:blur(24px) saturate(180%);border-top:1px solid rgba(220,226,238,.9);z-index:50}
+.bnav .it{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#7A8193}
+.bnav .it.on{color:var(--ink);font-weight:800}
+.bnav .it.on .ic{color:var(--blue)}
+.bnav .ic{height:26px;display:flex;align-items:center;justify-content:center;position:relative}
+.bnav .scan{margin-top:-24px;width:58px;height:58px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 30% 20%,#5B93FF 0%,#0050FF 55%,#0039C7 100%);box-shadow:0 10px 24px -6px rgba(0,80,255,.6),inset 0 1px 0 rgba(255,255,255,.4);color:#fff;border:3px solid #fff}
+.bnav .dot{position:absolute;top:0;right:-6px;width:8px;height:8px;border-radius:50%;background:var(--red);border:1.5px solid #fff}
+
+/* ---------- top bar (inner pages) ---------- */
+.topbar{height:56px;padding:0 12px;display:flex;align-items:center;gap:6px;position:relative;z-index:5}
+.topbar .t{font-size:17px;font-weight:800;letter-spacing:-.02em;flex:1}
+.iconbtn{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.iconbtn.bg{background:#fff;border:1px solid var(--line)}
+
+/* ---------- inputs ---------- */
+.input{height:54px;border-radius:16px;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:10px;font-size:15.5px;font-weight:600}
+.input.focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,80,255,.1)}
+.input .ph{color:var(--muted-2);font-weight:500}
+.label{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+
+/* ---------- sheet ---------- */
+.scrim{position:absolute;inset:0;background:rgba(8,14,32,.48);z-index:70}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;z-index:80;padding:10px 16px 34px}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:#D9DEE8;margin:0 auto 14px}
+.sheet-x{position:absolute;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:rgba(20,26,40,.8);color:#fff;display:flex;align-items:center;justify-content:center;z-index:81;border:1px solid rgba(255,255,255,.2)}
+
+/* ---------- misc ---------- */
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.avatar{border-radius:50%;object-fit:cover}
+.toggle{width:44px;height:26px;border-radius:13px;background:#D5DAE4;position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--blue)}
+.toggle.on::after{left:21px}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #C9CFDB;flex:none;position:relative}
+.radio.on{border-color:var(--blue)}
+.radio.on::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--blue)}
+.check{width:22px;height:22px;border-radius:7px;border:2px solid #C9CFDB;flex:none;display:flex;align-items:center;justify-content:center}
+.check.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.progress{height:6px;border-radius:3px;background:#E6EAF2;overflow:hidden}
+.progress>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#0050FF,#4D8DFF)}
+.hscroll{display:flex;gap:10px;overflow:hidden;padding:0 16px}
+.list-row{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.list-row+.list-row{border-top:1px solid var(--line-2)}
+.kbd{position:absolute;left:0;right:0;bottom:0;background:#D3D7DF;padding:8px 6px 40px;z-index:60}
+.kbd .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kbd .k{height:50px;border-radius:9px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:25px;font-weight:500;line-height:1}
+.kbd .k small{font-size:9.5px;font-weight:700;letter-spacing:.14em;margin-top:2px;color:#222}
+.kbd .k.fn{background:transparent;box-shadow:none}
+.toast{position:absolute;left:16px;right:16px;z-index:90;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;color:#fff;background:#151A25;box-shadow:var(--sh-3);font-size:13.5px;font-weight:600}
+.pc .matchchip{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px;border-radius:5px;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0050FF,#3D7BFF)}
+
+.ckcard{background:#fff;border-radius:20px;margin:12px 16px 0;border:1px solid #EBEEF4}
+.ckrow{display:flex;align-items:center;gap:12px;padding:13px 14px}
+.ckrow+.ckrow{border-top:1px solid #F0F2F7}
+.ic-sq{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.thumb{border-radius:14px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex:none;border:1px solid rgba(0,0,0,.03)}
+.step{height:32px;border-radius:10px;background:#0050FF;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7px;width:80px;font-weight:800;font-size:14px;box-shadow:0 6px 14px -6px rgba(0,80,255,.6)}
+.bill .r{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;color:#3A4152;padding:5px 0}
+.bill .r b{font-weight:700;color:#151A25}
+.sticky{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px -12px rgba(16,36,94,.22);padding:12px 16px 34px;z-index:40}
+.paybar{height:58px;border-radius:16px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#1A63FF 0%,#0050FF 55%,#0046E6 100%);color:#fff;box-shadow:0 12px 28px -8px rgba(0,80,255,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.upi{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12.5px;flex:none;letter-spacing:-.02em}
+.coupon{display:flex;background:#fff;border-radius:18px;border:1px solid #E6E9F0;overflow:hidden;position:relative}
+.coupon .l{width:56px;display:flex;align-items:center;justify-content:center;flex:none;position:relative}
+.coupon .l span{transform:rotate(-90deg);white-space:nowrap;font-weight:800;font-size:12.5px;letter-spacing:.06em;color:#fff}
+.coupon .notch{position:absolute;left:49px;width:14px;height:14px;border-radius:50%;background:#F5F7FB;border:1px solid #E6E9F0}
+.sec-h{font-size:12px;font-weight:800;color:#6B7385;letter-spacing:.07em;margin:22px 16px 0}
+.slot{height:38px;padding:0 12px;border-radius:12px;border:1.5px solid #E6E9F0;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#3A4152;background:#fff;white-space:nowrap}
+.slot.on{border-color:#0050FF;background:#F1F5FF;color:#0050FF}
+.slot.off{background:#F3F5F9;color:#AEB4C2;border-color:#F3F5F9;text-decoration:line-through}
+</style></head>
+<body><div class="screen " style=""><div class="status ">
+  <span class="tnum">9:41</span><span class="island"></span>
+  <span class="row gap6">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#0b0d12"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#0b0d12"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#0b0d12"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#0b0d12"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.1-1.2A10.3 10.3 0 0 0 8 1 10.3 10.3 0 0 0 .9 3.8L2 5a8.6 8.6 0 0 1 6-2.4zm0 3.3c1.4 0 2.7.5 3.7 1.4l1.1-1.2A7 7 0 0 0 8 4.3 7 7 0 0 0 3.2 6.1l1.1 1.2c1-.9 2.3-1.4 3.7-1.4zm0 3.3c.6 0 1.1.2 1.5.6L8 11.4 6.5 9.8c.4-.4.9-.6 1.5-.6z" fill="#0b0d12"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#0b0d12" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2.4" fill="#0b0d12"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="#0b0d12" opacity=".45"/></svg>
+  </span></div><div class="topbar" style=""><div class="iconbtn "><span class="ico"><svg
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#151A25"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg></span></div><div class="col" style="flex:1;min-width:0"><div class="t ">Your cart</div><div class="f12 muted w6 ellipsis" style="margin-top:1px">Home · A8 FF6, Vambay Colony</div></div><span class="row gap4 f13 w8 blue" style="padding-right:6px"><span class="ico"><svg
+  class="lucide lucide-share-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0050FF"
+  stroke-width="2.3"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18" cy="5" r="3" />
+  <circle cx="6" cy="12" r="3" />
+  <circle cx="18" cy="19" r="3" />
+  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+</svg></span>Share</span></div>
+  <div class="ckcard" style="margin-top:2px;padding:14px;background:linear-gradient(135deg,#FFF7D6,#FFF0DE);border-color:#FBE7B8;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-6px;bottom:-12px"><svg viewBox="0 0 120 150" height="96" style="overflow:visible"><defs>
+    <linearGradient id="ps2b" x1="0" x2="1"><stop offset="0" stop-color="#E2F1FF"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#E2F1FF"/><stop offset="1" stop-color="#b9c6d1"/></linearGradient>
+    <linearGradient id="ps2c" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#cccccc"/></linearGradient>
+    <linearGradient id="ps2l" x1="0" x2="1"><stop offset="0" stop-color="#2C7BE5"/><stop offset=".4" stop-color="#6ba3ed"/><stop offset="1" stop-color="#2260b3"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><rect x="22" y="16" width="76" height="128" rx="8" fill="url(#ps2b)"/>
+      <path d="M22 26h76" stroke="#fff" stroke-dasharray="3 2" opacity=".7"/>
+      <ellipse cx="60" cy="74" rx="20" ry="25" fill="#fff" opacity=".75"/>
+      <ellipse cx="53" cy="70" rx="3" ry="2" fill="#2C7BE5"/><ellipse cx="67" cy="70" rx="3" ry="2" fill="#2C7BE5"/><path d="M54 84q6 4 12 0" stroke="#2C7BE5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <text x="60" y="116" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#151A25" letter-spacing=".3">Aqualis</text><text x="60" y="124" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#151A25" opacity=".78">HYALURONIC</text></svg></div>
+    <div style="width:240px"><span class="pill" style="background:#151A25;color:#FFE15A;height:22px"><span class="ico"><svg
+  class="lucide lucide-gift"
+  xmlns="http://www.w3.org/2000/svg"
+  width="11"
+  height="11"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FFE15A"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="3" y="8" width="18" height="4" rx="1" />
+  <path d="M12 8v13" />
+  <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+  <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+</svg></span> FREE GIFT</span>
+    <div class="w8 f16" style="margin-top:8px;letter-spacing:-.02em;line-height:1.25">Add ₹151 more for a free Hyaluronic sheet mask</div>
+    <div class="claimed" style="height:8px;margin-top:12px;background:#FFE1B8;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:88%;background:linear-gradient(90deg,#FFB020,#FF7A45);border-radius:4px"></i></div>
+    <div class="row between f11 w7" style="margin-top:6px;color:#8A5A00"><span>₹1,148</span><span>₹1,299</span></div></div>
+  </div>
+  <div style="margin-top:20px" class="px16 row between"><div><div class="sec-title">Complete your routine</div><div class="sec-sub row gap4"><span class="ico"><svg
+  class="lucide lucide-scan-face"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0050FF"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+  <path d="M9 9h.01" />
+  <path d="M15 9h.01" />
+</svg></span>Matched to your last scan · combination skin</div></div></div>
+  <div class="hscroll" style="margin-top:12px"><div class="pc" style="width:124px">
+    <div class="shot" style="background:#E6F6EF">
+      <div class="off">20%<br>OFF</div>
+      <span class="heart"><span class="ico"><svg
+  class="lucide lucide-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9AA1B2"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+</svg></span></span>
+      <svg viewBox="0 0 120 150" height="104" style="overflow:visible"><defs>
+    <linearGradient id="ps3b" x1="0" x2="1"><stop offset="0" stop-color="#DDF3EA"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#DDF3EA"/><stop offset="1" stop-color="#b5c7c0"/></linearGradient>
+    <linearGradient id="ps3c" x1="0" x2="1"><stop offset="0" stop-color="#edf1f7"/><stop offset=".4" stop-color="#f2f5f9"/><stop offset="1" stop-color="#babec4"/></linearGradient>
+    <linearGradient id="ps3l" x1="0" x2="1"><stop offset="0" stop-color="#2FAF85"/><stop offset=".4" stop-color="#6dc7aa"/><stop offset="1" stop-color="#258968"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><rect x="32" y="12" width="56" height="10" rx="2" fill="#c7dbd3"/>
+      <path d="M34 22h52l-8 100H42z" fill="url(#ps3b)"/>
+      <path d="M38 50h44l-3 40H41z" fill="url(#ps3l)" opacity=".9"/>
+      <text x="60" y="64" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".3">Glowvai Lab</text><text x="60" y="72" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#fff" opacity=".78">CICA CLEANSER</text>
+      <rect x="42" y="120" width="36" height="24" rx="4" fill="url(#ps3c)"/>
+      <path d="M40 24l2 94" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/></svg>
+      <div class="add">ADD</div>
+    </div>
+    <div style="margin-top:7px" class="row gap4"><span class="eta"><span class="ico"><svg
+  class="lucide lucide-timer"
+  xmlns="http://www.w3.org/2000/svg"
+  width="9"
+  height="9"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#3A4152"
+  stroke-width="2.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+</svg></span>14 MINS</span><span class="matchchip"><span class="ico"><svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="9"
+  height="9"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg></span>94%</span></div>
+    <div class="name">Velvet Cloud Cica Gel Cleanser</div>
+    <div class="size">100 ml</div>
+    <div class="prices"><span class="p">₹399</span><span class="m">₹499</span></div>
+  </div><div class="pc" style="width:124px">
+    <div class="shot" style="background:#E8F3FF">
+      <div class="off">17%<br>OFF</div>
+      <span class="heart"><span class="ico"><svg
+  class="lucide lucide-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9AA1B2"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+</svg></span></span>
+      <svg viewBox="0 0 120 150" height="104" style="overflow:visible"><defs>
+    <linearGradient id="ps4b" x1="0" x2="1"><stop offset="0" stop-color="#EAF4FF"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#EAF4FF"/><stop offset="1" stop-color="#c0c8d1"/></linearGradient>
+    <linearGradient id="ps4c" x1="0" x2="1"><stop offset="0" stop-color="#f6f8fd"/><stop offset=".4" stop-color="#f8fafd"/><stop offset="1" stop-color="#c3c6ca"/></linearGradient>
+    <linearGradient id="ps4l" x1="0" x2="1"><stop offset="0" stop-color="#5AA7FF"/><stop offset=".4" stop-color="#8cc1ff"/><stop offset="1" stop-color="#4682c7"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><rect x="24" y="66" width="72" height="24" rx="7" fill="url(#ps4c)"/>
+      <rect x="20" y="86" width="80" height="58" rx="16" fill="url(#ps4b)"/>
+      <rect x="20" y="100" width="80" height="30" fill="url(#ps4l)" opacity=".9"/>
+      <text x="60" y="113" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".3">Glowvai Lab</text><text x="60" y="121" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#fff" opacity=".78">DEW BARRIER</text>
+      <rect x="26" y="90" width="6" height="48" rx="3" fill="#fff" opacity=".5"/></svg>
+      <div class="add">ADD</div>
+    </div>
+    <div style="margin-top:7px" class="row gap4"><span class="eta"><span class="ico"><svg
+  class="lucide lucide-timer"
+  xmlns="http://www.w3.org/2000/svg"
+  width="9"
+  height="9"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#3A4152"
+  stroke-width="2.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+</svg></span>14 MINS</span><span class="matchchip"><span class="ico"><svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="9"
+  height="9"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg></span>91%</span></div>
+    <div class="name">Dew Barrier Daily Hydrator Gel Cream</div>
+    <div class="size">50 g</div>
+    <div class="prices"><span class="p">₹499</span><span class="m">₹599</span></div>
+  </div><div class="pc" style="width:124px">
+    <div class="shot" style="background:#E6F2FF">
+      <div class="off">34%<br>OFF</div>
+      <span class="heart"><span class="ico"><svg
+  class="lucide lucide-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9AA1B2"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+</svg></span></span>
+      <svg viewBox="0 0 120 150" height="104" style="overflow:visible"><defs>
+    <linearGradient id="ps5b" x1="0" x2="1"><stop offset="0" stop-color="#E2F1FF"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#E2F1FF"/><stop offset="1" stop-color="#b9c6d1"/></linearGradient>
+    <linearGradient id="ps5c" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#cccccc"/></linearGradient>
+    <linearGradient id="ps5l" x1="0" x2="1"><stop offset="0" stop-color="#2C7BE5"/><stop offset=".4" stop-color="#6ba3ed"/><stop offset="1" stop-color="#2260b3"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><rect x="22" y="16" width="76" height="128" rx="8" fill="url(#ps5b)"/>
+      <path d="M22 26h76" stroke="#fff" stroke-dasharray="3 2" opacity=".7"/>
+      <ellipse cx="60" cy="74" rx="20" ry="25" fill="#fff" opacity=".75"/>
+      <ellipse cx="53" cy="70" rx="3" ry="2" fill="#2C7BE5"/><ellipse cx="67" cy="70" rx="3" ry="2" fill="#2C7BE5"/><path d="M54 84q6 4 12 0" stroke="#2C7BE5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <text x="60" y="116" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#151A25" letter-spacing=".3">Aqualis</text><text x="60" y="124" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#151A25" opacity=".78">HYALURONIC</text></svg>
+      <div class="add">ADD</div>
+    </div>
+    <div style="margin-top:7px" class="row gap4"><span class="eta"><span class="ico"><svg
+  class="lucide lucide-timer"
+  xmlns="http://www.w3.org/2000/svg"
+  width="9"
+  height="9"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#3A4152"
+  stroke-width="2.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+</svg></span>14 MINS</span></div>
+    <div class="name">Hyaluronic Glass Skin Sheet Mask</div>
+    <div class="size">1 pc</div>
+    <div class="prices"><span class="p">₹99</span><span class="m">₹150</span></div>
+  </div><div class="pc" style="width:124px">
+    <div class="shot" style="background:#F2EEFF">
+      <div class="off">22%<br>OFF</div>
+      <span class="heart"><span class="ico"><svg
+  class="lucide lucide-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9AA1B2"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+</svg></span></span>
+      <svg viewBox="0 0 120 150" height="104" style="overflow:visible"><defs>
+    <linearGradient id="ps6b" x1="0" x2="1"><stop offset="0" stop-color="#F4F0FF"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#F4F0FF"/><stop offset="1" stop-color="#c8c5d1"/></linearGradient>
+    <linearGradient id="ps6c" x1="0" x2="1"><stop offset="0" stop-color="#f0ebff"/><stop offset=".4" stop-color="#f4f1ff"/><stop offset="1" stop-color="#beb9cc"/></linearGradient>
+    <linearGradient id="ps6l" x1="0" x2="1"><stop offset="0" stop-color="#9D86FF"/><stop offset=".4" stop-color="#baaaff"/><stop offset="1" stop-color="#7a69c7"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><rect x="44" y="18" width="32" height="30" rx="7" fill="url(#ps6c)"/>
+      <rect x="34" y="44" width="52" height="100" rx="16" fill="url(#ps6b)"/>
+      <rect x="38" y="80" width="44" height="44" rx="4" fill="url(#ps6l)" opacity=".92"/>
+      <text x="60" y="97" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".3">Aqualis</text><text x="60" y="105" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#fff" opacity=".78">RICE TONER</text>
+      <rect x="39" y="50" width="5" height="88" rx="2.5" fill="#fff" opacity=".5"/></svg>
+      <div class="add">ADD</div>
+    </div>
+    <div style="margin-top:7px" class="row gap4"><span class="eta"><span class="ico"><svg
+  class="lucide lucide-timer"
+  xmlns="http://www.w3.org/2000/svg"
+  width="9"
+  height="9"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#3A4152"
+  stroke-width="2.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+</svg></span>14 MINS</span><span class="matchchip"><span class="ico"><svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="9"
+  height="9"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg></span>88%</span></div>
+    <div class="name">Rice Water Hydrating Toner</div>
+    <div class="size">150 ml</div>
+    <div class="prices"><span class="p">₹349</span><span class="m">₹450</span></div>
+  </div></div>
+  <div class="ckcard bill" style="padding:14px 16px 12px;margin-top:20px">
+    <div class="w8 f15" style="margin-bottom:6px">Bill details</div>
+    <div class="r"><span class="row gap4"><span class="ico"><svg
+  class="lucide lucide-receipt-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+  <path d="M14 8H8" />
+  <path d="M16 12H8" />
+  <path d="M13 16H8" />
+</svg></span>MRP total</span><span class="row gap6"><b>₹1,448</b></span></div>
+    <div class="r"><span class="row gap4"><span class="ico"><svg
+  class="lucide lucide-badge-percent"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+  <path d="m15 9-6 6" />
+  <path d="M9 9h.01" />
+  <path d="M15 15h.01" />
+</svg></span>Product discount</span><span class="row gap6"><b style="color:#0E9F6E">−₹300</b></span></div>
+    <div class="r"><span class="row gap4"><span class="ico"><svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg></span>Packaging charge <span class="ico"><svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9AA1B2"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg></span></span><span class="row gap6"><b>₹10</b></span></div>
+    <div class="r"><span class="row gap4"><span class="ico"><svg
+  class="lucide lucide-bike"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18.5" cy="17.5" r="3.5" />
+  <circle cx="5.5" cy="17.5" r="3.5" />
+  <circle cx="15" cy="5" r="1" />
+  <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+</svg></span>Delivery fee</span><span class="row gap6"><span class="strike f12">₹30</span><b style="color:#0050FF">FREE</b></span></div>
+    <div class="r"><span class="row gap4"><span class="ico"><svg
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg></span>Beauty Protect</span><span class="row gap6"><b style="color:#0050FF">FREE</b></span></div>
+    
+    <div class="r"><span class="row gap4"><span class="ico"><svg
+  class="lucide lucide-wallet"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+</svg></span>Glow Cash</span><span class="row gap6"><b style="color:#0E9F6E">−₹50</b></span></div>
+    <div style="border-top:1.5px dashed #E1E5EE;margin:8px 0 6px"></div>
+    <div class="r" style="font-size:15px"><span class="w8" style="color:#151A25">To pay</span><span class="w8 f16 tnum" style="color:#151A25">₹1,108</span></div>
+    <div class="row gap6" style="margin-top:8px;padding:9px 12px;border-radius:12px;background:#E7F8F0;color:#0B7A55;font-size:12px;font-weight:700"><span class="ico"><svg
+  class="lucide lucide-party-popper"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0B7A55"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5.8 11.3 2 22l10.7-3.79" />
+  <path d="M4 3h.01" />
+  <path d="M22 8h.01" />
+  <path d="M15 2h.01" />
+  <path d="M22 20h.01" />
+  <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" />
+  <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17" />
+  <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7" />
+  <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" />
+</svg></span>You're saving ₹380 on this order</div>
+  </div>
+  <div class="ckcard" style="padding:14px 16px">
+    <div class="w8 f14">Cancellation policy</div>
+    <div class="f12 muted w5" style="line-height:1.5;margin-top:4px">Orders can be cancelled free until the store starts packing (usually within 2 mins). After that, Beauty Protect covers you if a product doesn't suit your skin.</div>
+  </div>
+  <div class="px16 row gap8" style="margin-top:12px;margin-bottom:200px">
+    <div style="flex:1;padding:10px;border-radius:14px;background:#fff;border:1px solid #EBEEF4" class="col"><span><span class="ico"><svg
+  class="lucide lucide-badge-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0050FF"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+  <path d="m9 12 2 2 4-4" />
+</svg></span></span><span class="f12 w8 mt8">100% genuine</span><span class="f10 muted w6">Brand-sourced</span></div><div style="flex:1;padding:10px;border-radius:14px;background:#fff;border:1px solid #EBEEF4" class="col"><span><span class="ico"><svg
+  class="lucide lucide-lock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0050FF"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg></span></span><span class="f12 w8 mt8">Secure payments</span><span class="f10 muted w6">UPI · cards · COD</span></div><div style="flex:1;padding:10px;border-radius:14px;background:#fff;border:1px solid #EBEEF4" class="col"><span><span class="ico"><svg
+  class="lucide lucide-rotate-ccw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0050FF"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</svg></span></span><span class="f12 w8 mt8">Easy returns</span><span class="f10 muted w6">Within 14 days</span></div>
+  </div>
+  <div class="sticky">
+    <div class="row gap10" style="padding:2px 2px 12px">
+      <span class="ic-sq" style="width:34px;height:34px;border-radius:11px;background:#F1F5FF"><span class="ico"><svg
+  class="lucide lucide-house"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0050FF"
+  stroke-width="2.3"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg></span></span>
+      <div style="flex:1;min-width:0"><div class="f13 w8">Delivering to Home</div><div class="f12 muted w5 ellipsis">A8 FF6, Vambay Colony A Block, Vijayawada</div></div>
+      <span class="f13 w8 blue">Change</span>
+    </div>
+    <div class="row gap10">
+      <div class="col" style="flex:none;width:96px">
+        <span class="row gap4 f10 w8 muted" style="letter-spacing:.06em">PAY USING <span class="ico"><svg
+  class="lucide lucide-chevron-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6B7385"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 15-6-6-6 6" />
+</svg></span></span>
+        <span class="row gap6" style="margin-top:4px"><span class="upi" style="width:24px;height:24px;background:conic-gradient(from 200deg,#4285F4 0 25%,#34A853 0 50%,#FBBC05 0 75%,#EA4335 0);font-size:12.5px"><span style="width:14px;height:14px;border-radius:8px;background:#fff;color:#4285F4;display:flex;align-items:center;justify-content:center;font-size:14px">G</span></span><span class="f13 w8">GPay UPI</span></span>
+      </div>
+      <div class="paybar" style="flex:1">
+        <div class="col" style="padding:0 14px;flex:1"><span class="w8 f16 tnum">₹1,108</span><span class="f10 w7" style="opacity:.8;letter-spacing:.06em">TOTAL</span></div>
+        <div class="row gap4" style="padding:0 16px;height:100%;border-left:1px solid rgba(255,255,255,.22);font-weight:800;font-size:15px">Pay <span class="ico"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></div>
+      </div>
+    </div>
+  </div><div class="home-ind "></div></div></body></html>
