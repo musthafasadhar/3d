@@ -140,7 +140,7 @@ function s105() {
 /* ------------------------------------------------------- 106 on the way */
 function riderCard(o = {}) {
   return `<div class="row gap12">
-    <div style="position:relative">${avatar(photo('m-smile'), 52)}<span style="position:absolute;right:-4px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#0050FF;border:2px solid #fff;display:flex;align-items:center;justify-content:center">${icon('bike', 12, '#fff', 2.4)}</span></div>
+    <div style="position:relative">${avatar(photo('m-cap2'), 52)}<span style="position:absolute;right:-4px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#0050FF;border:2px solid #fff;display:flex;align-items:center;justify-content:center">${icon('bike', 12, '#fff', 2.4)}</span></div>
     <div style="flex:1;min-width:0"><div class="w8 f16">Ravi Teja</div>
       <div class="row gap6 f12 w6 muted mt4"><span class="rating">${starFill(12)}<b style="color:#151A25">4.9</b></span>· 1,240 deliveries</div>
       <div class="f11 w7 mt4" style="color:#3A4152">Electric bike · <span class="tnum" style="background:#F1F3F8;border-radius:5px;padding:1px 5px">AP 16 EV 4821</span></div></div>
@@ -229,7 +229,7 @@ function stars(n, s = 30, gap = 8) {
 function s109() {
   return `${statusBar()}${topBar('Rate your order', { sub: 'Order #GV2907 · delivered 7:57 PM', close: true })}
   <div style="height:688px;overflow:hidden">
-  ${card(`<div class="row gap12">${avatar(photo('m-smile'), 52)}<div style="flex:1"><div class="f12 muted w6">How was your delivery with</div><div class="w8 f16">Ravi Teja</div></div><span class="pill" style="background:#E7F8F0;color:#0E9F6E;height:22px">ON TIME</span></div>
+  ${card(`<div class="row gap12">${avatar(photo('m-cap2'), 52)}<div style="flex:1"><div class="f12 muted w6">How was your delivery with</div><div class="w8 f16">Ravi Teja</div></div><span class="pill" style="background:#E7F8F0;color:#0E9F6E;height:22px">ON TIME</span></div>
     <div class="row center" style="margin-top:16px">${stars(5, 36, 10)}</div>
     <div class="f13 w8" style="text-align:center;margin-top:8px;color:#B7791F">Loved it!</div>
     <div class="row gap8" style="margin-top:14px;flex-wrap:wrap;justify-content:center">
