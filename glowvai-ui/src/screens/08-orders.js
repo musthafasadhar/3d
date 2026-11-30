@@ -34,27 +34,27 @@ function mapView(o = {}) {
       <polyline points="${pts(ahead)}" fill="none" stroke="#0050FF" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   }
   const blocks = [];
-  for (let r = 0; r < 9; r++) for (let c = 0; c < 8; c++) {
+  for (let r = -2; r < 12; r++) for (let c = -2; c < 10; c++) {
     const x = c * 52 - 6 + (r % 2) * 8, y = r * 54 - 10;
     blocks.push(`<rect x="${x}" y="${y}" width="${40 + ((r * 7 + c * 3) % 9)}" height="${40 + ((r * 5 + c) % 8)}" rx="6" fill="#F4F6FA"/>`);
   }
   const trees = (cx, cy) => [[0, 0], [10, 6], [-8, 8], [4, 14], [16, -4]].map(([a, b]) => `<circle cx="${cx + a}" cy="${cy + b}" r="4" fill="#BFE3C7"/>`).join('');
-  const svg = `<svg width="390" height="470" viewBox="0 0 390 470" style="position:absolute;left:0;top:0">
-    <rect width="390" height="470" fill="#E8EDF5"/>
+  const svg = `<svg width="590" height="720" viewBox="-100 -100 590 720" style="position:absolute;left:-100px;top:-100px">
+    <rect x="-100" y="-100" width="590" height="720" fill="#E8EDF5"/>
     ${blocks.join('')}
     <path d="M232 214 h70 a8 8 0 0 1 8 8 v40 a8 8 0 0 1 -8 8 h-70 a8 8 0 0 1 -8 -8 v-40 a8 8 0 0 1 8 -8z" fill="#D9EFDD"/>${trees(250, 236)}
     <path d="M20 380 h80 a10 10 0 0 1 10 10 v60 h-100 v-60 a10 10 0 0 1 10 -10z" fill="#D9EFDD"/>${trees(46, 408)}
-    <path d="M-20 66 C 70 100, 150 52, 236 90 S 350 124, 410 92" fill="none" stroke="#C9DEF6" stroke-width="26"/>
-    <path d="M-20 66 C 70 100, 150 52, 236 90 S 350 124, 410 92" fill="none" stroke="#B7D2F1" stroke-width="2" stroke-dasharray="6 8" opacity=".9"/>
+    <path d="M-120 40 C -60 50, -40 80, -20 66 C 70 100, 150 52, 236 90 S 350 124, 410 92 S 480 80, 520 90" fill="none" stroke="#C9DEF6" stroke-width="26"/>
+    <path d="M-120 40 C -60 50, -40 80, -20 66 C 70 100, 150 52, 236 90 S 350 124, 410 92 S 480 80, 520 90" fill="none" stroke="#B7D2F1" stroke-width="2" stroke-dasharray="6 8" opacity=".9"/>
     <g stroke="#DCE2EC" fill="none" stroke-linecap="round">
-      <path d="M-10 172 H400 M300 -10 V470 M-10 238 H210 M230 360 H400 M60 130 V470 M240 120 V300 M-10 430 H400" stroke-width="10"/>
-      <path d="M-10 334 L400 252" stroke-width="18"/><path d="M148 -10 L176 470" stroke-width="18"/>
+      <path d="M-100 172 H500 M300 -100 V620 M-100 238 H210 M230 360 H500 M60 130 V620 M240 120 V300 M-100 430 H500 M-40 -100 V620 M420 -100 V620 M-100 520 H500" stroke-width="10"/>
+      <path d="M-100 352 L500 232" stroke-width="18"/><path d="M142 -100 L182 620" stroke-width="18"/>
     </g>
     <g stroke="#fff" fill="none" stroke-linecap="round">
-      <path d="M-10 172 H400 M300 -10 V470 M-10 238 H210 M230 360 H400 M60 130 V470 M240 120 V300 M-10 430 H400" stroke-width="7"/>
-      <path d="M-10 334 L400 252" stroke-width="14"/><path d="M148 -10 L176 470" stroke-width="14"/>
+      <path d="M-100 172 H500 M300 -100 V620 M-100 238 H210 M230 360 H500 M60 130 V620 M240 120 V300 M-100 430 H500 M-40 -100 V620 M420 -100 V620 M-100 520 H500" stroke-width="7"/>
+      <path d="M-100 352 L500 232" stroke-width="14"/><path d="M142 -100 L182 620" stroke-width="14"/>
     </g>
-    <path d="M-10 334 L400 252" stroke="#FFE8A3" stroke-width="2" opacity=".8"/>
+    <path d="M-100 352 L500 232" stroke="#FFE8A3" stroke-width="2" opacity=".8"/>
     <g font-family="Plus Jakarta Sans" font-weight="700" fill="#8A94A8" font-size="9" letter-spacing=".4">
       <text transform="translate(236 287) rotate(-11.3)">MG ROAD</text>
       <text transform="translate(177 410) rotate(86.6)">ELURU ROAD</text>
@@ -74,7 +74,8 @@ function mapView(o = {}) {
     rider = pin(p.x, p.y, `<div style="position:relative;width:46px;height:46px"><i style="position:absolute;inset:-14px;border-radius:50%;background:rgba(0,80,255,.14)"></i><i style="position:absolute;inset:-5px;border-radius:50%;background:rgba(0,80,255,.2)"></i>
       <div style="position:absolute;inset:0;border-radius:50%;background:linear-gradient(160deg,#2F72FF,#0040E6);border:3px solid #fff;box-shadow:0 8px 18px -6px rgba(0,60,220,.7);display:flex;align-items:center;justify-content:center">${icon('bike', 22, '#fff', 2.2)}</div></div>`);
   }
-  const zoom = o.zoom ? `transform:scale(${o.zoom});transform-origin:${o.origin || '300px 128px'};` : '';
+  const v = o.view; // {z,cx,cy,tx,ty}
+  const zoom = v ? `transform:translate(${v.tx - v.z * v.cx}px,${v.ty - v.z * v.cy}px) scale(${v.z});transform-origin:0 0;` : '';
   return `<div style="position:absolute;left:0;top:0;width:390px;height:${h}px;overflow:hidden">
     <div style="position:absolute;inset:0;${zoom}">${svg}${store}${home}${rider}${o.extra || ''}</div>
     <div style="position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(232,237,245,.95),rgba(232,237,245,0))"></div>
@@ -110,7 +111,7 @@ const PAST = [P.salicylic, P.ceramide, P.lipbalm];
 
 /* ---------------------------------------------------- 105 store packing */
 function s105() {
-  return `${mapView({ h: 420, mode: 'plan', extra: `<div style="position:absolute;left:${ROUTE[0][0] - 12}px;top:${ROUTE[0][1] + 28}px;background:#fff;border-radius:10px;padding:5px 9px;font-size:11px;font-weight:800;box-shadow:0 6px 14px -6px rgba(10,30,80,.35);white-space:nowrap">Sri Durga Beauty Store</div>` })}
+  return `${mapView({ h: 420, mode: 'plan', view: { z: .82, cx: 196, cy: 220, tx: 190, ty: 224 }, extra: `<div style="position:absolute;left:${ROUTE[0][0] - 12}px;top:${ROUTE[0][1] + 28}px;background:#fff;border-radius:10px;padding:5px 9px;font-size:11px;font-weight:800;box-shadow:0 6px 14px -6px rgba(10,30,80,.35);white-space:nowrap">Sri Durga Beauty Store</div>` })}
   <div style="position:absolute;top:0;left:0;right:0;z-index:6">${statusBar(false)}</div>
   ${floatBtn('arrow-left', 'left:16px')}${floatBtn('headphones', 'right:16px', 'Help')}
   <div style="position:absolute;left:0;right:0;top:330px;bottom:0;background:#F5F7FB;border-radius:28px 28px 0 0;box-shadow:0 -10px 30px -12px rgba(10,30,80,.25);overflow:hidden;z-index:8">
@@ -125,7 +126,7 @@ function s105() {
     </div>
     <div style="margin:14px 16px 0;background:#fff;border-radius:20px;border:1px solid #E6E9F0;padding:14px">
       <div class="row gap12">${iconTile('store', '#E9F0FF', '#0050FF', 44, 14)}
-        <div style="flex:1;min-width:0"><div class="w8 f15">Sri Durga Beauty Store</div><div class="f12 muted w6 mt4">Partner store · Benz Circle · 1.8 km away</div></div>
+        <div style="flex:1;min-width:0"><div class="w8 f15">Sri Durga Beauty Store</div><div class="f12 muted w6 mt4">Partner store · Benz Circle · 1.8 km</div></div>
         <div class="iconbtn bg" style="width:40px;height:40px">${icon('phone', 18, '#0050FF', 2.2)}</div></div>
       <div class="row between f12 w7" style="margin-top:14px"><span>Packing 1 of 2 items</span><span class="blue">Sealed & quality-checked</span></div>
       <div class="progress" style="margin-top:8px"><i style="width:55%"></i></div>
@@ -147,7 +148,7 @@ function riderCard(o = {}) {
 }
 function s106() {
   const p = pointAt(0.52);
-  return `${mapView({ h: 470, t: 0.52, extra: `<div style="position:absolute;left:${p.x}px;top:${p.y - 70}px;transform:translateX(-50%);background:#151A25;color:#fff;border-radius:12px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)">6 mins away<i style="position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#151A25;transform:translateX(-50%) rotate(45deg)"></i></div>` })}
+  return `${mapView({ h: 470, t: 0.52, view: { z: .92, cx: 196, cy: 220, tx: 192, ty: 236 }, extra: `<div style="position:absolute;left:${p.x}px;top:${p.y - 70}px;transform:translateX(-50%);background:#151A25;color:#fff;border-radius:12px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)">6 mins away<i style="position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#151A25;transform:translateX(-50%) rotate(45deg)"></i></div>` })}
   <div style="position:absolute;top:0;left:0;right:0;z-index:6">${statusBar(false)}</div>
   ${floatBtn('arrow-left', 'left:16px')}${floatBtn('share-2', 'right:16px', 'Share')}
   <div style="position:absolute;right:16px;top:330px;width:42px;height:42px;border-radius:14px;background:#fff;box-shadow:0 6px 16px -6px rgba(10,30,80,.3);display:flex;align-items:center;justify-content:center;z-index:6">${icon('locate-fixed', 20, '#0050FF', 2.2)}</div>
@@ -167,7 +168,7 @@ function s106() {
 
 /* ------------------------------------------------------- 107 arriving */
 function s107() {
-  return `${mapView({ h: 420, t: 0.985, zoom: 1.55, origin: '300px 150px' })}
+  return `${mapView({ h: 420, t: 0.93, view: { z: 1.5, cx: 300, cy: 140, tx: 220, ty: 214 } })}
   <div style="position:absolute;top:0;left:0;right:0;z-index:6">${statusBar(false)}</div>
   ${floatBtn('arrow-left', 'left:16px')}${floatBtn('headphones', 'right:16px', 'Help')}
   <div style="position:absolute;left:0;right:0;top:340px;bottom:0;background:#F5F7FB;border-radius:28px 28px 0 0;box-shadow:0 -10px 30px -12px rgba(10,30,80,.25);z-index:8;overflow:hidden">
@@ -191,7 +192,7 @@ function s107() {
 function s108() {
   const confetti = Array.from({ length: 34 }, (_, i) => {
     const c = ['#FFE15A', '#FF8FB1', '#8FDCFF', '#fff', '#7CF0C4'][i % 5];
-    const x = (i * 47) % 380, y = 40 + (i * 61) % 250, r = (i * 37) % 180;
+    const x = i % 2 ? 8 + (i * 13) % 80 : 300 + (i * 11) % 80, y = 60 + (i * 61) % 240, r = (i * 37) % 180;
     return i % 3 === 0 ? `<i style="position:absolute;left:${x}px;top:${y}px;width:6px;height:6px;border-radius:50%;background:${c};opacity:.85"></i>` : `<i style="position:absolute;left:${x}px;top:${y}px;width:${5 + i % 4}px;height:${11 + i % 5}px;border-radius:2px;background:${c};transform:rotate(${r}deg);opacity:.9"></i>`;
   }).join('');
   const tips = [
@@ -238,8 +239,6 @@ function s109() {
   <div style="margin:10px 16px 0;background:#fff;border-radius:20px;border:1px solid #E6E9F0">
     ${[[P.niacin, 4, 'Too early? Rate after 7 days of use'], [P.spf, 0, 'Tap to rate · how does it feel on skin?']].map(([p, n, sub]) => `<div class="list-row" style="padding:14px">${thumb(p, 52, 14)}<div style="flex:1;min-width:0"><div class="f13 w7 ellipsis">${p.name}</div><div style="margin-top:6px">${stars(n, 20, 5)}</div><div class="f11 muted w6" style="margin-top:5px">${sub}</div></div></div>`).join('')}
   </div>
-  ${secLabel('ANYTHING ELSE?')}
-  <div style="margin:10px 16px 0;height:84px;border-radius:16px;background:#fff;border:1.5px solid #E6E9F0;padding:12px 14px" class="f14 w5 muted2">Packaging, freshness, how the products feel…</div>
   </div>
   ${ctaBar(`<div class="btn btn-primary">Submit rating</div>`)}`;
 }
@@ -302,7 +301,7 @@ function s112() {
   return `${statusBar()}${topBar('Order again', { sub: 'Your staples, one tap away', actions: ['search'] })}
   <div class="row gap12" style="margin:4px 16px 0;padding:14px;border-radius:20px;background:linear-gradient(120deg,#FFF6DA,#FFEBC9);position:relative;overflow:hidden">
     <div style="width:64px;height:72px;border-radius:16px;background:#fff;display:flex;align-items:flex-end;justify-content:center;flex:none">${packshot(P.spf, 66)}</div>
-    <div style="flex:1;min-width:0"><div class="row gap4 f11 w8" style="color:#B7791F;letter-spacing:.05em">${icon('hourglass', 12, '#B7791F', 2.6)}RUNNING LOW</div><div class="f14 w8" style="margin-top:4px;line-height:1.3">Your SPF 50 runs out in ~5 days</div><div class="f11 w6" style="color:#7A5A1A;margin-top:2px">Based on daily use since 2 Nov</div></div>
+    <div style="flex:1;min-width:0"><div class="row gap4 f11 w8" style="color:#B7791F;letter-spacing:.05em">${icon('hourglass', 12, '#B7791F', 2.6)}RUNNING LOW</div><div class="f14 w8" style="margin-top:4px;line-height:1.3">SPF 50 runs out in ~5 days</div><div class="f11 w6" style="color:#7A5A1A;margin-top:2px">Based on daily use since 2 Nov</div></div>
     <div class="col" style="align-items:flex-end;gap:6px"><span class="w8 f14">₹599</span><div style="height:32px;padding:0 12px;border-radius:10px;background:#151A25;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center">ADD</div></div>
   </div>
   <div class="row gap8 px16" style="margin-top:16px;overflow:hidden">${['All · 14', 'Skincare', 'Lip care', 'Sunscreen', 'Hair'].map((t, i) => `<span class="chip ${i === 0 ? 'on' : ''}" style="height:32px">${t}</span>`).join('')}</div>
@@ -407,7 +406,7 @@ function s116() {
   </div>
   <div style="margin:14px 16px 0;padding:14px;border-radius:20px;background:linear-gradient(120deg,#E8FBEF,#F3FCF6);border:1px solid #CDEFD9" class="row gap12">
     <span style="width:44px;height:44px;border-radius:14px;background:#1FAF5A;display:flex;align-items:center;justify-content:center;flex:none">${icon('message-circle', 22, '#fff', 2.3)}</span>
-    <div style="flex:1"><div class="f14 w8">Chat with us on WhatsApp</div><div class="f12 w6 mt4" style="color:#2F7D52">Real people · replies in ~2 mins · 8 AM–11 PM</div></div>${icon('arrow-up-right', 20, '#1FAF5A', 2.4)}
+    <div style="flex:1"><div class="f14 w8">Chat with us on WhatsApp</div><div class="f12 w6 mt4" style="color:#2F7D52">Real people · replies in ~2 mins</div></div>${icon('arrow-up-right', 20, '#1FAF5A', 2.4)}
   </div>
   <div class="row gap10" style="margin:10px 16px 0"><div class="btn btn-ghost btn-md" style="flex:1">${icon('messages-square', 17, '#151A25', 2.2)}Chat in app</div><div class="btn btn-ghost btn-md" style="flex:1">${icon('phone-incoming', 17, '#151A25', 2.2)}Request call</div></div>
   ${homeInd()}`;
@@ -426,13 +425,13 @@ function s117() {
     <div class="iconbtn">${icon('phone', 20, '#151A25', 2.2)}</div>
   </div>
   <div style="padding:6px 16px 0;height:600px;overflow:hidden;background:#F5F7FB">
-    <div class="row center" style="margin-top:8px"><span class="f11 w7 muted" style="background:#EBEEF4;border-radius:999px;padding:4px 10px">Today, 10:08 AM</span></div>
+    <div class="row center" style="margin-top:4px"><span class="f11 w7 muted" style="background:#EBEEF4;border-radius:999px;padding:4px 10px">Today, 10:08 AM</span></div>
     ${bot('Hi Priya! I\'m Glow. Which order do you need help with?', { mt: 12 })}
     <div style="margin:8px 0 0 38px;width:250px;background:#fff;border:1.5px solid #0050FF;border-radius:16px;padding:10px" class="row gap10">${thumb(P.salicylic, 40, 10)}<div style="flex:1;min-width:0"><div class="f12 w8">#GV2841 · 26 Nov</div><div class="f11 muted w6">3 items · ₹1,033</div></div>${icon('circle-check', 18, '#0050FF', 2.4)}</div>
     ${me('The salicylic serum is giving me small red bumps on my cheeks 😕', '10:09 AM')}
-    ${bot('I\'m sorry — please pause it for now and keep your routine gentle: cleanser, moisturiser, SPF. Connecting you to a skin advisor.')}
+    ${bot('So sorry, Priya. Please pause it for now — connecting you to a skin advisor.')}
     <div class="row center" style="margin-top:12px"><span class="f11 w7" style="color:#0E9F6E;background:#E7F8F0;border-radius:999px;padding:4px 10px">Sravani joined the chat</span></div>
-    ${bot('Hi Priya, I\'ve raised a Beauty Protect claim for you. No need to send it back first — a rider will pick it up tomorrow.', { av: agent })}
+    ${bot('Done! Claim raised — a rider picks it up tomorrow. Refund on pickup.', { av: agent })}
     <div style="margin:8px 0 0 38px;width:250px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #E6E9F0">
       <div style="padding:10px 12px;background:linear-gradient(120deg,#0050FF,#3A86FF);color:#fff" class="row gap8">${icon('shield-check', 16, '#fff', 2.4)}<span class="f12 w8">Claim #BP-1182 approved</span></div>
       <div class="row between" style="padding:10px 12px"><div><div class="w8 f16 tnum">₹499</div><div class="f11 muted w6">to Glow Cash on pickup</div></div><span class="f12 w8 blue">Track</span></div>
@@ -455,7 +454,7 @@ function s118() {
         <div class="f12 muted w6 mt4">You cancelled before packing</div></div>
       <img src="${char('hoodie-boy.png')}" style="position:absolute;right:-6px;top:12px;width:170px;height:auto">
     </div>
-    <div style="padding:14px 16px" class="row gap12">${iconTile('wallet', '#E7F8F0', '#0E9F6E', 42, 13)}<div style="flex:1"><div class="f14 w8">₹848 refunded to Glow Cash</div><div class="f12 w6 mt4" style="color:#0E9F6E">Credited instantly · 7:12 PM</div></div></div>
+    <div style="padding:14px 16px" class="row gap12">${iconTile('wallet', '#E7F8F0', '#0E9F6E', 42, 13)}<div style="flex:1"><div class="f14 w8">₹1,004 refunded to Glow Cash</div><div class="f12 w6 mt4" style="color:#0E9F6E">Credited instantly · 7:12 PM</div></div></div>
     <div class="divider" style="margin:0 16px"></div>
     <div class="row gap10" style="padding:12px 16px;align-items:flex-start">${icon('info', 16, '#6B7385', 2.2)}<span class="f12 w6 muted" style="line-height:1.45">Paid by UPI? Choose "Move to bank" anytime — it reaches priya.k@okaxis in 2–5 working days.</span></div>
   </div>
@@ -464,13 +463,12 @@ function s118() {
     ${[P.vitc, P.toner].map((p) => `<div class="list-row" style="padding:12px 14px"><div style="opacity:.55">${thumb(p, 46, 12)}</div><div style="flex:1;min-width:0"><div class="f13 w7 ellipsis" style="color:#6B7385">${p.name}</div><div class="f11 muted2 w6 mt4">${p.size} · Qty 1</div></div><span class="w7 f13 strike tnum">${rupee(p.price)}</span></div>`).join('')}
   </div>
   <div class="row gap10" style="margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:#F1F5FF">${icon('message-square-text', 17, '#0050FF', 2.2)}<span class="f12 w7" style="flex:1;color:#2B4A9A">Reason: Ordered by mistake · Thanks for telling us</span></div>
-  <div class="row between" style="margin:22px 16px 0"><div><div class="w8 f16">Still want these?</div><div class="sec-sub">Same price for the next 2 hours</div></div><span class="pill" style="background:#FFF6E5;color:#B7791F;height:22px">${icon('timer', 11, '#B7791F', 2.6)}1:58:20</span></div>
-  ${ctaBar(`<div class="btn btn-primary">${icon('rotate-ccw', 18, '#fff', 2.3)}Reorder both · ₹994</div>`)}`;
+  ${ctaBar(`<div class="row between" style="margin-bottom:10px"><span class="f13 w7">Changed your mind? Same prices held</span><span class="pill" style="background:#FFF6E5;color:#B7791F;height:22px">${icon('timer', 11, '#B7791F', 2.6)}1:58:20</span></div><div class="btn btn-primary">${icon('rotate-ccw', 18, '#fff', 2.3)}Reorder both · ₹994</div>`)}`;
 }
 
 /* ------------------------------------------------------- 119 delayed */
 function s119() {
-  return `${mapView({ h: 470, t: 0.3 })}
+  return `${mapView({ h: 470, t: 0.3, view: { z: .92, cx: 196, cy: 220, tx: 192, ty: 250 } })}
   <div style="position:absolute;top:0;left:0;right:0;z-index:6">${statusBar(false)}</div>
   ${floatBtn('arrow-left', 'left:16px')}${floatBtn('headphones', 'right:16px', 'Help')}
   <div style="position:absolute;left:16px;right:16px;top:116px;z-index:6;border-radius:16px;background:#fff;box-shadow:0 10px 24px -10px rgba(10,30,80,.35);padding:10px 12px" class="row gap10">${iconTile('cloud-rain', '#FFF6E5', '#B7791F', 34, 11)}<div style="flex:1"><div class="f13 w8">Heavy rain near Benz Circle</div><div class="f11 w6 muted">Riders are taking it slow for safety</div></div></div>

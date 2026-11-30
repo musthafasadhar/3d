@@ -136,9 +136,7 @@ const s070 = `
       ${[['scan-face', 'Take a selfie', '10 sec'], ['sparkles', 'Get 4 markers', 'on-device'], ['shopping-bag', 'Matched routine', 'from ₹199']].map(([i, a, b], k) => `<div class="col" style="flex:1;align-items:center;text-align:center;position:relative">${k ? '<span style="position:absolute;left:-14px;top:15px;width:28px;border-top:1.5px dashed #C9D6F5"></span>' : ''}<span style="width:36px;height:36px;border-radius:12px;background:#E9F0FF;display:flex;align-items:center;justify-content:center">${icon(i, 18, '#0050FF', 2.2)}</span><span class="f12 w8" style="margin-top:7px">${a}</span><span class="f11 muted w6">${b}</span></div>`).join('')}
     </div>
   </div>
-  <div class="row" style="margin-top:12px;justify-content:center;gap:14px">
-    ${[['lock', 'On your phone'], ['user-round-x', 'No sign-up'], ['gift', 'Always free']].map(([i, t]) => `<span class="row gap4 f11 w7" style="color:#3A4152;white-space:nowrap">${icon(i, 13, '#0050FF', 2.4)}${t}</span>`).join('')}
-  </div>
+
 </div>
 ${dock(`${primary('Start my scan', 'scan-face')}<div class="f11 muted w5" style="text-align:center;margin-top:10px">Cosmetic insights, not medical advice. For skin conditions, see a dermatologist.</div>`)}`;
 
@@ -191,7 +189,7 @@ ${topBar('Before you scan', { sub: 'Takes 10 seconds — better light, better re
     ${prepTile('Soft, even light', 'Face a window. Avoid light from behind.', { bg: 'linear-gradient(160deg,#FFF4D6,#FFE2A8)', html: `<div style="position:absolute;left:14px;top:14px;width:58px;height:74px;border-radius:8px;background:#fff;border:3px solid #F3C66B;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px"><i style="background:#CFE9FF;border-radius:3px"></i><i style="background:#CFE9FF;border-radius:3px"></i><i style="background:#CFE9FF;border-radius:3px"></i><i style="background:#CFE9FF;border-radius:3px"></i></div><div style="position:absolute;right:12px;bottom:-4px">${blob(66, 'happy', { cheeks: true })}</div><div style="position:absolute;left:70px;top:30px;width:50px;height:46px;background:linear-gradient(90deg,rgba(255,236,170,.9),rgba(255,236,170,0));clip-path:polygon(0 0,100% 30%,100% 70%,0 100%)"></div>` }, true)}
     ${prepTile('Bare skin', 'No makeup or sunscreen tint.', { bg: 'linear-gradient(160deg,#FFE9EF,#FFD3DF)', html: `<div style="position:absolute;left:12px;top:22px">${packshot(P.compact, 58)}</div><span style="position:absolute;left:58px;top:18px;width:26px;height:26px;border-radius:50%;background:#E5484D;border:2.5px solid #fff;display:flex;align-items:center;justify-content:center">${icon('x', 14, '#fff', 3.2)}</span><div style="position:absolute;right:12px;bottom:-4px">${blob(62, 'happy')}</div>` }, true)}
     ${prepTile('Hair off your face', 'Clip or tie it back.', { bg: 'linear-gradient(160deg,#EFEAFF,#DCD2FF)', html: `<div style="position:relative">${blob(78, 'happy')}<div style="position:absolute;left:4px;top:-6px;width:70px;height:26px;border-radius:30px 30px 6px 6px;background:#5A3A22"></div><div style="position:absolute;right:-6px;top:-2px;width:18px;height:12px;border-radius:4px;background:#FF7FA3;transform:rotate(20deg)"></div></div>` }, false)}
-    ${prepTile('Glasses off', 'Reflections hide your T-zone.', { bg: 'linear-gradient(160deg,#E2F6F3,#C7EEE7)', html: `<div style="position:relative">${blob(78, 'think')}<svg style="position:absolute;left:52px;top:-8px;transform:rotate(24deg)" width="64" height="26" viewBox="0 0 64 26"><circle cx="14" cy="13" r="10" fill="rgba(255,255,255,.5)" stroke="#151A25" stroke-width="2.4"/><circle cx="46" cy="13" r="10" fill="rgba(255,255,255,.5)" stroke="#151A25" stroke-width="2.4"/><path d="M24 12h12" stroke="#151A25" stroke-width="2.4"/></svg></div>` }, false)}
+    ${prepTile('Glasses off', 'Reflections hide your T-zone.', { bg: 'linear-gradient(160deg,#E2F6F3,#C7EEE7)', html: `<div style="position:relative">${blob(78, 'think')}<svg style="position:absolute;left:7px;top:22px;transform:rotate(-6deg)" width="64" height="26" viewBox="0 0 64 26"><circle cx="14" cy="13" r="10" fill="rgba(255,255,255,.5)" stroke="#151A25" stroke-width="2.4"/><circle cx="46" cy="13" r="10" fill="rgba(255,255,255,.5)" stroke="#151A25" stroke-width="2.4"/><path d="M24 12h12" stroke="#151A25" stroke-width="2.4"/></svg></div>` }, false)}
   </div>
   <div class="row gap10" style="margin-top:14px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #E9ECF3">
     ${icon('smile', 20, '#0050FF', 2.2)}<span class="f13 w6" style="flex:1">Keep a relaxed, neutral expression</span><span class="toggle on"></span>
@@ -337,11 +335,11 @@ ${topBar('Texture', { sub: 'Smoothness & pore visibility', actions: ['info'] })}
     <img src="${photo('w-pinkbg')}" style="position:absolute;left:-24px;top:-118px;width:430px;height:auto">
     <svg width="358" height="262" style="position:absolute;inset:0">
       <path d="M150 74 Q179 60 208 74 L204 112 Q200 150 196 176 L162 176 Q158 150 154 112 Z" fill="rgba(123,92,255,.28)" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>
-      <ellipse cx="120" cy="190" rx="34" ry="28" fill="rgba(123,92,255,.42)" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>
-      <ellipse cx="238" cy="190" rx="34" ry="28" fill="rgba(123,92,255,.22)" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>
-      <ellipse cx="179" cy="262" rx="30" ry="18" fill="rgba(123,92,255,.12)" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <ellipse cx="118" cy="212" rx="34" ry="26" fill="rgba(123,92,255,.42)" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <ellipse cx="240" cy="212" rx="34" ry="26" fill="rgba(123,92,255,.22)" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>
+      
     </svg>
-    ${[['T-zone', '64', 'left:196px;top:58px'], ['Left cheek', '61', 'left:16px;top:150px'], ['Right cheek', '73', 'right:14px;top:150px'], ['Chin', '82', 'left:216px;top:252px']].map(([n, v, pos]) => `<span class="gchip" style="position:absolute;${pos};height:28px;padding:0 10px;font-size:11px;background:rgba(20,16,50,.5)">${n}<b style="font-weight:800">${v}</b></span>`).join('')}
+    ${[['T-zone', '64', 'left:196px;top:58px'], ['Left cheek', '61', 'left:16px;top:172px'], ['Right cheek', '73', 'right:14px;top:172px']].map(([n, v, pos]) => `<span class="gchip" style="position:absolute;${pos};height:28px;padding:0 10px;font-size:11px;background:rgba(20,16,50,.5)">${n}<b style="font-weight:800">${v}</b></span>`).join('')}
     <div style="position:absolute;left:12px;top:12px" class="gchip">${icon('scan-face', 13, '#fff', 2.3)}Your scan · 30 Nov</div>
   </div>
   <div class="row gap12" style="margin-top:14px">
@@ -417,8 +415,8 @@ ${statusBar()}
 ${topBar('14-day progress', { sub: '16 Nov → 30 Nov · same light, same time', actions: ['share-2'] })}
 <div class="px16">
   <div class="row gap10">
-    ${[['16 NOV', 'brightness(.95) saturate(.85) contrast(.95)', 68], ['30 NOV', 'brightness(1.04) saturate(1.05)', 74]].map(([d, f, s], i) => `<div style="flex:1;height:230px;border-radius:22px;overflow:hidden;position:relative">
-      <img src="${photo('w-pinkbg')}" style="position:absolute;left:-60px;top:-40px;width:300px;filter:${f}">
+    ${[['16 NOV', 'brightness(.95) saturate(.85) contrast(.95)', 68], ['30 NOV', 'brightness(1.04) saturate(1.05)', 74]].map(([d, f, s], i) => `<div style="flex:1;height:196px;border-radius:22px;overflow:hidden;position:relative">
+      <img src="${photo('w-pinkbg')}" style="position:absolute;left:-50px;top:-56px;width:280px;filter:${f}">
       <div style="position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55))"></div>
       <span class="gchip" style="position:absolute;left:10px;top:10px;height:26px;font-size:11px">${d}</span>
       <div style="position:absolute;left:12px;bottom:10px;color:#fff"><div class="f10 w7" style="opacity:.8">GLOW SCORE</div><div class="w8 tnum" style="font-size:28px;letter-spacing:-.04em;line-height:1">${s}</div></div>
@@ -429,7 +427,7 @@ ${topBar('14-day progress', { sub: '16 Nov → 30 Nov · same light, same time',
     ${blob(40, 'happy')}<div style="flex:1"><div class="w8 f14">Your cheeks are 9 points more hydrated</div><div class="f12 muted w5" style="margin-top:2px">The Dew Barrier cream is working. Keep going.</div></div>
   </div>
   <div class="soft-card" style="margin-top:12px;padding:6px 14px">
-    ${[['hydration', 53, 62], ['texture', 68, 71], ['tone', 73, 78], ['clarity', 82, 84]].map(([k, a, b], i) => `<div class="row gap12" style="padding:11px 0;${i ? 'border-top:1px solid #EEF1F6' : ''}">
+    ${[['hydration', 53, 62], ['texture', 68, 71], ['tone', 73, 78], ['clarity', 82, 84]].map(([k, a, b], i) => `<div class="row gap12" style="padding:8px 0;${i ? 'border-top:1px solid #EEF1F6' : ''}">
       <span class="mk-ic" style="background:${M[k].bg};width:32px;height:32px">${icon(M[k].ic, 16, M[k].c, 2.3)}</span>
       <span class="w7 f14" style="width:78px">${M[k].name}</span>
       <div style="flex:1;position:relative;height:8px;border-radius:4px;background:#EEF1F6"><i style="position:absolute;left:0;top:0;height:8px;border-radius:4px;width:${a}%;background:${L.shade(M[k].c, 60)}"></i><i style="position:absolute;left:${a}%;top:0;height:8px;border-radius:0 4px 4px 0;width:${b - a}%;background:${M[k].c}"></i></div>
@@ -508,9 +506,9 @@ ${topBar('', { close: true })}
     <img src="${photo('w-denim')}" style="position:absolute;left:-40px;top:-24px;width:300px;filter:blur(7px) brightness(.9)">
     <div style="position:absolute;inset:0;background:rgba(10,16,36,.15)"></div>
     <svg width="220" height="260" style="position:absolute;inset:0"><ellipse cx="110" cy="118" rx="70" ry="92" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/></svg>
-    <span class="gchip" style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(229,72,77,.85);border-color:rgba(255,255,255,.3)">${icon('triangle-alert', 14, '#fff', 2.4)}Photo too blurry</span>
+    <span class="gchip" style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(229,72,77,.85);border-color:rgba(255,255,255,.3)">${icon('triangle-alert', 14, '#fff', 2.4)}<span style="white-space:nowrap">Photo too blurry</span></span>
   </div>
-  <div style="position:absolute;right:44px;top:92px;z-index:3">${blob(66, 'sad')}</div>
+  <div style="position:absolute;right:44px;top:92px;z-index:3">${blob(66, 'think', { look: -3 })}</div>
   <div style="text-align:center;margin-top:22px">
     <div style="font-family:var(--f-display);font-weight:700;font-size:27px;letter-spacing:-.035em;line-height:1.08">Let's try that again</div>
     <div class="f14 muted w5" style="margin-top:8px;line-height:1.5;padding:0 14px">The photo moved a little, so Glow couldn't read your texture clearly. Nothing was saved.</div>
@@ -576,7 +574,7 @@ ${topBar('Today\'s routine', { sub: 'Sunday, 30 November', actions: ['bell'] })}
       ${days.map((d, i) => `<div class="col center gap6"><span class="f11 w7 muted">${d}</span><span style="width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;${i < 6 ? 'background:#0050FF' : 'border:2px dashed #3D7BFF;background:#F1F5FF'}">${i < 6 ? icon('check', 16, '#fff', 3) : `<span class="f12 w8 blue">30</span>`}</span></div>`).join('')}
     </div>
   </div>
-  ${[['Morning', 'sun', '#F08A24', '7:30 AM', [[P.cleanser, 'Cleanse', true], [P.niacin, 'Treat', true], [P.hydrator, 'Moisturise', true], [P.spf, 'Protect', false]]], ['Night', 'moon', '#5B3DF5', '10:00 PM', [[P.cleanser, 'Cleanse', false], [P.kesar, 'Night oil', false], [P.hydrator, 'Moisturise', false]]]].map(([n, ic, c, t, items]) => `
+  ${[['Morning', 'sun', '#F08A24', '7:30 AM', [[P.cleanser, 'Cleanse', true], [P.niacin, 'Treat', true], [P.hydrator, 'Moisturise', true], [P.spf, 'Protect', false]]]].map(([n, ic, c, t, items]) => `
   <div class="soft-card" style="margin-top:12px;padding:6px 14px 8px">
     <div class="row between" style="padding:8px 0"><span class="row gap8"><span class="mk-ic" style="width:30px;height:30px;border-radius:10px;background:${L.shade(c, 85)}">${icon(ic, 16, c, 2.4)}</span><span class="w8 f15">${n}</span></span><span class="row gap4 f12 w7 muted">${icon('alarm-clock', 13, '#6B7385', 2.3)}${t}</span></div>
     ${items.map(([p, s, done]) => `<div class="row gap12" style="padding:7px 0;border-top:1px solid #EEF1F6">
@@ -584,8 +582,13 @@ ${topBar('Today\'s routine', { sub: 'Sunday, 30 November', actions: ['bell'] })}
       <div style="flex:1;min-width:0"><div class="f13 w7 ${done ? '' : ''}" style="${done ? 'color:#9AA1B2;text-decoration:line-through' : ''}">${s}</div><div class="f11 muted w5 ellipsis">${p.name}</div></div>
       <span class="check ${done ? 'on' : ''}" style="border-radius:50%">${done ? icon('check', 13, '#fff', 3.2) : ''}</span></div>`).join('')}
   </div>`).join('')}
+  <div class="soft-card row gap12" style="margin-top:12px;padding:14px">
+    <span class="mk-ic" style="width:40px;height:40px;border-radius:12px;background:#EFEBFF">${icon('moon', 19, '#5B3DF5', 2.3)}</span>
+    <div style="flex:1"><div class="w8 f15">Night routine</div><div class="f12 muted w5">3 steps · reminder at 10:00 PM</div></div>
+    <div class="row">${[P.cleanser, P.kesar, P.hydrator].map((p, i) => `<span style="width:34px;height:34px;border-radius:50%;background:${p.tint};border:2px solid #fff;margin-left:${i ? -10 : 0}px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">${packshot(p, 30)}</span>`).join('')}</div>
+  </div>
 </div>
-${homeInd()}`;
+${dock(`${primary('Mark Protect as done', 'check')}`)}`;
 
 // 087 — save report
 const s087 = `

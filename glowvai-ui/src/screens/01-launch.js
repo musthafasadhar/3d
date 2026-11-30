@@ -107,7 +107,7 @@ ${statusBar()}
 const s003 = `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#EAF1FF 0%,#F7F9FD 52%,#fff 100%)"></div>
 <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:#8FDCFF;filter:blur(90px);opacity:.4;top:80px;left:40px"></div>
 ${statusBar()}
-<div style="position:absolute;left:0;right:0;top:44px;height:430px">
+<div style="position:absolute;left:0;right:0;top:30px;height:430px">
   ${ibub(-34, 86, 108, photo('w-white'), '50% 25%')}
   ${pbub(70, 30, 74, P.niacin)}
   ${ibub(150, 52, 96, photo('m-hero'), '50% 18%')}
@@ -123,8 +123,8 @@ ${statusBar()}
   ${pbub(340, 330, 62, P.mist)}
   <div class="bubble" style="left:157px;top:268px;width:76px;height:76px;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 34px -12px rgba(0,40,140,.4)">${blob(50, 'happy', { cheeks: false })}</div>
 </div>
-<div style="position:absolute;left:24px;right:24px;top:500px">
-  <div class="h1" style="font-size:33px">Don't just buy beauty.<br><span class="serif" style="font-size:40px;color:#0050FF">Understand</span> it.</div>
+<div style="position:absolute;left:24px;right:24px;top:462px">
+  <div class="h1" style="font-size:32px">Don't just buy beauty.<br><span class="serif" style="font-size:40px;color:#0050FF">Understand</span> it.</div>
   <div class="lead">Scan your skin in 30 seconds, get products matched to you, delivered in minutes.</div>
 </div>
 <div class="foot" style="bottom:34px">
@@ -174,8 +174,8 @@ const mcard = (x, y, rot, p, m, z) => `<div style="position:absolute;left:${x}px
     <div class="f12 w7" style="margin-top:8px;line-height:1.3;padding:0 4px">${p.name}</div>
     <div class="row between" style="margin-top:6px;padding:0 4px"><span class="w8 f14">₹${p.price}</span><span style="height:26px;padding:0 10px;border-radius:8px;border:1.5px solid #0050FF;color:#0050FF;font-size:11px;font-weight:800;display:flex;align-items:center">ADD</span></div></div>`;
 const ob2v = `<div class="glass-light row gap10" style="position:absolute;left:24px;top:4px;padding:8px 14px 8px 8px;border-radius:999px;box-shadow:0 12px 24px -14px rgba(0,30,110,.35);z-index:5">${avatar(photo('w-smile'), 38)}<div class="col"><span class="f12 w8">Combination skin</span><span class="f11 muted w6">Oily T-zone · mild dark spots</span></div></div>
-  ${mcard(28, 82, -6, P.niacin, 96, 2)}${mcard(206, 70, 5, P.ceramide, 92, 1)}${mcard(118, 196, -1, P.spf, 90, 3)}
-  <div class="glass-light row gap6" style="position:absolute;right:22px;top:20px;height:34px;padding:0 12px;border-radius:999px;font-size:11.5px;font-weight:700;color:#B42318;z-index:5;box-shadow:0 12px 24px -14px rgba(0,30,110,.35)">${icon('ban', 14, '#E5484D', 2.4)}Skipped 41 not-for-you</div>`;
+  ${mcard(26, 100, -6, P.niacin, 96, 2)}${mcard(208, 96, 5, P.ceramide, 92, 1)}${mcard(118, 200, -1, P.spf, 90, 3)}
+  <div class="glass-light row gap6" style="position:absolute;right:20px;top:50px;height:34px;padding:0 12px;border-radius:999px;font-size:11.5px;font-weight:700;color:#B42318;z-index:5;box-shadow:0 12px 24px -14px rgba(0,30,110,.35)">${icon('ban', 14, '#E5484D', 2.4)}Skipped 41 not-for-you</div>`;
 
 const ob3v = `<div style="position:absolute;left:18px;right:18px;top:0;height:330px;border-radius:30px;overflow:hidden;background:#EEF2F7;box-shadow:0 26px 46px -26px rgba(0,30,110,.5);border:5px solid #fff">
   ${mapSvg(344, 320, { route: true })}
@@ -183,7 +183,7 @@ const ob3v = `<div style="position:absolute;left:18px;right:18px;top:0;height:33
     <span style="width:30px;height:30px;border-radius:10px;background:#0050FF;display:flex;align-items:center;justify-content:center">${icon('zap', 16, '#FFE15A', 2.6)}</span><div class="col"><span class="f10 w7 muted">EXPRESS</span><span class="f14 w8" style="line-height:1.1">14 min</span></div></div>
   <div class="row gap10" style="position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 10px 24px -12px rgba(0,30,110,.4)">
     ${avatar(photo('m-smile'), 40)}
-    <div style="flex:1;min-width:0"><div class="f13 w8">Ravi is on the way</div><div class="f11 muted w6">From partner store · Benz Circle · 2.1 km</div></div>
+    <div style="flex:1;min-width:0"><div class="f13 w8">Ravi is on the way</div><div class="f11 muted w6">Partner store · 2.1 km away</div></div>
     <span style="width:36px;height:36px;border-radius:12px;background:#E7F8F0;display:flex;align-items:center;justify-content:center">${icon('phone', 17, '#0E9F6E', 2.4)}</span>
   </div>
 </div>
@@ -313,18 +313,18 @@ const s013 = `${statusBar()}${stepTop(1, 4, { skip: false })}
 <div style="position:absolute;left:16px;right:16px;bottom:304px"><div class="btn btn-primary">Continue${icon('arrow-right', 19, '#fff', 2.4)}</div></div>
 ${alphaKbd()}${homeInd()}`;
 
-const expCard = (img, pos, title, sub, on, tags) => `<div style="flex:1;border-radius:24px;overflow:hidden;position:relative;height:268px;border:${on ? '3px solid #0050FF' : '1.5px solid #E6E9F0'};${on ? 'box-shadow:0 18px 32px -16px rgba(0,64,230,.7)' : ''}">
+const expCard = (img, pos, title, sub, on, tags) => `<div style="flex:1;border-radius:24px;overflow:hidden;position:relative;height:352px;border:${on ? '3px solid #0050FF' : '1.5px solid #E6E9F0'};${on ? 'box-shadow:0 18px 32px -16px rgba(0,64,230,.7)' : ''}">
   <img src="${img}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${pos}">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(5,15,45,.82) 100%)"></div>
-  <span style="position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;${on ? 'background:#0050FF' : 'background:rgba(255,255,255,.3);border:1.5px solid rgba(255,255,255,.8)'};display:flex;align-items:center;justify-content:center">${on ? icon('check', 16, '#fff', 3) : ''}</span>
+  <span style="position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;${on ? 'background:#0050FF' : 'background:rgba(10,20,50,.35);border:2px solid #fff'};display:flex;align-items:center;justify-content:center">${on ? icon('check', 16, '#fff', 3) : ''}</span>
   <div style="position:absolute;left:14px;right:12px;bottom:14px;color:#fff"><div class="w8 f20" style="letter-spacing:-.03em">${title}</div><div class="f11 w6" style="opacity:.85;margin-top:2px">${sub}</div>
   <div class="row gap4" style="margin-top:8px;flex-wrap:wrap">${tags.map((t) => `<span class="glass" style="height:20px;padding:0 7px;border-radius:999px;font-size:9.5px;font-weight:700;display:inline-flex;align-items:center">${t}</span>`).join('')}</div></div></div>`;
 const s014 = `${statusBar()}${stepTop(2)}
 <div style="padding:20px 20px 0"><div class="h2">Shop the beauty that's <span class="serif" style="font-size:31px;color:#0050FF">you</span></div>
 <div class="lead" style="margin-top:6px">We'll tailor your home banners, deals and picks. Everything stays open to everyone.</div></div>
 <div class="row gap10" style="padding:18px 16px 0">
-  ${expCard(photo('w-smile'), '50% 20%', 'For her', 'Skincare, makeup & hair', true, ['Serums', 'Lipsticks', 'Kajal'])}
-  ${expCard(photo('m-cap'), '50% 20%', 'For him', 'Grooming & skincare', false, ['Beard', 'Face wash', 'Trimmers'])}
+  ${expCard(photo('w-white'), '50% 12%', 'For her', 'Skincare, makeup & hair', true, ['Serums', 'Lipsticks', 'Kajal'])}
+  ${expCard(photo('m-hero'), '55% 15%', 'For him', 'Grooming & skincare', false, ['Beard', 'Face wash', 'Trimmers'])}
 </div>
 <div class="opt" style="margin:10px 16px 0">
   <div class="row" style="flex:none">${avatar(photo('w-denim'), 34)}<span style="margin-left:-12px">${avatar(photo('m-glasses'), 34)}</span><span style="margin-left:-12px;width:34px;height:34px;border-radius:50%;background:#E9F0FF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff">${blob(24, 'happy', { cheeks: false })}</span></div>
@@ -412,8 +412,8 @@ ${statusBar()}
   <svg width="46" height="60" viewBox="0 0 54 68" style="margin-top:4px"><path d="M27 2C41 2 52 13 52 27C52 45 27 66 27 66S2 45 2 27C2 13 13 2 27 2z" fill="#0050FF"/><circle cx="27" cy="27" r="10" fill="#fff"/></svg>
   <div style="width:14px;height:5px;border-radius:50%;background:rgba(0,0,0,.25);margin-top:1px"></div>
 </div>
-<div style="position:absolute;left:50%;top:430px;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;background:rgba(0,80,255,.1);border:1.5px solid rgba(0,80,255,.3)"></div>
-<div class="row gap6" style="position:absolute;left:50%;transform:translateX(-50%);top:530px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#0050FF;font-size:13.5px;font-weight:800;box-shadow:var(--sh-2);white-space:nowrap;z-index:4">${icon('locate-fixed', 17, '#0050FF', 2.4)}Use current location</div>
+<div style="position:absolute;left:50%;top:372px;transform:translateX(-50%);width:96px;height:96px;border-radius:50%;background:rgba(0,80,255,.1);border:1.5px solid rgba(0,80,255,.3)"></div>
+<div class="row gap6" style="position:absolute;left:50%;transform:translateX(-50%);top:500px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#0050FF;font-size:13.5px;font-weight:800;box-shadow:var(--sh-2);white-space:nowrap;z-index:4">${icon('locate-fixed', 17, '#0050FF', 2.4)}Use current location</div>
 <div class="sheet" style="height:250px;padding-top:20px;box-shadow:0 -12px 30px -16px rgba(0,30,110,.35)">
   <div class="f11 w8 muted" style="letter-spacing:.06em">DELIVERING TO</div>
   <div class="row gap12" style="margin-top:10px"><span style="width:44px;height:44px;border-radius:14px;background:#E9F0FF;display:flex;align-items:center;justify-content:center;flex:none">${icon('map-pin', 22, '#0050FF', 2.3)}</span>
@@ -435,8 +435,10 @@ const s020 = `${statusBar()}
   <div class="row gap10"><div class="field" style="flex:1"><div class="fl">Receiver's name</div><div class="fv">Lakshmi Priya</div></div><div class="field" style="flex:1"><div class="fl">Phone</div><div class="fv tnum">98480 22146</div></div></div>
 </div>
 <div style="padding:16px 16px 0"><div class="label">Save as</div>
-  <div class="row gap8">${[['house', 'Home', true], ['building-2', 'Office'], ['graduation-cap', 'Hostel'], ['map-pin', 'Other']].map(([i, t, on]) => `<span class="chip ${on ? 'on-blue' : ''}" style="height:38px">${icon(i, 15, on ? '#0050FF' : '#6B7385', 2.3)}${t}</span>`).join('')}</div>
+  <div class="row gap6">${[['house', 'Home', true], ['building-2', 'Office'], ['graduation-cap', 'Hostel'], ['map-pin', 'Other']].map(([i, t, on]) => `<span class="chip ${on ? 'on-blue' : ''}" style="height:36px;padding:0 11px;gap:5px">${icon(i, 15, on ? '#0050FF' : '#6B7385', 2.3)}${t}</span>`).join('')}</div>
   <div class="row gap10" style="margin-top:14px"><span class="check on">${icon('check', 14, '#fff', 3.2)}</span><span class="f13 w6" style="color:#3A4152">Leave at the door if I'm not available</span></div>
+  <div class="label" style="margin-top:16px">Note for the rider</div>
+  <div class="row gap6" style="flex-wrap:wrap">${[['bell-off', "Don't ring the bell", true], ['phone', 'Call on arrival'], ['shield', 'Leave with security'], ['dog', 'Pet at home']].map(([i, t, on]) => `<span class="chip ${on ? 'on-blue' : ''}" style="height:32px;font-size:12px;padding:0 10px;gap:5px">${icon(i, 13, on ? '#0050FF' : '#6B7385', 2.3)}${t}</span>`).join('')}</div>
 </div>
 <div class="foot"><div class="btn btn-primary">Save address</div></div>${homeInd()}`;
 
@@ -482,6 +484,8 @@ ${statusBar(true)}
 /* ---------------------------------------------------- 023 all set */
 const confetti = Array.from({ length: 34 }, (_, i) => {
   const x = (i * 71) % 390, y = 60 + ((i * 113) % 380), r = (i * 47) % 180;
+  if (x > 20 && x < 370 && y > 200 && y < 350) return '';
+  if (x > 120 && x < 270 && y > 80 && y < 220) return '';
   const c = ['#FFE15A', '#8FDCFF', '#FF9EC4', '#fff', '#7FD4A8'][i % 5];
   return i % 3 === 0 ? `<i style="position:absolute;left:${x}px;top:${y}px;width:7px;height:7px;border-radius:50%;background:${c};opacity:.9"></i>` : `<i style="position:absolute;left:${x}px;top:${y}px;width:${6 + (i % 3) * 3}px;height:4px;border-radius:2px;background:${c};transform:rotate(${r}deg);opacity:.9"></i>`;
 }).join('');

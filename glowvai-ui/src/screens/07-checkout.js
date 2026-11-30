@@ -280,7 +280,7 @@ function protectSheet() {
     <div class="row" style="margin-top:12px;gap:6px">${[['1', 'Raise it from Orders'], ['2', 'Share a photo of skin & pack'], ['3', 'Refund in 48 hrs to Glow Cash or source']].map(([n, t], i) => `<div style="flex:1;padding:10px;border-radius:14px;background:#F5F7FB"><span style="width:22px;height:22px;border-radius:50%;background:#0050FF;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center">${n}</span><div class="f11 w7" style="margin-top:6px;line-height:1.3">${t}</div></div>`).join('')}</div>
     <div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFF6E5" class="f11 w6"><div class="row gap6 w8 f12" style="color:#92590B">${icon('info', 14, '#B7791F', 2.4)}Not covered</div><div style="color:#7A5A20;line-height:1.5;margin-top:4px">Makeup shade preference · products more than 30% used · claims after 14 days · items not matched by a scan. 1 claim per product, up to ₹1,500 a month.</div></div>
     <div class="row gap10" style="margin-top:14px"><div class="btn btn-ghost btn-md" style="flex:1">Full T&C</div><div class="btn btn-primary btn-md" style="flex:1.4">Got it</div></div>
-  `, { h: 724, x: false, style: 'padding-top:10px' });
+  `, { h: 652, x: false, style: 'padding-top:10px' });
 }
 
 /* ------------------------------------------------- 098 payment methods */
@@ -297,7 +297,7 @@ function payment() {
   </div>
   <div class="sec-h" style="margin-top:18px">RECOMMENDED</div>
   <div class="ckcard" style="margin-top:10px;border:1.5px solid #0050FF;box-shadow:0 0 0 4px rgba(0,80,255,.07)">
-    ${payRow(upiBadge('gpay'), 'Google Pay UPI', 'musthafa@okaxis · used last time', true, { tag: '<span class="pill" style="background:#E3ECFF;color:#0050FF">FASTEST</span>' })}
+    ${payRow(upiBadge('gpay'), 'Google Pay UPI', 'sravani.reddy@okhdfc · used last time', true, { tag: '<span class="pill" style="background:#E3ECFF;color:#0050FF">FASTEST</span>' })}
   </div>
   <div class="sec-h" style="margin-top:18px">PAY BY ANY UPI APP</div>
   <div class="ckcard" style="margin-top:10px">
@@ -332,7 +332,7 @@ function upiWaiting() {
       </div>
     </div>
     <div class="w8" style="font-size:22px;letter-spacing:-.03em;margin-top:18px">Approve ${amt} in Google Pay</div>
-    <div class="f13 muted w5 mt4">We've sent a collect request to <b style="color:#151A25">musthafa@okaxis</b></div>
+    <div class="f13 muted w5 mt4">We've sent a collect request to <b style="color:#151A25">sravani.reddy@okhdfc</b></div>
   </div>
   <div class="ckcard" style="margin-top:20px;padding:6px 16px">
     ${[['smartphone', 'Open Google Pay on this phone', 'Check notifications or the Requests tab'], ['circle-check', `Approve the request of ${amt}`, 'Payee: Glowvai Beauty Pvt Ltd · glowvai@axisbank'], ['corner-down-left', 'Come back here', 'We\'ll confirm automatically']].map(([i, t, s], k) => `<div class="row gap12" style="padding:12px 0;${k ? 'border-top:1px solid #F0F2F7' : ''}"><span class="ic-sq" style="width:34px;height:34px;border-radius:11px;background:${k === 0 ? '#0050FF' : '#F1F3F8'}">${icon(i, 17, k === 0 ? '#fff' : '#3A4152', 2.2)}</span><div style="flex:1"><div class="f13 w8">${t}</div><div class="f11 muted w6 mt4">${s}</div></div></div>`).join('')}
@@ -358,12 +358,12 @@ function addCard() {
       <div class="row between" style="position:relative">${L.wordmark(20, '#fff', '#7FD4FF')}<span style="font-style:italic;font-weight:800;font-size:20px;letter-spacing:-.02em">VISA</span></div>
       <div style="position:relative;margin-top:22px;width:42px;height:32px;border-radius:7px;background:linear-gradient(135deg,#F7E08A,#C9A23C);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></div>
       <div class="tnum w7" style="position:relative;font-size:21px;letter-spacing:.12em;margin-top:16px">4821  7300  1199  <span style="opacity:.5">••••</span></div>
-      <div class="row between" style="position:relative;margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.06em"><div><div style="opacity:.6;font-size:9px">CARD HOLDER</div><div>SARDHAR MUSTHAFA</div></div><div><div style="opacity:.6;font-size:9px">EXPIRES</div><div>MM / YY</div></div></div>
+      <div class="row between" style="position:relative;margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.06em"><div><div style="opacity:.6;font-size:9px">CARD HOLDER</div><div>SRAVANI REDDY</div></div><div><div style="opacity:.6;font-size:9px">EXPIRES</div><div>MM / YY</div></div></div>
     </div>
   </div>
   <div class="px16 col gap16" style="margin-top:22px">
     ${field('Card number', `<span class="tnum" style="letter-spacing:.06em">4821 7300 1199 0</span><span style="width:2px;height:22px;background:#0050FF;margin-left:-8px"></span><span style="flex:1"></span>`, { focus: true, right: '<span class="pill" style="background:#EAF0FF;color:#0034AA;height:24px;font-style:italic;font-size:12px">VISA</span>' })}
-    ${field('Name on card', 'Sardhar Musthafa')}
+    ${field('Name on card', 'Sravani Reddy')}
     <div class="row gap12">${field('Expiry', '<span class="ph">MM / YY</span>')}${field('CVV', '<span class="ph" style="flex:1">•••</span>', { right: icon('info', 18, '#9AA1B2', 2.2) })}</div>
   </div>
   <div class="px16" style="margin-top:18px"><div class="row gap12" style="padding:14px;border-radius:16px;background:#fff;border:1px solid #E6E9F0">
@@ -396,7 +396,7 @@ function processing() {
     <div class="f13 w6" style="opacity:.8;margin-top:6px">${amt} · Google Pay UPI · Order #GV2903</div>
   </div>
   <div class="glass" style="margin:30px 20px 0;border-radius:22px;padding:6px 18px">
-    ${st('done', 'Payment request approved', 'musthafa@okaxis → glowvai@axisbank')}
+    ${st('done', 'Payment request approved', 'sravani.reddy@okhdfc → glowvai@axisbank')}
     <div style="height:1px;background:rgba(255,255,255,.14)"></div>
     ${st('now', 'Waiting for bank confirmation', 'Usually takes 3–5 seconds')}
     <div style="height:1px;background:rgba(255,255,255,.14)"></div>
@@ -417,7 +417,7 @@ function failed() {
   <div class="col" style="align-items:center;margin-top:6px">
     <div style="position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center">
       <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#FDEDEE 0%,#FDEDEE 55%,rgba(253,237,238,0) 72%)"></div>
-      <span style="position:relative">${blob(104, 'sad')}</span>
+      <span style="position:relative">${blob(104, 'think')}</span>
       <span style="position:absolute;right:16px;bottom:18px;width:36px;height:36px;border-radius:50%;background:#E5484D;border:3px solid #fff;display:flex;align-items:center;justify-content:center">${icon('x', 18, '#fff', 3.2)}</span>
     </div>
     <div class="w8" style="font-size:24px;letter-spacing:-.04em;margin-top:8px">Payment didn't go through</div>
@@ -443,7 +443,9 @@ function failed() {
 function placed() {
   const conf = Array.from({ length: 40 }, (_, i) => {
     const cols = ['#FFE15A', '#FF8FB8', '#7FD4FF', '#FFFFFF', '#3DDC97', '#B9A6FF'];
-    return `<i style="position:absolute;left:${(i * 83) % 380}px;top:${60 + ((i * 59) % 280)}px;width:${i % 3 ? 7 : 5}px;height:${i % 3 ? 13 : 5}px;border-radius:${i % 3 ? 2 : 50}px;background:${cols[i % 6]};transform:rotate(${(i * 41) % 180}deg);opacity:${i % 4 ? .95 : .6}"></i>`;
+    const x = (i * 83) % 380, y = 60 + ((i * 59) % 280);
+    if (x > 50 && x < 340 && y > 70 && y < 250) return '';
+    return `<i style="position:absolute;left:${x}px;top:${y}px;width:${i % 3 ? 7 : 5}px;height:${i % 3 ? 13 : 5}px;border-radius:${i % 3 ? 2 : 50}px;background:${cols[i % 6]};transform:rotate(${(i * 41) % 180}deg);opacity:${i % 4 ? .95 : .6}"></i>`;
   }).join('');
   return `<div style="position:relative;height:350px;overflow:hidden;color:#fff">
     ${glowBg('#0040E6', '#2F72FF', '#8FDCFF')}${conf}
@@ -467,6 +469,10 @@ function placed() {
   </div>
   <div class="ckcard" style="padding:14px;background:linear-gradient(135deg,#F1F5FF,#FFFFFF);border-color:#DCE6FF">
     <div class="row gap12"><span style="flex:none">${blob(48, 'happy')}</span><div style="flex:1"><div class="f13 w8">While you wait — scan your skin</div><div class="f11 muted w5 mt4" style="line-height:1.4">Get your AM/PM routine for these products in 30 seconds.</div></div><span class="btn btn-soft btn-sm" style="height:34px">Scan</span></div>
+  </div>
+  <div class="px16 row gap10" style="margin-top:12px">
+    <div style="flex:1;padding:12px;border-radius:16px;background:#fff;border:1px solid #EBEEF4" class="row gap10"><span class="ic-sq" style="width:34px;height:34px;border-radius:11px;background:#E7F8F0">${icon('wallet', 17, '#0E9F6E', 2.3)}</span><div><div class="f13 w8" style="color:#0E9F6E">+₹20</div><div class="f11 muted w6">Glow Cash on delivery</div></div></div>
+    <div style="flex:1;padding:12px;border-radius:16px;background:#fff;border:1px solid #EBEEF4" class="row gap10"><span class="ic-sq" style="width:34px;height:34px;border-radius:11px;background:#EAF0FF">${icon('share-2', 17, '#0050FF', 2.3)}</span><div><div class="f13 w8">Share</div><div class="f11 muted w6">Live tracking link</div></div></div>
   </div>
   <div class="sticky" style="box-shadow:none;background:transparent;padding-top:0"><div class="btn btn-primary">${icon('map-pin', 19, '#fff', 2.3)}Track order</div></div>${homeInd()}`;
 }

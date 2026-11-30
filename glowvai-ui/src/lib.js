@@ -54,7 +54,7 @@ function blob(size = 64, mood = 'happy', opts = {}) {
   let eyes;
   if (mood === 'happy') eyes = `<path d="M${36 + look} 52 q6 -7 12 0" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M${60 + look} 52 q6 -7 12 0" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round"/>`;
   else if (mood === 'think') eyes = `<ellipse cx="${44 + look}" cy="50" rx="5" ry="7" fill="#fff"/><ellipse cx="${66 + look}" cy="46" rx="5" ry="7" fill="#fff"/>`;
-  else if (mood === 'sad') eyes = `<ellipse cx="${44 + look}" cy="54" rx="4.6" ry="5.6" fill="#fff"/><ellipse cx="${66 + look}" cy="54" rx="4.6" ry="5.6" fill="#fff"/><path d="M38 44 l9 3 M72 44 l-9 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  else if (mood === 'sad') eyes = `<ellipse cx="${44 + look}" cy="54" rx="4.6" ry="5.6" fill="#fff"/><ellipse cx="${66 + look}" cy="54" rx="4.6" ry="5.6" fill="#fff"/><path d="M38 47 l9 -4 M72 47 l-9 -4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
   else eyes = `<ellipse cx="${44 + look}" cy="50" rx="5.5" ry="7.5" fill="#fff"/><ellipse cx="${66 + look}" cy="48" rx="5.5" ry="7.5" fill="#fff"/>`;
   const cheeks = opts.cheeks === false ? '' : `<ellipse cx="34" cy="63" rx="6" ry="3.4" fill="#FF9EC4" opacity=".55"/><ellipse cx="76" cy="63" rx="6" ry="3.4" fill="#FF9EC4" opacity=".55"/>`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 110 110" style="display:block;overflow:visible">
