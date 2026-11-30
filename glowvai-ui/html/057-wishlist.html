@@ -1,0 +1,498 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Wishlist</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><style>/* ==========================================================================
+   GLOWVAI DESIGN SYSTEM — mobile app (390 × 844 base frame)
+   Display: Syne (brand + hero moments only)
+   UI:      Plus Jakarta Sans (everything functional)
+   Accent:  Instrument Serif italic (one emotional word, sparingly)
+   ========================================================================== */
+:root{
+  /* brand */
+  --blue:#0050FF; --blue-600:#0042D6; --blue-700:#0034AA; --blue-800:#0A2478; --blue-900:#061647;
+  --blue-400:#3D7BFF; --blue-300:#7FA8FF; --blue-200:#B9CFFF; --blue-100:#E3ECFF; --blue-50:#F1F5FF;
+  /* neutrals */
+  --ink:#151A25; --ink-2:#3A4152; --muted:#6B7385; --muted-2:#9AA1B2; --line:#E6E9F0; --line-2:#EEF1F6;
+  --bg:#F5F7FB; --white:#FFFFFF;
+  /* semantic */
+  --green:#0E9F6E; --green-50:#E7F8F0; --red:#E5484D; --red-50:#FDEDEE; --amber:#F5A524; --amber-50:#FFF6E5;
+  --price:#FFE15A;         /* price/flash highlight */
+  --coral:#FF6B4A;
+  /* radii + shadow */
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:20px; --r-xl:28px;
+  --sh-1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.06);
+  --sh-2:0 6px 18px -6px rgba(16,36,94,.16),0 2px 6px rgba(16,36,94,.06);
+  --sh-3:0 18px 40px -12px rgba(0,40,140,.28);
+  --sh-blue:0 12px 28px -8px rgba(0,80,255,.45);
+  --f-ui:'Plus Jakarta Sans',system-ui,sans-serif;
+  --f-display:'Syne','Plus Jakarta Sans',sans-serif;
+  --f-serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:var(--f-ui);color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01" on,"cv11" on;}
+.screen{position:relative;width:390px;height:844px;overflow:hidden;background:var(--bg)}
+.screen.long{height:auto;min-height:844px;overflow:visible}
+img{display:block}
+.tnum{font-variant-numeric:tabular-nums}
+.display{font-family:var(--f-display);letter-spacing:-.02em}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.between{justify-content:space-between}
+.center{justify-content:center;align-items:center}
+.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}
+.px16{padding-left:16px;padding-right:16px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.f10{font-size:10px}.f11{font-size:11px}.f12{font-size:12px}.f13{font-size:13px}.f14{font-size:14px}.f15{font-size:15px}.f16{font-size:16px}.f18{font-size:18px}.f20{font-size:20px}.f22{font-size:22px}.f24{font-size:24px}.f28{font-size:28px}
+.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}.w8{font-weight:800}
+.muted{color:var(--muted)}.muted2{color:var(--muted-2)}.blue{color:var(--blue)}.green{color:var(--green)}.red{color:var(--red)}.white{color:#fff}
+.strike{text-decoration:line-through;color:var(--muted-2)}
+.ico{display:inline-flex;flex:none}
+.ico svg{display:block}
+.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- status bar ---------- */
+.status{height:50px;padding:0 26px 0 34px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15.5px;letter-spacing:-.01em;position:relative;z-index:5}
+.status.light{color:#fff}
+.status .island{position:absolute;left:50%;top:11px;width:122px;height:35px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#0b0d12;z-index:60}
+.home-ind.light{background:#fff}
+
+/* ---------- buttons ---------- */
+.btn{height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:-.01em;border:0;width:100%}
+.btn-primary{background:linear-gradient(180deg,#1A63FF 0%,#0050FF 55%,#0046E6 100%);color:#fff;box-shadow:var(--sh-blue),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-dark{background:#111622;color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-soft{background:var(--blue-100);color:var(--blue)}
+.btn-disabled{background:#E4E8F0;color:#9AA1B2}
+.btn-sm{height:38px;border-radius:12px;font-size:13.5px;padding:0 14px;width:auto}
+.btn-md{height:46px;border-radius:14px;font-size:15px;padding:0 18px}
+
+/* ---------- glass ---------- */
+.glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.glass-light{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(160%)}
+.glass-dark{background:rgba(10,20,50,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px) saturate(150%)}
+
+/* ---------- cards ---------- */
+.card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.card-b{background:#fff;border-radius:var(--r-lg);border:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on-blue{background:var(--blue-100);border-color:var(--blue-200);color:var(--blue)}
+.pill{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.divider{height:1px;background:var(--line)}
+.sec-title{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sec-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.dash-line{flex:1;height:0;border-top:1.5px dashed #D9DEE8;margin-left:12px}
+
+/* ---------- product card ---------- */
+.pc{width:124px;flex:none;position:relative}
+.pc .shot{height:132px;border-radius:16px;background:#F3F5FA;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:1px solid #EDF0F6}
+.pc .shot > svg{height:118px;width:auto}
+.pc .heart{position:absolute;top:8px;right:8px;color:#9AA1B2}
+.pc .add{position:absolute;right:6px;bottom:6px;height:32px;min-width:58px;padding:0 10px;border-radius:10px;background:#fff;border:1.5px solid var(--blue);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -4px rgba(0,80,255,.35);gap:2px}
+.pc .add.qty{background:var(--blue);color:#fff;justify-content:space-between;min-width:78px}
+.pc .off{position:absolute;top:0;left:10px;background:var(--blue);color:#fff;font-size:9.5px;font-weight:800;line-height:1.05;text-align:center;padding:5px 5px 7px;border-radius:0 0 7px 7px;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+.pc .eta{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;color:var(--ink-2);background:#F1F3F8;border-radius:5px;padding:2px 5px;letter-spacing:.02em}
+.pc .name{font-size:12.5px;font-weight:600;line-height:1.3;margin-top:5px;height:33px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pc .size{font-size:11px;color:var(--muted);margin-top:3px}
+.pc .prices{display:flex;align-items:baseline;gap:5px;margin-top:5px}
+.pc .p{font-size:14px;font-weight:800}
+.pc .m{font-size:11px;color:var(--muted-2);text-decoration:line-through}
+.pc .match{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:6px;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0050FF,#3D7BFF)}
+.rating{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--ink-2)}
+.rating .st{color:#F5A524}
+
+/* ---------- bottom nav ---------- */
+.bnav{position:absolute;left:0;right:0;bottom:0;height:88px;padding:8px 10px 26px;display:flex;justify-content:space-around;align-items:flex-start;background:rgba(255,255,255,.975);backdrop-filter:blur(24px) saturate(180%);border-top:1px solid rgba(220,226,238,.9);z-index:50}
+.bnav .it{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#7A8193}
+.bnav .it.on{color:var(--ink);font-weight:800}
+.bnav .it.on .ic{color:var(--blue)}
+.bnav .ic{height:26px;display:flex;align-items:center;justify-content:center;position:relative}
+.bnav .scan{margin-top:-24px;width:58px;height:58px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 30% 20%,#5B93FF 0%,#0050FF 55%,#0039C7 100%);box-shadow:0 10px 24px -6px rgba(0,80,255,.6),inset 0 1px 0 rgba(255,255,255,.4);color:#fff;border:3px solid #fff}
+.bnav .dot{position:absolute;top:0;right:-6px;width:8px;height:8px;border-radius:50%;background:var(--red);border:1.5px solid #fff}
+
+/* ---------- top bar (inner pages) ---------- */
+.topbar{height:56px;padding:0 12px;display:flex;align-items:center;gap:6px;position:relative;z-index:5}
+.topbar .t{font-size:17px;font-weight:800;letter-spacing:-.02em;flex:1}
+.iconbtn{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.iconbtn.bg{background:#fff;border:1px solid var(--line)}
+
+/* ---------- inputs ---------- */
+.input{height:54px;border-radius:16px;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:10px;font-size:15.5px;font-weight:600}
+.input.focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,80,255,.1)}
+.input .ph{color:var(--muted-2);font-weight:500}
+.label{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+
+/* ---------- sheet ---------- */
+.scrim{position:absolute;inset:0;background:rgba(8,14,32,.48);z-index:70}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;z-index:80;padding:10px 16px 34px}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:#D9DEE8;margin:0 auto 14px}
+.sheet-x{position:absolute;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:rgba(20,26,40,.8);color:#fff;display:flex;align-items:center;justify-content:center;z-index:81;border:1px solid rgba(255,255,255,.2)}
+
+/* ---------- misc ---------- */
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.avatar{border-radius:50%;object-fit:cover}
+.toggle{width:44px;height:26px;border-radius:13px;background:#D5DAE4;position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--blue)}
+.toggle.on::after{left:21px}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #C9CFDB;flex:none;position:relative}
+.radio.on{border-color:var(--blue)}
+.radio.on::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--blue)}
+.check{width:22px;height:22px;border-radius:7px;border:2px solid #C9CFDB;flex:none;display:flex;align-items:center;justify-content:center}
+.check.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.progress{height:6px;border-radius:3px;background:#E6EAF2;overflow:hidden}
+.progress>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#0050FF,#4D8DFF)}
+.hscroll{display:flex;gap:10px;overflow:hidden;padding:0 16px}
+.list-row{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.list-row+.list-row{border-top:1px solid var(--line-2)}
+.kbd{position:absolute;left:0;right:0;bottom:0;background:#D3D7DF;padding:8px 6px 40px;z-index:60}
+.kbd .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kbd .k{height:50px;border-radius:9px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:25px;font-weight:500;line-height:1}
+.kbd .k small{font-size:9.5px;font-weight:700;letter-spacing:.14em;margin-top:2px;color:#222}
+.kbd .k.fn{background:transparent;box-shadow:none}
+.toast{position:absolute;left:16px;right:16px;z-index:90;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;color:#fff;background:#151A25;box-shadow:var(--sh-3);font-size:13.5px;font-weight:600}
+.pc .matchchip{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px;border-radius:5px;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0050FF,#3D7BFF)}
+
+.sbar{height:48px;flex:1;background:#fff;border-radius:15px;border:1.5px solid #E6E9F0;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14.5px;font-weight:600}
+.sbar.focus{border-color:#0050FF;box-shadow:0 0 0 4px rgba(0,80,255,.1)}
+.caret{display:inline-block;width:2px;height:19px;background:#0050FF;border-radius:1px;margin-left:1px;vertical-align:-4px}
+.rchip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:12px;background:#fff;border:1px solid #E6E9F0;font-size:13px;font-weight:600;color:#3A4152;white-space:nowrap}
+.fchip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #E1E5EE;font-size:12.5px;font-weight:700;color:#3A4152;white-space:nowrap;flex:none}
+.fchip.on{background:#E9F0FF;border-color:#B9CFFF;color:#0050FF}
+.sh{font-size:12px;font-weight:800;color:#6B7385;letter-spacing:.07em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding:0 16px}
+.grid2 .pc .shot{height:160px}
+.timer{display:inline-flex;gap:3px;align-items:center;font-weight:800;font-size:12px}
+.timer b{min-width:24px;height:24px;border-radius:7px;background:#151A25;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.claimed{height:5px;border-radius:3px;background:#FFE3D9;overflow:hidden;margin-top:6px}
+.claimed i{display:block;height:100%;background:linear-gradient(90deg,#FF7A45,#E5484D);border-radius:3px}
+.tile{border-radius:18px;position:relative;overflow:hidden}
+
+.pc .add{white-space:nowrap}
+</style></head>
+<body><div class="screen " style=""><div class="status ">
+  <span class="tnum">9:41</span><span class="island"></span>
+  <span class="row gap6">
+    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#0b0d12"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#0b0d12"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#0b0d12"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#0b0d12"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.1-1.2A10.3 10.3 0 0 0 8 1 10.3 10.3 0 0 0 .9 3.8L2 5a8.6 8.6 0 0 1 6-2.4zm0 3.3c1.4 0 2.7.5 3.7 1.4l1.1-1.2A7 7 0 0 0 8 4.3 7 7 0 0 0 3.2 6.1l1.1 1.2c1-.9 2.3-1.4 3.7-1.4zm0 3.3c.6 0 1.1.2 1.5.6L8 11.4 6.5 9.8c.4-.4.9-.6 1.5-.6z" fill="#0b0d12"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#0b0d12" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2.4" fill="#0b0d12"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="#0b0d12" opacity=".45"/></svg>
+  </span></div><div class="topbar" style=""><div class="iconbtn "><span class="ico"><svg
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#151A25"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg></span></div><div class="col" style="flex:1;min-width:0"><div class="t ">Wishlist</div><div class="f12 muted w6 ellipsis" style="margin-top:1px">5 saved · 2 price drops</div></div><div class="iconbtn "><span class="ico"><svg
+  class="lucide lucide-share-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#151A25"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18" cy="5" r="3" />
+  <circle cx="6" cy="12" r="3" />
+  <circle cx="18" cy="19" r="3" />
+  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+</svg></span></div></div>
+  <div class="px16 row gap8" style="margin-top:2px"><span class="fchip" style="background:#151A25;border-color:#151A25;color:#fff">All 5</span><span class="fchip"><span class="ico"><svg
+  class="lucide lucide-trending-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0E9F6E"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+  <polyline points="16 17 22 17 22 11" />
+</svg></span>Price drops</span><span class="fchip">In stock</span></div>
+  <div class="px16" style="margin-top:12px"><div class="row gap12" style="background:#fff;border-radius:18px;padding:10px;margin-bottom:10px;border:1px solid #EEF1F6">
+    <div style="width:84px;height:92px;border-radius:14px;background:#FFF0E0;display:flex;align-items:flex-end;justify-content:center;flex:none"><svg viewBox="0 0 120 150" height="84" style="overflow:visible"><defs>
+    <linearGradient id="ps101b" x1="0" x2="1"><stop offset="0" stop-color="#FFE7CC"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#FFE7CC"/><stop offset="1" stop-color="#d1bda7"/></linearGradient>
+    <linearGradient id="ps101c" x1="0" x2="1"><stop offset="0" stop-color="#5d5043"/><stop offset=".4" stop-color="#897f76"/><stop offset="1" stop-color="#2e2215"/></linearGradient>
+    <linearGradient id="ps101l" x1="0" x2="1"><stop offset="0" stop-color="#FF9A3C"/><stop offset=".4" stop-color="#ffb877"/><stop offset="1" stop-color="#c7782f"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><rect x="50" y="10" width="20" height="40" rx="10" fill="url(#ps101c)"/>
+      <rect x="45" y="46" width="30" height="16" rx="3" fill="url(#ps101c)"/>
+      <rect x="33" y="60" width="54" height="84" rx="11" fill="url(#ps101b)"/>
+      <rect x="36" y="76" width="48" height="65" rx="9" fill="url(#ps101l)" opacity=".85"/>
+      <rect x="37" y="88" width="46" height="38" rx="3" fill="#fff" opacity=".93"/>
+      <text x="60" y="102" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#151A25" letter-spacing=".3">Dermaroot</text><text x="60" y="110" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#151A25" opacity=".78">VITAMIN C 15%</text>
+      <rect x="39" y="64" width="5" height="74" rx="2.5" fill="#fff" opacity=".55"/></svg></div>
+    <div style="flex:1;min-width:0"><div class="f11 muted w7">Dermaroot</div><div class="f13 w7 ellipsis" style="margin-top:1px">Vitamin C 15% Brightening Serum</div>
+      <div class="row gap6" style="margin-top:4px"><span class="w8 f15">₹645</span><span class="strike f11">₹799</span><span class="f11 w8 green">19% off</span></div>
+      <div class="row between" style="margin-top:8px"><span class="pill" style="background:#E7F8F0;color:#0E9F6E;height:22px"><span class="ico"><svg
+  class="lucide lucide-trending-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="11"
+  height="11"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0E9F6E"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+  <polyline points="16 17 22 17 22 11" />
+</svg></span>₹154 drop</span>
+      <span class="row gap4" style="height:30px;padding:0 10px;border-radius:9px;background:#0050FF;color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none"><span class="ico"><svg
+  class="lucide lucide-shopping-bag"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+  <path d="M3 6h18" />
+  <path d="M16 10a4 4 0 0 1-8 0" />
+</svg></span>Move to cart</span></div>
+    </div>
+    <span style="align-self:flex-start"><span class="ico"><svg
+  class="lucide lucide-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="#E5484D"
+  stroke="#E5484D"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+</svg></span></span>
+  </div><div class="row gap12" style="background:#fff;border-radius:18px;padding:10px;margin-bottom:10px;border:1px solid #EEF1F6">
+    <div style="width:84px;height:92px;border-radius:14px;background:#FFF0DD;display:flex;align-items:flex-end;justify-content:center;flex:none"><svg viewBox="0 0 120 150" height="84" style="overflow:visible"><defs>
+    <linearGradient id="ps102b" x1="0" x2="1"><stop offset="0" stop-color="#FFE3C2"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#FFE3C2"/><stop offset="1" stop-color="#d1ba9f"/></linearGradient>
+    <linearGradient id="ps102c" x1="0" x2="1"><stop offset="0" stop-color="#92613d"/><stop offset=".4" stop-color="#af8b71"/><stop offset="1" stop-color="#62320e"/></linearGradient>
+    <linearGradient id="ps102l" x1="0" x2="1"><stop offset="0" stop-color="#E07A1F"/><stop offset=".4" stop-color="#e9a262"/><stop offset="1" stop-color="#af5f18"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><rect x="50" y="10" width="20" height="40" rx="10" fill="url(#ps102c)"/>
+      <rect x="45" y="46" width="30" height="16" rx="3" fill="url(#ps102c)"/>
+      <rect x="33" y="60" width="54" height="84" rx="11" fill="url(#ps102b)"/>
+      <rect x="36" y="76" width="48" height="65" rx="9" fill="url(#ps102l)" opacity=".85"/>
+      <rect x="37" y="88" width="46" height="38" rx="3" fill="#fff" opacity=".93"/>
+      <text x="60" y="102" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#151A25" letter-spacing=".3">Kesar & Co.</text><text x="60" y="110" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#151A25" opacity=".78">KUMKUMADI</text>
+      <rect x="39" y="64" width="5" height="74" rx="2.5" fill="#fff" opacity=".55"/></svg></div>
+    <div style="flex:1;min-width:0"><div class="f11 muted w7">Kesar & Co.</div><div class="f13 w7 ellipsis" style="margin-top:1px">Kumkumadi Glow Night Oil</div>
+      <div class="row gap6" style="margin-top:4px"><span class="w8 f15">₹699</span><span class="strike f11">₹950</span><span class="f11 w8 green">26% off</span></div>
+      <div class="row between" style="margin-top:8px"><span class="f11 muted w6">15 ml</span>
+      <span class="row gap4" style="height:30px;padding:0 10px;border-radius:9px;background:#0050FF;color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none"><span class="ico"><svg
+  class="lucide lucide-shopping-bag"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+  <path d="M3 6h18" />
+  <path d="M16 10a4 4 0 0 1-8 0" />
+</svg></span>Move to cart</span></div>
+    </div>
+    <span style="align-self:flex-start"><span class="ico"><svg
+  class="lucide lucide-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="#E5484D"
+  stroke="#E5484D"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+</svg></span></span>
+  </div><div class="row gap12" style="background:#fff;border-radius:18px;padding:10px;margin-bottom:10px;border:1px solid #EEF1F6">
+    <div style="width:84px;height:92px;border-radius:14px;background:#FBEAEE;display:flex;align-items:flex-end;justify-content:center;flex:none"><svg viewBox="0 0 120 150" height="84" style="overflow:visible"><defs>
+    <linearGradient id="ps103b" x1="0" x2="1"><stop offset="0" stop-color="#F6E3E8"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#F6E3E8"/><stop offset="1" stop-color="#cababe"/></linearGradient>
+    <linearGradient id="ps103c" x1="0" x2="1"><stop offset="0" stop-color="#504347"/><stop offset=".4" stop-color="#7f7679"/><stop offset="1" stop-color="#221519"/></linearGradient>
+    <linearGradient id="ps103l" x1="0" x2="1"><stop offset="0" stop-color="#B8475F"/><stop offset=".4" stop-color="#cd7e8f"/><stop offset="1" stop-color="#90374a"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><path d="M47 52 L73 40 L73 70 L47 70z" fill="url(#ps103l)"/>
+      <rect x="45" y="66" width="30" height="22" rx="2" fill="url(#ps103c)"/>
+      <rect x="42" y="86" width="36" height="58" rx="4" fill="url(#ps103b)"/>
+      <rect x="42" y="104" width="36" height="1.5" fill="#ac9fa2"/>
+      <text x="60" y="122" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#151A25" letter-spacing=".3">Velvetine</text><text x="60" y="130" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#151A25" opacity=".78">CHAI ROSE</text>
+      <rect x="46" y="90" width="4" height="50" rx="2" fill="#fff" opacity=".4"/></svg></div>
+    <div style="flex:1;min-width:0"><div class="f11 muted w7">Velvetine</div><div class="f13 w7 ellipsis" style="margin-top:1px">Matte Bullet Lipstick — Chai Rose</div>
+      <div class="row gap6" style="margin-top:4px"><span class="w8 f15">₹399</span><span class="strike f11">₹549</span><span class="f11 w8 green">27% off</span></div>
+      <div class="row between" style="margin-top:8px"><span class="pill" style="background:#E7F8F0;color:#0E9F6E;height:22px"><span class="ico"><svg
+  class="lucide lucide-trending-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="11"
+  height="11"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0E9F6E"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+  <polyline points="16 17 22 17 22 11" />
+</svg></span>Back in stock</span>
+      <span class="row gap4" style="height:30px;padding:0 10px;border-radius:9px;background:#0050FF;color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none"><span class="ico"><svg
+  class="lucide lucide-shopping-bag"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+  <path d="M3 6h18" />
+  <path d="M16 10a4 4 0 0 1-8 0" />
+</svg></span>Move to cart</span></div>
+    </div>
+    <span style="align-self:flex-start"><span class="ico"><svg
+  class="lucide lucide-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="#E5484D"
+  stroke="#E5484D"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+</svg></span></span>
+  </div><div class="row gap12" style="background:#fff;border-radius:18px;padding:10px;margin-bottom:10px;border:1px solid #EEF1F6">
+    <div style="width:84px;height:92px;border-radius:14px;background:#F8EFE5;display:flex;align-items:flex-end;justify-content:center;flex:none"><svg viewBox="0 0 120 150" height="84" style="overflow:visible"><defs>
+    <linearGradient id="ps104b" x1="0" x2="1"><stop offset="0" stop-color="#F7EBDD"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#F7EBDD"/><stop offset="1" stop-color="#cbc1b5"/></linearGradient>
+    <linearGradient id="ps104c" x1="0" x2="1"><stop offset="0" stop-color="#f5ece1"/><stop offset=".4" stop-color="#f8f1e9"/><stop offset="1" stop-color="#c2baae"/></linearGradient>
+    <linearGradient id="ps104l" x1="0" x2="1"><stop offset="0" stop-color="#8A5A33"/><stop offset=".4" stop-color="#ad8c70"/><stop offset="1" stop-color="#6c4628"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><rect x="38" y="18" width="30" height="9" rx="3" fill="url(#ps104c)"/>
+      <rect x="54" y="24" width="10" height="20" fill="url(#ps104c)"/>
+      <rect x="47" y="40" width="26" height="16" rx="4" fill="url(#ps104c)"/>
+      <rect x="35" y="54" width="50" height="90" rx="14" fill="url(#ps104b)"/>
+      <rect x="35" y="84" width="50" height="40" fill="url(#ps104l)" opacity=".9"/>
+      <text x="60" y="100" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".3">Pure Tulsi</text><text x="60" y="108" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#fff" opacity=".78">COCOA SHEA</text>
+      <rect x="40" y="60" width="5" height="78" rx="2.5" fill="#fff" opacity=".5"/></svg></div>
+    <div style="flex:1;min-width:0"><div class="f11 muted w7">Pure Tulsi</div><div class="f13 w7 ellipsis" style="margin-top:1px">Cocoa & Shea Body Lotion</div>
+      <div class="row gap6" style="margin-top:4px"><span class="w8 f15">₹349</span><span class="strike f11">₹450</span><span class="f11 w8 green">22% off</span></div>
+      <div class="row between" style="margin-top:8px"><span class="f11 muted w6">400 ml</span>
+      <span class="row gap4" style="height:30px;padding:0 10px;border-radius:9px;background:#0050FF;color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none"><span class="ico"><svg
+  class="lucide lucide-shopping-bag"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+  <path d="M3 6h18" />
+  <path d="M16 10a4 4 0 0 1-8 0" />
+</svg></span>Move to cart</span></div>
+    </div>
+    <span style="align-self:flex-start"><span class="ico"><svg
+  class="lucide lucide-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="#E5484D"
+  stroke="#E5484D"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+</svg></span></span>
+  </div><div class="row gap12" style="background:#fff;border-radius:18px;padding:10px;margin-bottom:10px;border:1px solid #EEF1F6">
+    <div style="width:84px;height:92px;border-radius:14px;background:#EEF6E8;display:flex;align-items:flex-end;justify-content:center;flex:none"><svg viewBox="0 0 120 150" height="84" style="overflow:visible"><defs>
+    <linearGradient id="ps105b" x1="0" x2="1"><stop offset="0" stop-color="#EAF4E2"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#EAF4E2"/><stop offset="1" stop-color="#c0c8b9"/></linearGradient>
+    <linearGradient id="ps105c" x1="0" x2="1"><stop offset="0" stop-color="#475440"/><stop offset=".4" stop-color="#788273"/><stop offset="1" stop-color="#182512"/></linearGradient>
+    <linearGradient id="ps105l" x1="0" x2="1"><stop offset="0" stop-color="#5C9A3A"/><stop offset=".4" stop-color="#8db875"/><stop offset="1" stop-color="#48782d"/></linearGradient>
+  </defs><ellipse cx="60" cy="146" rx="34" ry="4.5" fill="#0A1A40" opacity=".16"/><rect x="50" y="10" width="20" height="40" rx="10" fill="url(#ps105c)"/>
+      <rect x="45" y="46" width="30" height="16" rx="3" fill="url(#ps105c)"/>
+      <rect x="33" y="60" width="54" height="84" rx="11" fill="url(#ps105b)"/>
+      <rect x="36" y="76" width="48" height="65" rx="9" fill="url(#ps105l)" opacity=".85"/>
+      <rect x="37" y="88" width="46" height="38" rx="3" fill="#fff" opacity=".93"/>
+      <text x="60" y="102" text-anchor="middle" font-family="Syne" font-weight="800" font-size="7.2" fill="#151A25" letter-spacing=".3">Haircode</text><text x="60" y="110" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="5.2" fill="#151A25" opacity=".78">ROSEMARY</text>
+      <rect x="39" y="64" width="5" height="74" rx="2.5" fill="#fff" opacity=".55"/></svg></div>
+    <div style="flex:1;min-width:0"><div class="f11 muted w7">Haircode</div><div class="f13 w7 ellipsis" style="margin-top:1px">Rosemary Hair Growth Oil</div>
+      <div class="row gap6" style="margin-top:4px"><span class="w8 f15">₹425</span><span class="strike f11">₹550</span><span class="f11 w8 green">23% off</span></div>
+      <div class="row between" style="margin-top:8px"><span class="pill" style="background:#FDEDEE;color:#E5484D;height:22px"><span class="ico"><svg
+  class="lucide lucide-flame"
+  xmlns="http://www.w3.org/2000/svg"
+  width="11"
+  height="11"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#E5484D"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+</svg></span>Only 2 left</span>
+      <span class="row gap4" style="height:30px;padding:0 10px;border-radius:9px;background:#0050FF;color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none"><span class="ico"><svg
+  class="lucide lucide-shopping-bag"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+  <path d="M3 6h18" />
+  <path d="M16 10a4 4 0 0 1-8 0" />
+</svg></span>Move to cart</span></div>
+    </div>
+    <span style="align-self:flex-start"><span class="ico"><svg
+  class="lucide lucide-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="#E5484D"
+  stroke="#E5484D"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+</svg></span></span>
+  </div></div>
+  <div class="home-ind "></div></div></body></html>

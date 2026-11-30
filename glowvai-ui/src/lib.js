@@ -230,10 +230,9 @@ function productCard(p, o = {}) {
       ${pct >= 10 && !o.noOff ? `<div class="off">${pct}%<br>OFF</div>` : ''}
       <span class="heart">${icon('heart', 17, o.liked ? '#E5484D' : '#9AA1B2', 2)}</span>
       ${packshot(p, o.h || 112)}
-      ${o.match ? `<span class="match">${icon('sparkles', 10, '#fff', 2.5)}${o.match}% match</span>` : ''}
       ${o.noAdd ? '' : add}
     </div>
-    <div style="margin-top:7px" class="row gap4"><span class="eta">${icon('timer', 9, '#3A4152', 2.8)}${o.eta || '14 MINS'}</span>${o.left ? `<span class="pill" style="background:#FFF1EC;color:#E5484D;height:18px">Only ${o.left} left</span>` : ''}</div>
+    <div style="margin-top:7px" class="row gap4"><span class="eta">${icon('timer', 9, '#3A4152', 2.8)}${o.eta || '14 MINS'}</span>${o.match ? `<span class="matchchip">${icon('sparkles', 9, '#fff', 2.6)}${o.match}%</span>` : ''}${o.left ? `<span class="pill" style="background:#FFF1EC;color:#E5484D;height:18px">Only ${o.left} left</span>` : ''}</div>
     <div class="name">${p.name}</div>
     <div class="size">${p.size}${o.showRating ? ` · <span class="rating"><span class="st">${starFill(10)}</span>${p.rating}</span>` : ''}</div>
     <div class="prices"><span class="p">${rupee(p.price)}</span><span class="m">${rupee(p.mrp)}</span></div>
@@ -262,7 +261,7 @@ function viewCart(o = {}) {
   const ps = o.ps || [P.niacin, P.spf];
   return `<div style="position:absolute;left:50%;transform:translateX(-50%);bottom:${o.bottom || 100}px;z-index:55;height:58px;padding:0 8px 0 8px;border-radius:999px;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#1660FF,#0047E8);box-shadow:0 14px 30px -8px rgba(0,60,220,.6),inset 0 1px 0 rgba(255,255,255,.3);color:#fff">
     <div class="row" style="padding-left:2px">${ps.slice(0, 2).map((p, i) => `<div style="width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin-left:${i ? -16 : 0}px;border:2px solid #2B6BFF">${packshot(p, 38)}</div>`).join('')}</div>
-    <div class="col" style="padding-right:6px;white-space:nowrap"><span class="w8 f15">View cart</span><span class="f11 w6" style="opacity:.85">${items} items · ${o.total || '₹1,148'}</span></div>
+    <div class="col" style="padding-right:6px;white-space:nowrap"><span class="w8 f15">View cart</span><span class="f11 w6" style="opacity:.85">${items} item${items === 1 ? '' : 's'} · ${o.total || '₹1,148'}</span></div>
     <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center">${icon('chevron-right', 22, '#fff', 2.5)}</div>
   </div>`;
 }
