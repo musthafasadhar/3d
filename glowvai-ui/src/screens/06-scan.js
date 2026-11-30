@@ -23,8 +23,8 @@ const css = `
 .gchip .ok{width:16px;height:16px;border-radius:50%;background:#2BD38A;display:flex;align-items:center;justify-content:center}
 .soft-card{background:#fff;border-radius:22px;border:1px solid #E9ECF3}
 .seg{display:flex;padding:4px;border-radius:14px;background:#EEF1F6}
-.seg span{flex:1;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:700;color:#6B7385}
-.seg span.on{background:#fff;color:#151A25;box-shadow:0 2px 6px rgba(16,24,40,.08)}
+.seg > span{flex:1;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:700;color:#6B7385}
+.seg > span.on{background:#fff;color:#151A25;box-shadow:0 2px 6px rgba(16,24,40,.08)}
 .bubble{max-width:268px;padding:11px 14px;border-radius:18px;font-size:13.5px;line-height:1.45;font-weight:500}
 .bubble.ai{background:#fff;border:1px solid #E9ECF3;border-top-left-radius:6px;color:#151A25}
 .bubble.me{background:linear-gradient(180deg,#1A63FF,#0050FF);color:#fff;border-top-right-radius:6px;margin-left:auto}
@@ -130,8 +130,14 @@ const s070 = `
     <div style="flex:1"><div class="f11 w8 muted" style="letter-spacing:.06em">LAST SCAN · 16 NOV</div><div class="w8 f15" style="margin-top:2px">Glow score 68 · Combination</div><div class="f12 w6" style="color:#0050FF;margin-top:2px">14 days later — time to check progress</div></div>
     ${icon('chevron-right', 20, '#9AA1B2', 2.4)}
   </div>
-  <div class="row gap16" style="margin-top:16px;justify-content:center">
-    ${[['lock', 'Processed on your phone'], ['user-round-x', 'No sign-up needed'], ['gift', 'Always free']].map(([i, t]) => `<span class="row gap4 f11 w7" style="color:#3A4152">${icon(i, 13, '#0050FF', 2.4)}${t}</span>`).join('')}
+  <div class="soft-card" style="margin-top:12px;padding:14px">
+    <div class="f11 w8 muted" style="letter-spacing:.06em">HOW IT WORKS</div>
+    <div class="row" style="margin-top:12px;align-items:flex-start">
+      ${[['scan-face', 'Take a selfie', '10 sec'], ['sparkles', 'Get 4 markers', 'on-device'], ['shopping-bag', 'Matched routine', 'from ₹199']].map(([i, a, b], k) => `<div class="col" style="flex:1;align-items:center;text-align:center;position:relative">${k ? '<span style="position:absolute;left:-14px;top:15px;width:28px;border-top:1.5px dashed #C9D6F5"></span>' : ''}<span style="width:36px;height:36px;border-radius:12px;background:#E9F0FF;display:flex;align-items:center;justify-content:center">${icon(i, 18, '#0050FF', 2.2)}</span><span class="f12 w8" style="margin-top:7px">${a}</span><span class="f11 muted w6">${b}</span></div>`).join('')}
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px;justify-content:center;gap:14px">
+    ${[['lock', 'On your phone'], ['user-round-x', 'No sign-up'], ['gift', 'Always free']].map(([i, t]) => `<span class="row gap4 f11 w7" style="color:#3A4152;white-space:nowrap">${icon(i, 13, '#0050FF', 2.4)}${t}</span>`).join('')}
   </div>
 </div>
 ${dock(`${primary('Start my scan', 'scan-face')}<div class="f11 muted w5" style="text-align:center;margin-top:10px">Cosmetic insights, not medical advice. For skin conditions, see a dermatologist.</div>`)}`;
@@ -183,9 +189,9 @@ ${topBar('Before you scan', { sub: 'Takes 10 seconds — better light, better re
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
     ${prepTile('Soft, even light', 'Face a window. Avoid light from behind.', { bg: 'linear-gradient(160deg,#FFF4D6,#FFE2A8)', html: `<div style="position:absolute;left:14px;top:14px;width:58px;height:74px;border-radius:8px;background:#fff;border:3px solid #F3C66B;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px"><i style="background:#CFE9FF;border-radius:3px"></i><i style="background:#CFE9FF;border-radius:3px"></i><i style="background:#CFE9FF;border-radius:3px"></i><i style="background:#CFE9FF;border-radius:3px"></i></div><div style="position:absolute;right:12px;bottom:-4px">${blob(66, 'happy', { cheeks: true })}</div><div style="position:absolute;left:70px;top:30px;width:50px;height:46px;background:linear-gradient(90deg,rgba(255,236,170,.9),rgba(255,236,170,0));clip-path:polygon(0 0,100% 30%,100% 70%,0 100%)"></div>` }, true)}
-    ${prepTile('Bare skin', 'No makeup or sunscreen tint.', { bg: 'linear-gradient(160deg,#FFE9EF,#FFD3DF)', html: `<div style="position:absolute;left:20px;top:26px">${packshot(P.compact, 56)}</div><div style="position:absolute;left:24px;top:30px;width:70px;height:3px;background:#E5484D;transform:rotate(-30deg);transform-origin:left;top:70px;border-radius:2px"></div><div style="position:absolute;right:14px;bottom:-4px">${blob(60, 'happy')}</div>` }, true)}
+    ${prepTile('Bare skin', 'No makeup or sunscreen tint.', { bg: 'linear-gradient(160deg,#FFE9EF,#FFD3DF)', html: `<div style="position:absolute;left:12px;top:22px">${packshot(P.compact, 58)}</div><span style="position:absolute;left:58px;top:18px;width:26px;height:26px;border-radius:50%;background:#E5484D;border:2.5px solid #fff;display:flex;align-items:center;justify-content:center">${icon('x', 14, '#fff', 3.2)}</span><div style="position:absolute;right:12px;bottom:-4px">${blob(62, 'happy')}</div>` }, true)}
     ${prepTile('Hair off your face', 'Clip or tie it back.', { bg: 'linear-gradient(160deg,#EFEAFF,#DCD2FF)', html: `<div style="position:relative">${blob(78, 'happy')}<div style="position:absolute;left:4px;top:-6px;width:70px;height:26px;border-radius:30px 30px 6px 6px;background:#5A3A22"></div><div style="position:absolute;right:-6px;top:-2px;width:18px;height:12px;border-radius:4px;background:#FF7FA3;transform:rotate(20deg)"></div></div>` }, false)}
-    ${prepTile('Glasses off', 'Reflections hide your T-zone.', { bg: 'linear-gradient(160deg,#E2F6F3,#C7EEE7)', html: `<div style="position:relative">${blob(78, 'think')}<svg style="position:absolute;left:-14px;top:-26px;transform:rotate(-14deg)" width="64" height="26" viewBox="0 0 64 26"><circle cx="14" cy="13" r="10" fill="rgba(255,255,255,.5)" stroke="#151A25" stroke-width="2.4"/><circle cx="46" cy="13" r="10" fill="rgba(255,255,255,.5)" stroke="#151A25" stroke-width="2.4"/><path d="M24 12h12" stroke="#151A25" stroke-width="2.4"/></svg></div>` }, false)}
+    ${prepTile('Glasses off', 'Reflections hide your T-zone.', { bg: 'linear-gradient(160deg,#E2F6F3,#C7EEE7)', html: `<div style="position:relative">${blob(78, 'think')}<svg style="position:absolute;left:52px;top:-8px;transform:rotate(24deg)" width="64" height="26" viewBox="0 0 64 26"><circle cx="14" cy="13" r="10" fill="rgba(255,255,255,.5)" stroke="#151A25" stroke-width="2.4"/><circle cx="46" cy="13" r="10" fill="rgba(255,255,255,.5)" stroke="#151A25" stroke-width="2.4"/><path d="M24 12h12" stroke="#151A25" stroke-width="2.4"/></svg></div>` }, false)}
   </div>
   <div class="row gap10" style="margin-top:14px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #E9ECF3">
     ${icon('smile', 20, '#0050FF', 2.2)}<span class="f13 w6" style="flex:1">Keep a relaxed, neutral expression</span><span class="toggle on"></span>
@@ -327,9 +333,9 @@ const s078 = `
 ${statusBar()}
 ${topBar('Texture', { sub: 'Smoothness & pore visibility', actions: ['info'] })}
 <div class="px16">
-  <div style="height:300px;border-radius:24px;overflow:hidden;position:relative;background:#F2C9C4">
+  <div style="height:262px;border-radius:24px;overflow:hidden;position:relative;background:#F2C9C4">
     <img src="${photo('w-pinkbg')}" style="position:absolute;left:-24px;top:-118px;width:430px;height:auto">
-    <svg width="358" height="300" style="position:absolute;inset:0">
+    <svg width="358" height="262" style="position:absolute;inset:0">
       <path d="M150 74 Q179 60 208 74 L204 112 Q200 150 196 176 L162 176 Q158 150 154 112 Z" fill="rgba(123,92,255,.28)" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>
       <ellipse cx="120" cy="190" rx="34" ry="28" fill="rgba(123,92,255,.42)" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>
       <ellipse cx="238" cy="190" rx="34" ry="28" fill="rgba(123,92,255,.22)" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>
@@ -344,8 +350,8 @@ ${topBar('Texture', { sub: 'Smoothness & pore visibility', actions: ['info'] })}
   </div>
   <div class="soft-card" style="margin-top:12px;padding:14px">
     <div class="w8 f15">What helps</div>
-    ${[['Gentle exfoliation 2×/week', 'Salicylic acid keeps pores clear'], ['Niacinamide daily', 'Visibly refines pores & oil'], ['Never skip moisturiser', 'Dehydrated skin shows texture more']].map(([a, b], i) => `<div class="row gap10" style="margin-top:12px"><span style="width:22px;height:22px;border-radius:50%;background:#F0ECFF;color:#7B5CFF;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">${i + 1}</span><div><div class="f13 w7">${a}</div><div class="f12 muted w5">${b}</div></div></div>`).join('')}
-    <div class="row gap6" style="margin-top:14px;flex-wrap:wrap">${['Niacinamide', 'Salicylic acid', 'Zinc PCA', 'Ceramides'].map((t) => `<span class="chip" style="height:30px;font-size:12px;background:#F7F5FF;border-color:#E4DCFF;color:#5B3DF5">${t}</span>`).join('')}</div>
+    ${[['Gentle exfoliation 2×/week', 'Salicylic acid keeps pores clear'], ['Niacinamide daily', 'Visibly refines pores & oil']].map(([a, b], i) => `<div class="row gap10" style="margin-top:12px"><span style="width:22px;height:22px;border-radius:50%;background:#F0ECFF;color:#7B5CFF;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">${i + 1}</span><div><div class="f13 w7">${a}</div><div class="f12 muted w5">${b}</div></div></div>`).join('')}
+    <div class="row gap6" style="margin-top:12px;flex-wrap:wrap">${['Niacinamide', 'Salicylic acid', 'Zinc PCA'].map((t) => `<span class="chip" style="height:30px;font-size:12px;background:#F7F5FF;border-color:#E4DCFF;color:#5B3DF5">${t}</span>`).join('')}</div>
   </div>
 </div>
 ${dock(`<div class="btn btn-primary">${icon('sparkles', 19, '#fff', 2.3)}Shop texture picks · 3 matches</div>`)}`;
@@ -353,7 +359,7 @@ ${dock(`<div class="btn btn-primary">${icon('sparkles', 19, '#fff', 2.3)}Shop te
 // 079 — routine
 function routineStep(n, label, when, p, match, note) {
   return `<div class="soft-card row gap12" style="padding:12px;margin-top:10px">
-    <div style="width:84px;height:96px;border-radius:16px;background:${p.tint};display:flex;align-items:flex-end;justify-content:center;flex:none;position:relative">${packshot(p, 86)}
+    <div style="width:80px;height:92px;border-radius:16px;background:${p.tint};display:flex;align-items:flex-end;justify-content:center;flex:none;position:relative">${packshot(p, 82)}
       <span class="row gap4" style="position:absolute;left:6px;bottom:6px;height:18px;padding:0 5px;border-radius:5px;background:linear-gradient(90deg,#0050FF,#3D7BFF);color:#fff;font-size:9.5px;font-weight:800">${icon('sparkles', 9, '#fff', 2.6)}${match}%</span></div>
     <div style="flex:1;min-width:0">
       <div class="row gap6"><span style="width:20px;height:20px;border-radius:50%;background:#151A25;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center">${n}</span><span class="f12 w8" style="letter-spacing:.04em">${label.toUpperCase()}</span><span class="f11 muted w6">· ${when}</span></div>
@@ -364,12 +370,10 @@ function routineStep(n, label, when, p, match, note) {
 }
 const s079 = `
 ${statusBar()}
-${topBar('Your routine', { sub: 'Built from your 30 Nov scan', actions: ['bookmark'] })}
+${topBar('Your routine', { sub: 'Focused on hydration & texture · 30 Nov scan', actions: ['bookmark'] })}
 <div class="px16">
   <div class="seg"><span class="on">${icon('sun', 15, '#F08A24', 2.4)}Morning</span><span>${icon('moon', 15, '#6B7385', 2.4)}Night</span></div>
-  <div class="row gap10" style="margin-top:12px;padding:10px 12px;border-radius:16px;background:#E9F0FF">
-    ${blob(36, 'happy')}<span class="f12 w6" style="color:#0A2B9C;line-height:1.4;flex:1">Focused on <b>hydration</b> and <b>texture</b>. Gentle enough for daily use.</span>
-  </div>
+
   ${routineStep(1, 'Cleanse', '60 sec', P.cleanser, 94, 'Low-foam — won\'t strip dry cheeks')}
   ${routineStep(2, 'Treat', '3 drops', P.niacin, 96, 'Targets pores on your T-zone')}
   ${routineStep(3, 'Moisturise', 'pea-size', P.hydrator, 92, 'Fixes hydration · your lowest marker')}
@@ -433,6 +437,11 @@ ${topBar('14-day progress', { sub: '16 Nov → 30 Nov · same light, same time',
     </div>`).join('')}
   </div>
 </div>
+<div class="px16"><div class="soft-card" style="margin-top:12px;padding:14px">
+  <div class="row between"><span class="w8 f14">Routine kept</span><span class="f12 w8 blue">12 of 14 days</span></div>
+  <div class="row" style="gap:5px;margin-top:10px">${Array.from({ length: 14 }, (_, i) => `<i style="flex:1;height:22px;border-radius:6px;background:${[4, 9].includes(i) ? '#E6EAF2' : 'linear-gradient(180deg,#3D7BFF,#0050FF)'}"></i>`).join('')}</div>
+  <div class="row between f11 w6 muted" style="margin-top:6px"><span>16 Nov</span><span>30 Nov</span></div>
+</div></div>
 ${dock(`<div class="row gap10"><div class="btn btn-ghost btn-md" style="flex:1;height:54px">Full report</div><div class="btn btn-primary" style="flex:1.4">${icon('calendar-plus', 19, '#fff', 2.3)}Next scan 14 Dec</div></div>`)}`;
 
 // 082 — monthly report chart
@@ -501,7 +510,7 @@ ${topBar('', { close: true })}
     <svg width="220" height="260" style="position:absolute;inset:0"><ellipse cx="110" cy="118" rx="70" ry="92" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/></svg>
     <span class="gchip" style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(229,72,77,.85);border-color:rgba(255,255,255,.3)">${icon('triangle-alert', 14, '#fff', 2.4)}Photo too blurry</span>
   </div>
-  <div style="position:absolute;right:60px;top:300px">${blob(70, 'sad')}</div>
+  <div style="position:absolute;right:44px;top:92px;z-index:3">${blob(66, 'sad')}</div>
   <div style="text-align:center;margin-top:22px">
     <div style="font-family:var(--f-display);font-weight:700;font-size:27px;letter-spacing:-.035em;line-height:1.08">Let's try that again</div>
     <div class="f14 muted w5" style="margin-top:8px;line-height:1.5;padding:0 14px">The photo moved a little, so Glow couldn't read your texture clearly. Nothing was saved.</div>

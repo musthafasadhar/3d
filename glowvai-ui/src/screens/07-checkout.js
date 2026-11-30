@@ -205,12 +205,12 @@ function coupons() {
 function couponApplied() {
   const conf = Array.from({ length: 34 }, (_, i) => {
     const cols = ['#0050FF', '#FFE15A', '#FF6B9A', '#3DDC97', '#7A5CFF', '#FF9A2A'];
-    const x = 30 + ((i * 71) % 300), y = 150 + ((i * 47) % 230), r = (i * 37) % 180;
+    const x = 12 + ((i * 71) % 366), y = 20 + ((i * 47) % 520), r = (i * 37) % 180;
     return `<i style="position:absolute;left:${x}px;top:${y}px;width:${i % 3 ? 7 : 5}px;height:${i % 3 ? 12 : 5}px;border-radius:${i % 3 ? 2 : 50}px;background:${cols[i % 6]};transform:rotate(${r}deg);opacity:.95"></i>`;
   }).join('');
   return `${coupons()}<div class="scrim"></div>
+  <div style="position:absolute;left:0;right:0;top:40px;height:560px;z-index:84">${conf}</div>
   <div style="position:absolute;left:28px;right:28px;top:190px;z-index:85;background:#fff;border-radius:28px;padding:0 22px 22px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);overflow:visible">
-    <div style="position:absolute;left:-28px;right:-28px;top:-150px;height:420px;pointer-events:none">${conf}</div>
     <div style="width:92px;height:92px;border-radius:30px;margin:-46px auto 0;background:linear-gradient(140deg,#0A2B9C,#0050FF 60%,#3A86FF);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 30px -10px rgba(0,80,255,.6),inset 0 1px 0 rgba(255,255,255,.35);position:relative">${icon('ticket-percent', 42, '#fff', 2)}
       <span style="position:absolute;right:-8px;top:-8px;width:30px;height:30px;border-radius:50%;background:#0E9F6E;border:3px solid #fff;display:flex;align-items:center;justify-content:center">${icon('check', 16, '#fff', 3.4)}</span></div>
     <div class="f13 w8" style="margin-top:16px;color:#0050FF;letter-spacing:.08em">GLOW100 APPLIED</div>
@@ -236,9 +236,9 @@ function deliveryOptions() {
   ${opt(false, 'calendar-clock', 'Schedule a slot', 'Pick a time that suits you · same store, same price', '<span class="pill" style="background:#E7F8F0;color:#0E9F6E;height:22px">FREE</span>',
     `<div style="margin:12px 0 0 34px"><div class="f11 w8 muted" style="letter-spacing:.06em">TODAY</div><div class="row gap6" style="margin-top:6px;flex-wrap:wrap">${['6–7 PM', '7–8 PM'].map((t) => `<span class="slot">${t}</span>`).join('')}<span class="slot off">8–9 PM</span></div>
     <div class="f11 w8 muted" style="letter-spacing:.06em;margin-top:10px">TOMORROW</div><div class="row gap6" style="margin-top:6px">${['9–10 AM', '10–11 AM', '12–1 PM'].map((t) => `<span class="slot">${t}</span>`).join('')}</div></div>`)}
-  ${opt(false, 'truck', 'Standard delivery', 'By tomorrow, 7 PM · shipped from our Vijayawada warehouse when local stock runs out', '<span class="w8 f13 muted">Tomorrow</span>')}
+  ${opt(false, 'truck', 'Standard delivery', 'By tomorrow, 7 PM · from our Vijayawada warehouse', '<span class="w8 f13 muted">Tomorrow</span>')}
   <div class="sec-h" style="margin-top:18px">DELIVERY INSTRUCTIONS</div>
-  <div class="hscroll" style="margin-top:10px">${[['bell-off', 'Don\'t ring bell', true], ['door-open', 'Leave at door', false], ['phone', 'Call on arrival', false], ['dog', 'Pet at home', false]].map(([i, t, on]) => `<div style="flex:none;width:92px;height:78px;border-radius:16px;padding:10px;background:${on ? '#F1F5FF' : '#fff'};border:1.5px solid ${on ? '#0050FF' : '#E6E9F0'}" class="col between">${icon(i, 19, on ? '#0050FF' : '#3A4152', 2.1)}<span class="f12 w7" style="line-height:1.2;color:${on ? '#0050FF' : '#3A4152'}">${t}</span></div>`).join('')}</div>
+  <div class="hscroll" style="margin-top:10px;gap:8px">${[['bell-off', 'Don\'t ring bell', true], ['door-open', 'Leave at door', false], ['phone', 'Call on arrival', false], ['dog', 'Pet at home', false]].map(([i, t, on]) => `<span class="chip ${on ? 'on-blue' : ''}" style="height:38px;flex:none">${icon(i, 16, on ? '#0050FF' : '#3A4152', 2.2)}${t}</span>`).join('')}</div>
   <div class="sticky" style="padding-top:14px"><div class="btn btn-primary">Continue to payment ${icon('arrow-right', 19, '#fff', 2.4)}</div></div>${homeInd()}`;
 }
 
@@ -266,10 +266,9 @@ function addressSheet() {
 function protectSheet() {
   const cov = (i, t, s) => `<div class="row gap12" style="align-items:flex-start;margin-top:12px"><span class="ic-sq" style="width:34px;height:34px;border-radius:11px;background:#E7F8F0">${icon(i, 17, '#0E9F6E', 2.3)}</span><div style="flex:1"><div class="f13 w8">${t}</div><div class="f12 muted w5" style="margin-top:2px;line-height:1.4">${s}</div></div></div>`;
   return sheet(cart(), `
-    <div style="margin:-10px -16px 0;padding:20px 18px 18px;border-radius:28px 28px 0 0;background:linear-gradient(140deg,#0A2B9C 0%,#0050FF 60%,#3A86FF 100%);color:#fff;position:relative;overflow:hidden">
+    <div style="margin:-10px -16px 0;padding:22px 18px 18px;border-radius:28px 28px 0 0;background:linear-gradient(140deg,#0A2B9C 0%,#0050FF 60%,#3A86FF 100%);color:#fff;position:relative;overflow:hidden">
       <div style="position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:#7FD4FF;filter:blur(60px);opacity:.5"></div>
       <div style="position:absolute;right:20px;top:20px">${blob(78, 'happy')}</div>
-      <div style="position:absolute;right:16px;top:70px;width:38px;height:38px;border-radius:13px" class="glass row center">${icon('shield-check', 20, '#fff', 2.3)}</div>
       <span class="glass row gap4" style="height:24px;padding:0 10px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;width:max-content;position:relative">${icon('shield-check', 12, '#fff', 2.4)}INCLUDED FREE</span>
       <div style="font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:-.035em;margin-top:10px;position:relative">Beauty Protect</div>
       <div class="f13 w5" style="opacity:.88;margin-top:2px;position:relative;width:250px;line-height:1.4">Our 14-day Skin Satisfaction Guarantee on products we recommend for you.</div>
@@ -281,7 +280,7 @@ function protectSheet() {
     <div class="row" style="margin-top:12px;gap:6px">${[['1', 'Raise it from Orders'], ['2', 'Share a photo of skin & pack'], ['3', 'Refund in 48 hrs to Glow Cash or source']].map(([n, t], i) => `<div style="flex:1;padding:10px;border-radius:14px;background:#F5F7FB"><span style="width:22px;height:22px;border-radius:50%;background:#0050FF;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center">${n}</span><div class="f11 w7" style="margin-top:6px;line-height:1.3">${t}</div></div>`).join('')}</div>
     <div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFF6E5" class="f11 w6"><div class="row gap6 w8 f12" style="color:#92590B">${icon('info', 14, '#B7791F', 2.4)}Not covered</div><div style="color:#7A5A20;line-height:1.5;margin-top:4px">Makeup shade preference · products more than 30% used · claims after 14 days · items not matched by a scan. 1 claim per product, up to ₹1,500 a month.</div></div>
     <div class="row gap10" style="margin-top:14px"><div class="btn btn-ghost btn-md" style="flex:1">Full T&C</div><div class="btn btn-primary btn-md" style="flex:1.4">Got it</div></div>
-  `, { h: 760, style: 'padding-top:10px' });
+  `, { h: 724, x: false, style: 'padding-top:10px' });
 }
 
 /* ------------------------------------------------- 098 payment methods */
@@ -338,7 +337,8 @@ function upiWaiting() {
   <div class="ckcard" style="margin-top:20px;padding:6px 16px">
     ${[['smartphone', 'Open Google Pay on this phone', 'Check notifications or the Requests tab'], ['circle-check', `Approve the request of ${amt}`, 'Payee: Glowvai Beauty Pvt Ltd · glowvai@axisbank'], ['corner-down-left', 'Come back here', 'We\'ll confirm automatically']].map(([i, t, s], k) => `<div class="row gap12" style="padding:12px 0;${k ? 'border-top:1px solid #F0F2F7' : ''}"><span class="ic-sq" style="width:34px;height:34px;border-radius:11px;background:${k === 0 ? '#0050FF' : '#F1F3F8'}">${icon(i, 17, k === 0 ? '#fff' : '#3A4152', 2.2)}</span><div style="flex:1"><div class="f13 w8">${t}</div><div class="f11 muted w6 mt4">${s}</div></div></div>`).join('')}
   </div>
-  <div class="px16" style="margin-top:14px"><div class="row gap10" style="padding:11px 14px;border-radius:14px;background:#FFF6E5;color:#92590B">${icon('triangle-alert', 17, '#B7791F', 2.3)}<span class="f12 w7">Please don't press back or close Glowvai</span></div></div>
+  <div class="px16" style="margin-top:14px"><div class="row gap10" style="padding:11px 14px;border-radius:14px;background:#FFF6E5;color:#92590B">${icon('triangle-alert', 17, '#B7791F', 2.3)}<span class="f12 w7">Please don't press back or close Glowvai</span></div>
+    <div class="row between" style="margin-top:14px;padding:0 4px"><span class="f13 w6 muted">Didn't get the request?</span><span class="row gap12 f13 w8 blue"><span>Resend</span><span style="width:1px;height:14px;background:#D9DEE8"></span><span>Switch UPI app</span></span></div></div>
   <div class="sticky" style="padding-top:14px;box-shadow:none;background:transparent">
     <div class="btn btn-primary">Open Google Pay ${icon('external-link', 18, '#fff', 2.4)}</div>
     <div class="f14 w8 muted" style="text-align:center;margin-top:14px">Cancel payment</div>
@@ -402,6 +402,10 @@ function processing() {
     <div style="height:1px;background:rgba(255,255,255,.14)"></div>
     ${st('next', 'Sending order to the store', 'Glowvai Store, Benz Circle')}
   </div>
+  <div class="glass row gap12" style="margin:14px 20px 0;border-radius:18px;padding:10px 14px">
+    <div class="row">${thumb(P.niacin, 40)}<span style="margin-left:-14px">${thumb(P.spf, 40)}</span></div>
+    <div style="flex:1"><div class="f13 w8">2 items · Express</div><div class="f11 w6" style="opacity:.7">Arriving ~14 mins after payment</div></div>
+    <span class="w8 f15 tnum">${amt}</span></div>
   <div class="row center gap6 f12 w7" style="position:absolute;left:0;right:0;bottom:46px;opacity:.85">${icon('shield-check', 15, '#fff', 2.3)}Secured with 256-bit encryption · please don't close the app</div>
   </div>${homeInd(true)}`;
 }
@@ -413,7 +417,7 @@ function failed() {
   <div class="col" style="align-items:center;margin-top:6px">
     <div style="position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center">
       <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#FDEDEE 0%,#FDEDEE 55%,rgba(253,237,238,0) 72%)"></div>
-      ${blob(104, 'sad')}
+      <span style="position:relative">${blob(104, 'sad')}</span>
       <span style="position:absolute;right:16px;bottom:18px;width:36px;height:36px;border-radius:50%;background:#E5484D;border:3px solid #fff;display:flex;align-items:center;justify-content:center">${icon('x', 18, '#fff', 3.2)}</span>
     </div>
     <div class="w8" style="font-size:24px;letter-spacing:-.04em;margin-top:8px">Payment didn't go through</div>
@@ -439,9 +443,9 @@ function failed() {
 function placed() {
   const conf = Array.from({ length: 40 }, (_, i) => {
     const cols = ['#FFE15A', '#FF8FB8', '#7FD4FF', '#FFFFFF', '#3DDC97', '#B9A6FF'];
-    return `<i style="position:absolute;left:${(i * 83) % 380}px;top:${60 + ((i * 59) % 250)}px;width:${i % 3 ? 7 : 5}px;height:${i % 3 ? 13 : 5}px;border-radius:${i % 3 ? 2 : 50}px;background:${cols[i % 6]};transform:rotate(${(i * 41) % 180}deg);opacity:${i % 4 ? .95 : .6}"></i>`;
+    return `<i style="position:absolute;left:${(i * 83) % 380}px;top:${60 + ((i * 59) % 280)}px;width:${i % 3 ? 7 : 5}px;height:${i % 3 ? 13 : 5}px;border-radius:${i % 3 ? 2 : 50}px;background:${cols[i % 6]};transform:rotate(${(i * 41) % 180}deg);opacity:${i % 4 ? .95 : .6}"></i>`;
   }).join('');
-  return `<div style="position:relative;height:410px;overflow:hidden;color:#fff">
+  return `<div style="position:relative;height:350px;overflow:hidden;color:#fff">
     ${glowBg('#0040E6', '#2F72FF', '#8FDCFF')}${conf}
     <div style="position:relative">${statusBar(true)}
       <div class="col" style="align-items:center;margin-top:16px;text-align:center">
@@ -451,10 +455,10 @@ function placed() {
       </div>
     </div>
   </div>
-  <div style="position:absolute;left:50%;top:304px;transform:translateX(-50%);width:176px;height:176px;border-radius:50%;background:#fff;box-shadow:0 20px 40px -18px rgba(0,40,140,.55);overflow:hidden;border:5px solid #fff;z-index:3">
+  <div style="position:absolute;left:50%;top:262px;transform:translateX(-50%);width:168px;height:168px;border-radius:50%;background:#fff;box-shadow:0 20px 40px -18px rgba(0,40,140,.55);overflow:hidden;border:5px solid #fff;z-index:3">
     <img src="${char('smile-man.jpg')}" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%">
   </div>
-  <div style="height:86px"></div>
+  <div style="height:82px"></div>
   <div class="ckcard" style="margin-top:12px;padding:14px">
     <div class="row gap12"><div class="row">${thumb(P.niacin, 46)}<span style="margin-left:-18px">${thumb(P.spf, 46)}</span></div>
       <div style="flex:1"><div class="f13 w8">Packing your 2 items</div><div class="f11 muted w6 mt4">Glowvai Store, Benz Circle → Home</div></div>
