@@ -1,0 +1,58 @@
+:root{
+  --ink:#14241e; --g900:#0b3a2c; --g800:#0e4b38; --g700:#125641; --emerald:#10b981; --em2:#34d399;
+  --sage:#5f7f4f; --mint:#edf3ef; --mint2:#c9dcd2; --paper:#fbfbfa; --paper2:#f2f1ea; --mustard:#f2d27a;
+  --red:#dc2626; --muted:#50685e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:3840px;background:transparent;overflow:hidden}
+body{font-family:'Jakarta',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.layer{position:absolute;left:0;width:1080px;height:1920px;overflow:hidden}
+#back{top:0} #front{top:1920px}
+.abs{position:absolute;will-change:transform}
+.hide{display:none!important}
+
+/* ---------- caption typography ---------- */
+.stack{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center}
+.ln{position:relative;white-space:nowrap;line-height:1;transform-origin:50% 60%}
+.ln .t{position:relative;display:inline-block}
+.ln .sh{position:absolute;left:0;top:0;color:rgba(3,28,20,.62);filter:blur(16px);transform:translateY(8px)}
+.ln .sh2{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:0}
+.ln .gl{position:absolute;left:0;top:0;color:rgba(16,185,129,.55);filter:blur(26px)}
+
+.sm{font:600 60px/1 'Jakarta';letter-spacing:-.015em;color:#fff;margin:0 0 -4px}
+.sm .t{color:#fff}
+.big{font:800 168px/.9 'Jakarta';letter-spacing:-.045em;text-transform:uppercase;margin:-6px 0 -2px}
+.big .t,.mid .t,.serif .t{background:linear-gradient(180deg,#ffffff 0%,#f3fff8 28%,#a7f3cf 58%,#34d399 80%,#10b981 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
+.mid{font:800 118px/.92 'Jakarta';letter-spacing:-.04em;text-transform:uppercase;margin:-4px 0}
+.serif{font:italic 500 112px/1 'Newsreader';letter-spacing:-.02em;margin:-8px 0 0}
+.serif .t{padding:0 .08em .06em}
+.red .t{background-image:linear-gradient(180deg,#fff1f1 0%,#ffb4b4 30%,#ff5a5a 70%,#dc2626 100%)!important;-webkit-background-clip:text;background-clip:text;color:transparent}
+.red .gl{color:rgba(220,38,38,.5)}
+.mustard .t{background-image:linear-gradient(180deg,#fffdf2 0%,#fff1c2 40%,#f2d27a 80%,#e2b84c 100%)!important;-webkit-background-clip:text;background-clip:text;color:transparent}
+.mustard .gl{color:rgba(242,210,122,.5)}
+
+/* ---------- brand components ---------- */
+.paperbg{position:absolute;inset:0;background:
+  radial-gradient(900px 700px at 50% 38%,rgba(16,185,129,.10),transparent 70%),
+  linear-gradient(rgba(14,75,56,.055) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(90deg,rgba(14,75,56,.055) 1px,transparent 1px) 0 0/60px 60px,
+  #f7f8f3}
+.greenbg{position:absolute;inset:0;background:
+  radial-gradient(1000px 800px at 50% 40%,rgba(52,211,153,.22),transparent 70%),
+  linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(180deg,#0e4b38,#082e22)}
+.eyebrow{font:700 26px/1 'Jakarta';letter-spacing:.22em;text-transform:uppercase;color:var(--g800);display:flex;align-items:center;gap:14px}
+.eyebrow i{width:12px;height:12px;border-radius:50%;background:var(--emerald);display:inline-block;box-shadow:0 0 0 6px rgba(16,185,129,.18)}
+.eyebrow.light{color:#bfe9d4}
+.h-serif{font:500 96px/1 'Newsreader';letter-spacing:-.025em;color:var(--ink)}
+.h-ital{font:italic 500 128px/1 'Newsreader';letter-spacing:-.03em;color:var(--sage)}
+.h-sans{font:800 104px/.95 'Jakarta';letter-spacing:-.045em;color:var(--ink)}
+.card{background:#fff;border-radius:30px;border:2px solid #e2ece6;box-shadow:0 40px 80px -30px rgba(11,58,44,.45),0 8px 24px rgba(11,58,44,.12);overflow:hidden}
+.card img{display:block;width:100%}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;font:700 30px/1 'Jakarta';white-space:nowrap}
+.chip{display:flex;align-items:center;gap:16px;padding:20px 28px 20px 20px;border-radius:24px;background:rgba(255,255,255,.96);box-shadow:0 24px 50px -18px rgba(0,0,0,.45);font:700 34px/1.05 'Jakarta';color:var(--ink);white-space:nowrap}
+.chip .ic{width:58px;height:58px;border-radius:16px;background:var(--mint);display:grid;place-items:center;flex:none}
+.chip .ic svg{width:34px;height:34px}
+.chip small{display:block;font:600 22px/1.2 'Jakarta';color:var(--muted);margin-top:4px}
+.mono{font-family:'Mono',monospace}

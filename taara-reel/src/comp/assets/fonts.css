@@ -1,0 +1,5 @@
+@font-face{font-family:'Jakarta';font-style:normal;font-weight:200 800;src:url('Jakarta.woff2') format('woff2');}
+@font-face{font-family:'Jakarta';font-style:italic;font-weight:200 800;src:url('JakartaItalic.woff2') format('woff2');}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;src:url('Newsreader.woff2') format('woff2');}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;src:url('NewsreaderItalic.woff2') format('woff2');}
+@font-face{font-family:'Mono';font-style:normal;font-weight:100 800;src:url('Mono.woff2') format('woff2');}
