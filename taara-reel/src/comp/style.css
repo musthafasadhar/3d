@@ -15,21 +15,21 @@ body{font-family:'Jakarta',sans-serif;-webkit-font-smoothing:antialiased;text-re
 .stack{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center}
 .ln{position:relative;white-space:nowrap;line-height:1;transform-origin:50% 60%}
 .ln .t{position:relative;display:inline-block}
-.ln .sh{position:absolute;left:0;top:0;color:rgba(3,28,20,.62);filter:blur(16px);transform:translateY(8px)}
+.ln .sh{position:absolute;left:0;top:0;color:rgba(38,22,0,.62);filter:blur(16px);transform:translateY(8px)}
 .ln .sh2{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:0}
-.ln .gl{position:absolute;left:0;top:0;color:rgba(16,185,129,.55);filter:blur(26px)}
+.ln .gl{position:absolute;left:0;top:0;color:rgba(255,196,0,.5);filter:blur(26px)}
 
 .sm{font:600 60px/1 'Jakarta';letter-spacing:-.015em;color:#fff;margin:0 0 -4px}
 .sm .t{color:#fff}
 .big{font:800 168px/.9 'Jakarta';letter-spacing:-.045em;text-transform:uppercase;margin:-6px 0 -2px}
-.big .t,.mid .t,.serif .t{background:linear-gradient(180deg,#ffffff 0%,#f3fff8 28%,#a7f3cf 58%,#34d399 80%,#10b981 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
+.big .t,.mid .t,.serif .t{background:linear-gradient(180deg,#fffef5 0%,#fff6c4 26%,#ffe14d 56%,#ffc400 80%,#f5a300 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
 .mid{font:800 118px/.92 'Jakarta';letter-spacing:-.04em;text-transform:uppercase;margin:-4px 0}
 .serif{font:italic 500 112px/1 'Newsreader';letter-spacing:-.02em;margin:-8px 0 0}
 .serif .t{padding:0 .08em .06em}
 .red .t{background-image:linear-gradient(180deg,#fff1f1 0%,#ffb4b4 30%,#ff5a5a 70%,#dc2626 100%)!important;-webkit-background-clip:text;background-clip:text;color:transparent}
 .red .gl{color:rgba(220,38,38,.5)}
-.mustard .t{background-image:linear-gradient(180deg,#fffdf2 0%,#fff1c2 40%,#f2d27a 80%,#e2b84c 100%)!important;-webkit-background-clip:text;background-clip:text;color:transparent}
-.mustard .gl{color:rgba(242,210,122,.5)}
+.mustard .t{background-image:linear-gradient(180deg,#fffef5 0%,#fff6c4 26%,#ffe14d 56%,#ffc400 80%,#f5a300 100%)!important;-webkit-background-clip:text;background-clip:text;color:transparent}
+.mustard .gl{color:rgba(255,196,0,.5)}
 
 /* ---------- brand components ---------- */
 .paperbg{position:absolute;inset:0;background:

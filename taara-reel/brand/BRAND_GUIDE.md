@@ -72,8 +72,9 @@ Headline pattern: **upright serif statement + italic sage-green serif second lin
 - Website: **taaraerp.com**
 
 ## 7. Reel adaptation rules (used for the attendance reel)
-- Captions: Plus Jakarta Sans 800 keywords with a **white → mint → emerald vertical gradient**
-  (`#ffffff → #d9f7e6 → #34d399 → #10b981`), deep-green `#0e4b38` soft shadow for legibility.
+- Captions: Plus Jakarta Sans 800 keywords with a **white → cream → yellow → gold vertical gradient**
+  (`#fffef5 → #fff6c4 → #ffe14d → #ffc400 → #f5a300`), warm dark soft shadow + soft gold glow for legibility (v2, per client feedback).
+- Skin tone: keep the camera's original look — HLG converted colour-only (BT.2020→BT.709), no exposure lift.
   Supporting words in Jakarta 600 white. Emotional/italic accents in Newsreader italic.
 - Motion graphics: paper `#fbfbfa` or deep green `#0e4b38` backgrounds, real Taara UI screens, mint borders,
   emerald ticks, mustard used sparingly for highlights.
