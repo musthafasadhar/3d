@@ -23,3 +23,10 @@ Music credit (required): "Echoes of Time" – Kevin MacLeod (incompetech.com), l
 - `studio4.py` – refined matte (guided filter + temporal smoothing + stray-blob removal), wall-colour boundary scan so the real desk and laptop stay untouched (red desk toned to charcoal), clean warm off-white wall.
 - `type4.py` – Montserrat Black hero words with a brand-green gradient, texture, bevel and layered shadows; Montserrat SemiBold supporting words.
 - `edit4.py` – caption cues, floating B-roll cards (Mixkit, `broll2/`), Mila / Omax logo moments (`logos/`), service pills, end card, per-word sound design.
+
+## v5 (beige studio + 3D motion graphics)
+- `studio5.py` – only the wall is replaced (warm beige seamless). The table edge is a near-horizontal line per camera take (`v5/takes.py` → `v5/takes.json`), re-measured every frame from the red desk so it follows slow camera drift; everything on/below it (desk, laptop, hands on the desk) is raw source pixels. Person matte is per-frame (motion-adaptive smoothing only where the image is static → no ghosting on moving hands); chair/props near the hands are removed by colour.
+- `type5.py` – 3D extruded Montserrat Black hero words (animated pop-out depth, bevel light, warm cast shadow) + Playfair Display Italic lead-ins.
+- `mg5.py` – motion-graphics kit: paper set with folded chevrons, glossy 3D star shards (real lit mesh + motion blur), 3D app tiles, seals, phone cards, perspective tilt.
+- `scenes5.py` – full-screen scenes: idea, money/team/tech, meetup, Mila 33 projects, Omax Media, client pages (Dandapani Group, Arise Awuake + soft-focus channel wall), services, ₹0 until first revenue, end card.
+- `edit5.py` – talking-head captions, hook (slam-in, shard fly-bys, punches, shake), defocus transitions, sound design. Needs `clients/arise.jpg`, `clients/dandapani.jpg`, Playfair Display Italic fonts in `fonts/`.
