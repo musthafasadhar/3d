@@ -30,3 +30,21 @@ Music credit (required): "Echoes of Time" – Kevin MacLeod (incompetech.com), l
 - `mg5.py` – motion-graphics kit: paper set with folded chevrons, glossy 3D star shards (real lit mesh + motion blur), 3D app tiles, seals, phone cards, perspective tilt.
 - `scenes5.py` – full-screen scenes: idea, money/team/tech, meetup, Mila 33 projects, Omax Media, client pages (Dandapani Group, Arise Awuake + soft-focus channel wall), services, ₹0 until first revenue, end card.
 - `edit5.py` – talking-head captions, hook (slam-in, shard fly-bys, punches, shake), defocus transitions, sound design. Needs `clients/arise.jpg`, `clients/dandapani.jpg`, Playfair Display Italic fonts in `fonts/`.
+
+## v6 — reference-reel typography, lime palette, new end card
+
+Feedback on v5: the 3D extruded green font and its depth/shadow didn't work; match the font and colour of the
+earlier reference reel; correct the location; redesign the end-screen motion graphics.
+
+- `type6.py`: Inter Tight ExtraBold hero words in the reference's electric lime (#DAF54A, light→deep vertical
+  gradient) with a soft diffuse shadow only (no extrusion, no outline). Multi-word heroes blur in word by word.
+  Lead-ins are Inter Tight SemiBold/Bold (dark ink on beige, white on dark). Includes a lime highlighter `marker()`.
+- `mg6.py`: MG kit with the palette moved from green to lime (dark glyphs) and deep forest. Seals are lime/red/gold. Adds a phone glyph.
+- `scenes6.py`: same scenes, new type. The end card is redesigned in the reference style:
+  - deep forest set with a drifting grid
+  - "10 founders" with a "first cohort" marker and 10 seats
+  - white info cards for "This Sunday" and "Proddatur, Cini Hub"
+  - a lime "call to register" pill with 94404 63292
+  - "presented by" Mila + Omax
+- `edit6.py`: the same pipeline as v5 (studio5 matte unchanged), using the v6 type, scenes and end card.
+  Run: `python3 edit6.py --chunk a b out.mp4` ×4, then `--audio`, concat and mux.
