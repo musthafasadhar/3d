@@ -77,12 +77,26 @@ def draw_caption(cb, cf, to, c):
         if c.post: serif_row(tmp, c.post, POST_Y + (c.size - 200) * 0.5, to)
         cf.paste(tmp.im, 540, 960, alpha=1 - kout, blur=int(8 * kout)) if kout > 0 else cf.im.alpha_composite(tmp.im)
 
-def scene_mix(to):
-    for sc in SCENES:
+def scene_weights(to):
+    """[(scene, weight)], th_weight. Adjacent scenes (gap < 0.4 s) dissolve straight into each other."""
+    ws = []
+    for i, sc in enumerate(SCENES):
         a, b = O(sc.t_in), O(sc.t_out)
-        if a - 0.1 <= to <= b + 0.1:
-            return sc, clamp((to - (a - 0.1)) / 0.2) * (1 - clamp((to - (b - 0.1)) / 0.2))
-    return None, 0.0
+        prev_adj = i > 0 and a - O(SCENES[i - 1].t_out) < 0.4
+        next_adj = i + 1 < len(SCENES) and O(SCENES[i + 1].t_in) - b < 0.4
+        if prev_adj: a = (a + O(SCENES[i - 1].t_out)) / 2
+        if next_adj: b = (b + O(SCENES[i + 1].t_in)) / 2
+        w = clamp((to - (a - 0.1)) / 0.2) * (1 - clamp((to - (b - 0.1)) / 0.2))
+        if w > 0: ws.append((sc, w, prev_adj and to < a + 0.1, next_adj and to > b - 0.1))
+    if not ws: return [], 1.0
+    tot = sum(w for _, w, *_ in ws)
+    adj = any(p or n for _, _, p, n in ws)
+    th = 0.0 if adj else 1 - min(1.0, tot)
+    return [(sc, w / tot if adj else w) for sc, w, *_ in ws], th
+
+def scene_mix(to):
+    ws, th = scene_weights(to)
+    return (ws, 1 - th)
 
 def shake(to):
     dx = dy = 0.0
@@ -109,9 +123,9 @@ def render(path, t_from=0.0, t_to=None, stills=None):
     for n, i in enumerate(frames):
         to = i / FPS; tail = to >= TL.body
         ts, ci = TL.src(min(to, TL.body - 1e-3))
-        sc, mix = (None, 0.0) if tail else scene_mix(to)
+        sc, mix = ([], 0.0) if tail else scene_mix(to)
         img = None
-        if (mix < 1 and not tail) or (tail and last_body is None):
+        if (mix < 0.999 and not tail) or (tail and last_body is None):
             want = int(round(ts * sfps))
             if last_src is None or want != last_src + 1: st.reset()
             if stills or want < cur_idx or want - cur_idx > 60:
@@ -143,7 +157,13 @@ def render(path, t_from=0.0, t_to=None, stills=None):
             img = cv2.GaussianBlur(img, (0, 0), 0.5 + 30 * q) * (1 - q) + pp * q
             ce = Canvas(); end_card(ce, to - TL.body - 0.25); img = ce.over(img)
         elif mix > 0:
-            mg = sc.render(to)
+            if len(sc) == 2:     # scene -> scene defocus dissolve
+                (s1, w1), (s2, w2) = sc
+                m1 = cv2.GaussianBlur(s1.render(to), (0, 0), 0.5 + 22 * (1 - w1))
+                m2 = cv2.GaussianBlur(s2.render(to), (0, 0), 0.5 + 22 * (1 - w2))
+                mg = m1 * w1 + m2 * w2
+            else:
+                mg = sc[0][0].render(to)
             if mix < 1:     # defocus dissolve (reference transition)
                 th = cv2.GaussianBlur(img, (0, 0), 0.5 + 22 * mix)
                 mgb = cv2.GaussianBlur(mg, (0, 0), 0.5 + 22 * (1 - mix))

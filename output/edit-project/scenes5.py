@@ -147,13 +147,13 @@ def sc_clients(cv, to, lt):
         k = ease_out_cubic(clamp(l / 0.5)); dx = (x - 540) * 0.35 * (1 - k)
         sp = phone(CL[src], 470, crop, bl, 0.12)
         cv.paste(sp, x + dx - 14 * lt, y + 60 * (1 - k), scale=s, alpha=0.85 * clamp(l / 0.2))
-    for key, t, x, y, ry in (("dandapani", 29.30, 735, 1210, -13), ("arise", 30.50, 345, 1250, 13)):
+    for key, t, x, y, ry in (("dandapani", 29.30, 760, 1230, -13), ("arise", 30.50, 320, 1270, 13)):
         l = cue(to, t)
         if l < 0: continue
         k = ease_out_cubic(clamp(l / 0.55))
         sp = tilt(phone(CL[key], 470), ry=ry + 35 * (1 - k), rx=5)
         bl = int(round(10 * (1 - clamp(l / 0.25))))
-        cv.paste(sp, x, y + 700 * (1 - k) + math.sin(l * 1.8) * 6, scale=0.76, alpha=clamp(l / 0.08), blur=bl)
+        cv.paste(sp, x, y + 700 * (1 - k) + math.sin(l * 1.8) * 6, scale=0.9, alpha=clamp(l / 0.08), blur=bl)
     l = cue(to, 32.66)
     if l > 0:
         n = max(1, int(round(7 * ease_out_cubic(clamp(l / 0.6)))))
