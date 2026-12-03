@@ -48,3 +48,13 @@ earlier reference reel; correct the location; redesign the end-screen motion gra
   - "presented by" Mila + Omax
 - `edit6.py`: the same pipeline as v5 (studio5 matte unchanged), using the v6 type, scenes and end card.
   Run: `python3 edit6.py --chunk a b out.mp4` ×4, then `--audio`, concat and mux.
+
+## v7: original background, gold captions
+
+The beige wall replacement and the lime colour were rejected.
+- `edit7.py`: the talking head is the **original footage, untouched**. The studio matte is used only so hero words can sit behind the head.
+- `type7.py`: hero words are warm gold (#FFCC34, light-to-deep gradient) with a soft shadow; lead-ins are white with a soft dark shadow.
+- `mg7.py` / `scenes7.py`:
+  - MG scenes sit on a deep teal-black set with a cyan key glow and a drifting grid, matching the cyan wall light. No beige paper.
+  - Tiles, seals, stars and the CTA pill are gold.
+  - The end card is unchanged otherwise (Proddatur, Cini Hub; 94404 63292).
