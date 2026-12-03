@@ -164,7 +164,7 @@ def render(path, t_from=0.0, t_to=None, stills=None):
                 mg = m1 * w1 + m2 * w2
             else:
                 mg = sc[0][0].render(to)
-            if mix < 1:     # defocus dissolve (reference transition)
+            if mix < 1 and img is not None:     # defocus dissolve (reference transition)
                 th = cv2.GaussianBlur(img, (0, 0), 0.5 + 22 * mix)
                 mgb = cv2.GaussianBlur(mg, (0, 0), 0.5 + 22 * (1 - mix))
                 zz = 1.06 - 0.06 * mix
