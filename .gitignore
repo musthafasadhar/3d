@@ -43,3 +43,8 @@ next-env.d.ts
 # lock files
 package-lock.json
 yarn.lock
+
+# full-quality render master (>100 MB, kept local)
+output/rayalaseema_founders_meetup_reel.mp4
+output/edit-project/__pycache__/
+output/*.mp4
