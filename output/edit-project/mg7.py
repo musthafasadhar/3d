@@ -132,15 +132,35 @@ class Shard:
         if self.blur: im = im.filter(ImageFilter.GaussianBlur(self.blur))
         cv.paste(im, x0, y0)
 
+
+import re as _re
+def _svg_poly(d, n=14):
+    toks = _re.findall(r"[MmCcLlHhVvZz]|-?\d*\.?\d+(?:e-?\d+)?", d); i = 0; cmd = None; x = y = 0.0; pts = []
+    def num():
+        nonlocal i; v = float(toks[i]); i += 1; return v
+    while i < len(toks):
+        if _re.match(r"[A-Za-z]", toks[i]): cmd = toks[i]; i += 1
+        if cmd in "Zz": continue
+        rel = cmd.islower(); C = cmd.upper(); ox, oy = (x, y) if rel else (0.0, 0.0)
+        if C in "ML": x, y = ox + num(), oy + num(); pts.append((x, y))
+        elif C == "H": x = (x if rel else 0) + num(); pts.append((x, y))
+        elif C == "V": y = (y if rel else 0) + num(); pts.append((x, y))
+        elif C == "C":
+            p = [(ox + num(), oy + num()) for _ in range(3)]; p0 = (x, y)
+            for k in range(1, n + 1):
+                t = k / n; u = 1 - t
+                pts.append((u**3*p0[0] + 3*u*u*t*p[0][0] + 3*u*t*t*p[1][0] + t**3*p[2][0], u**3*p0[1] + 3*u*u*t*p[0][1] + 3*u*t*t*p[1][1] + t**3*p[2][1]))
+            x, y = p[2]
+    return pts
+_CALL = _svg_poly("M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z")
+
 # ------------------------------------------------------------------ glyphs + glossy 3D app tiles
 def glyph(kind, s, col=(255, 255, 255, 255)):
-    if kind == "phone":
-        ss = 4; S = s * ss; im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        d.arc((S * .16, S * .16, S * .84, S * .84), 100, 260, fill=col, width=int(S * .13))
-        for a in (100, 260):
-            x = S / 2 + S * .34 * math.cos(math.radians(a)); y = S / 2 + S * .34 * math.sin(math.radians(a))
-            d.ellipse((x - S * .1, y - S * .1, x + S * .1, y + S * .1), fill=col)
-        return im.rotate(-45, resample=Image.BICUBIC).resize((s, s), Image.LANCZOS)
+    if kind == "phone":                                   # standard handset (Material "call" icon path, Apache-2.0)
+        ss = 4; S = s * ss; im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        pts = [(x * S / 24, y * S / 24) for x, y in _CALL]
+        ImageDraw.Draw(im).polygon(pts, fill=col)
+        return im.resize((s, s), Image.LANCZOS)
     if kind in ("bulb", "chip", "chart", "check", "x", "users", "calsun", "coin"):
         im = Image.new("RGBA", (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(im); w = max(3, s // 11); c = s / 2
         if kind == "bulb":
