@@ -277,7 +277,7 @@ def end_card(cv, lt):
         k = ease_out_back(clamp(li / 0.4), 2.2)
         cv.paste(tile("users", 80, "green"), 540 + (i - 4.5) * 90, 760, scale=0.78 * k, alpha=clamp(li / 0.08))
     _reveal(cv, info_card("calsun", "This Sunday", "Founders meetup · everyone's welcome"), 540, 930, lt - 1.40)
-    _reveal(cv, info_card("pin", "Proddatur, Cini Hub", "Rayalaseema"), 540, 1105, lt - 1.55)
+    _reveal(cv, info_card("pin", "Proddatur, Cini Hub", "Kadapa, Andhra Pradesh"), 540, 1105, lt - 1.55)
     l = lt - 1.9
     if l >= 0:
         put_serif(cv, "call to register", 56, 540, 1265, l, "itb", WHITE)
