@@ -18,3 +18,8 @@ Music credit (required): "Echoes of Time" – Kevin MacLeod (incompetech.com), l
 - `style3.py` – Poppins hero-word "sandwich" captions, b-roll card walls, glass bubbles, pills, iOS notifications, perspective grid.
 - `edit3.py` – cue sheet + renderer (`--stills`, `--chunk a b out.mp4`, `--audio`). Needs `models/selfie_multiclass.tflite`, Mixkit clips in `broll/hd/`, Poppins fonts in `fonts/`.
 - Music: "Inspired" by Kevin MacLeod (incompetech.com), CC BY 4.0 — credit required.
+
+## v4 (production pass)
+- `studio4.py` – refined matte (guided filter + temporal smoothing + stray-blob removal), wall-colour boundary scan so the real desk and laptop stay untouched (red desk toned to charcoal), clean warm off-white wall.
+- `type4.py` – Montserrat Black hero words with a brand-green gradient, texture, bevel and layered shadows; Montserrat SemiBold supporting words.
+- `edit4.py` – caption cues, floating B-roll cards (Mixkit, `broll2/`), Mila / Omax logo moments (`logos/`), service pills, end card, per-word sound design.
