@@ -1,306 +1,419 @@
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {clamp, easeOut, focusIn, prog} from '../anim';
+import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {clamp, easeInOut, easeOut, focusIn, prog} from '../anim';
 import {SANS, SERIF} from '../fonts';
-import {C} from '../theme';
-import {Card, DarkStage, PeachStage, WarmStage} from '../components/Stages';
-import {AppFrame, ChatAsk, ClassBars, DuesList, Kpi, TaraLogo, inr} from '../components/TaraUI';
+import {C, GRAD} from '../theme';
+import {DarkStage, PeachStage, WarmStage} from '../components/Stages';
+import {GradWord} from '../components/Captions';
+import {Browser, Cursor, Float, FocusIn, IMG, Pan, Ring, Stock} from '../components/Media';
 
 export type Beat = {kind: string; start: number; end: number; [k: string]: any};
 
-/* ---------- shared text treatments (taken from the reference) ---------- */
-const OrangeText: React.FC<{children: React.ReactNode; size: number; at: number; weight?: number; gold?: boolean}> = ({children, size, at, weight = 800, gold}) => {
+/* ------------------------------------------------------------------ */
+/* text treatments (reference: heavy sans keyword + light serif lead)  */
+/* ------------------------------------------------------------------ */
+
+/** Heavy keyword with horizontal gradient that rack-focuses in. */
+const Key: React.FC<{text: string; size: number; at: number; grad?: string; top: number; align?: 'center' | 'left'; left?: number}> = ({
+  text, size, at, grad = GRAD.og, top, align = 'center', left = 90,
+}) => {
   const f = useCurrentFrame();
-  const e = focusIn(f, at, {dur: 8, blur: 18, y: 18, scale: 1.08});
+  const e = focusIn(f, at, {dur: 8, blur: 20, y: 20, scale: 1.1});
   return (
-    <div style={{opacity: e.opacity, transform: e.transform}}>
-      <div
-        style={{
-          filter: `${e.filter} drop-shadow(0 4px 6px rgba(90,40,0,0.25))`,
-          fontFamily: SANS, fontWeight: weight, fontSize: size, letterSpacing: '-0.045em', lineHeight: 1,
-          backgroundImage: gold ? 'linear-gradient(180deg,#FFE15A,#F2B705 55%,#D98B00)' : 'linear-gradient(180deg,#F08A2A,#D2600F)',
-          WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', whiteSpace: 'nowrap', paddingBottom: 8,
-        }}
-      >
-        {children}
-      </div>
+    <div style={{position: 'absolute', top, left: align === 'center' ? 0 : left, right: align === 'center' ? 0 : undefined,
+      display: 'flex', justifyContent: align === 'center' ? 'center' : 'flex-start', opacity: e.opacity, transform: e.transform, filter: e.filter}}>
+      <GradWord text={text} size={size} grad={grad} />
     </div>
   );
 };
 
-/** Serif + heavy two-tone word stack used on the dark cards (ref: "oka / pedda / mistake", "90% / mandi"). */
-const DarkStack: React.FC<{serif: string; big: string; sub?: string; at: number; y?: number}> = ({serif, big, sub, at, y = 1090}) => {
+/** Text stack overlaid INSIDE a dark media card, like the reference ("90% / mandi", "oka / pedda / mistake"). */
+const CardText: React.FC<{serif?: string; big: string; sub?: string; at?: number; bottom?: number; bigSize?: number}> = ({
+  serif, big, sub, at = 4, bottom = 120, bigSize,
+}) => {
   const f = useCurrentFrame();
   const eb = focusIn(f, at + 5, {dur: 8, blur: 22, y: 20, scale: 1.1});
   return (
-    <div style={{position: 'absolute', left: 90, right: 90, top: y, display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
-      <div style={{...focusIn(f, at, {dur: 7, blur: 14}), fontFamily: SERIF, fontSize: 88, color: '#fff', lineHeight: 0.95, textShadow: '0 4px 20px rgba(0,0,0,0.6)'}}>{serif}</div>
-      <div style={{opacity: eb.opacity, transform: eb.transform, marginTop: -6}}>
-        <div style={{filter: `${eb.filter} drop-shadow(0 8px 18px rgba(0,0,0,0.55))`, fontFamily: SANS, fontWeight: 900, fontSize: big.length > 9 ? 120 : 150, letterSpacing: '-0.06em', lineHeight: 0.95,
-          backgroundImage: 'linear-gradient(100deg,#FFFFFF 0%,#F1EEF5 38%,#FFB867 62%,#F3780C 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', paddingBottom: 10, whiteSpace: 'nowrap'}}>
-          {big}
-        </div>
+    <div style={{position: 'absolute', left: 60, right: 40, bottom, display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
+      {serif ? (
+        <div style={{...focusIn(f, at, {dur: 7, blur: 14}), fontFamily: SERIF, fontSize: 92, color: '#fff', lineHeight: 0.95, letterSpacing: '-0.02em',
+          textShadow: '0 4px 20px rgba(0,0,0,0.6)'}}>{serif}</div>
+      ) : null}
+      <div style={{opacity: eb.opacity, transform: eb.transform, filter: eb.filter, marginTop: -4}}>
+        <GradWord text={big} size={bigSize ?? (big.length > 9 ? 128 : 156)} grad={GRAD.wo} weight={900}
+          style={{letterSpacing: '-0.055em', filter: 'drop-shadow(0 6px 3px rgba(0,0,0,0.45)) drop-shadow(0 4px 18px rgba(0,0,0,0.45))'}} />
       </div>
-      {sub ? <div style={{...focusIn(f, at + 11, {dur: 7, blur: 12}), fontFamily: SANS, fontWeight: 800, fontSize: 62, letterSpacing: '-0.04em', color: '#fff', marginTop: -4, textShadow: '0 4px 16px rgba(0,0,0,0.6)', whiteSpace: 'nowrap'}}>{sub}</div> : null}
+      {sub ? (
+        <div style={{...focusIn(f, at + 11, {dur: 7, blur: 12}), fontFamily: SANS, fontWeight: 800, fontSize: 60, letterSpacing: '-0.04em', color: '#fff',
+          marginTop: -6, textShadow: '0 4px 3px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.6)', whiteSpace: 'nowrap'}}>{sub}</div>
+      ) : null}
     </div>
   );
 };
 
-/** Rounded dark card that pops in (scale+blur) and keeps a slow push, like the reference's stock clips. */
-const DarkCard: React.FC<{children: React.ReactNode; y?: number; h?: number}> = ({children, y = 230, h = 1330}) => {
+/** The reference's black-background rounded media card (pops in with blur, keeps a slow push). */
+const DarkFrame: React.FC<{children: React.ReactNode; shade?: number; bg?: string; strong?: boolean}> = ({children, shade = 1, bg = '#111', strong}) => {
   const f = useCurrentFrame();
-  const e = focusIn(f, 0, {dur: 8, blur: 20, y: 0, scale: 0.9});
-  const push = interpolate(f, [0, 60], [1, 1.04], clamp);
+  const e = focusIn(f, 0, {dur: 8, blur: 22, y: 0, scale: 0.88});
+  const push = interpolate(f, [0, 75], [1, 1.035], clamp);
   return (
-    <div style={{opacity: e.opacity, filter: e.filter, transform: `${e.transform} scale(${push})`, position: 'absolute', inset: 0}}>
-      <Card w={960} h={h} y={y} radius={46} style={{boxShadow: '0 0 0 1px rgba(255,255,255,0.06)'}}>
+    <div style={{position: 'absolute', inset: 0, opacity: e.opacity, filter: e.filter, transform: `${e.transform} scale(${push})`}}>
+      <div style={{position: 'absolute', left: 45, top: 390, width: 990, height: 1130, borderRadius: 46, overflow: 'hidden', background: bg,
+        boxShadow: '0 0 0 1px rgba(255,255,255,0.07), 0 40px 90px rgba(0,0,0,0.6)'}}>
         {children}
-        <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(8,8,12,0.78) 62%, rgba(4,4,6,0.96) 100%)'}} />
-      </Card>
+        {/* bottom shade so the overlaid text always reads */}
+        <div style={{position: 'absolute', inset: 0, opacity: shade,
+          background: strong ? 'linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(5,5,8,0.8) 52%, rgba(3,3,5,0.97) 72%)' : 'linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(5,5,8,0.55) 62%, rgba(3,3,5,0.92) 100%)'}} />
+        <div style={{position: 'absolute', inset: 0, borderRadius: 46, boxShadow: 'inset 0 0 60px rgba(0,0,0,0.45)'}} />
+      </div>
     </div>
   );
 };
 
-/* ---------------- scenes ---------------- */
-
-const WarmScreen: React.FC<{b: Beat}> = ({b}) => {
+/** card entrance used on the warm / peach paper stages */
+const PopCard: React.FC<{children: React.ReactNode; x: number; y: number; w: number; h: number; radius?: number; at?: number; bg?: string}> = ({
+  children, x, y, w, h, radius = 34, at = 0, bg = '#fff',
+}) => {
   const f = useCurrentFrame();
-  const e = focusIn(f, 0, {dur: 9, blur: 24, y: 0, scale: 0.82});
+  const e = focusIn(f, at, {dur: 9, blur: 24, y: 30, scale: 0.84});
+  const push = interpolate(f, [at, at + 75], [1, 1.03], clamp);
   return (
-    <AbsoluteFill>
-      <WarmStage seed={1} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 560, display: 'flex', justifyContent: 'center'}}>
-        <OrangeText size={84} at={4}>{b.above}</OrangeText>
-      </div>
-      <div style={{opacity: e.opacity, filter: e.filter, transform: e.transform, position: 'absolute', inset: 0}}>
-        <Card w={900} h={410} y={700} radius={30}>
-          <AppFrame title="Fees">
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22}}>
-              <Kpi label="Collected" value={1248500} color={C.taraGreen} icon="₹" start={6} />
-              <Kpi label="Pending" value={326000} color={C.orange} icon="!" start={9} />
-            </div>
-          </AppFrame>
-        </Card>
-      </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1160, display: 'flex', justifyContent: 'center'}}>
-        <OrangeText size={128} weight={900} at={12}>{b.below}</OrangeText>
-      </div>
-    </AbsoluteFill>
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: radius, overflow: 'hidden', background: bg,
+      opacity: e.opacity, filter: e.filter, transform: `${e.transform} scale(${push})`,
+      boxShadow: '0 36px 80px rgba(70,30,5,0.38), 0 10px 22px rgba(70,30,5,0.22)'}}>
+      {children}
+      <div style={{position: 'absolute', inset: 0, borderRadius: radius, boxShadow: 'inset 0 0 36px rgba(0,0,0,0.12)', pointerEvents: 'none'}} />
+    </div>
   );
 };
 
-const FeesReveal: React.FC = () => {
+/** soft light sweep across a surface (premium "sheen") */
+const Sheen: React.FC<{at: number; dur?: number}> = ({at, dur = 18}) => {
   const f = useCurrentFrame();
-  const disc = interpolate(f, [0, 10], [0.4, 1], {...clamp, easing: easeOut});
-  const e = focusIn(f, 2, {dur: 9, blur: 26, y: 0, scale: 1.35});
+  const p = interpolate(f, [at, at + dur], [-0.4, 1.4], {...clamp, easing: easeInOut});
+  if (f < at || f > at + dur) return null;
+  return <div style={{position: 'absolute', inset: 0, background: `linear-gradient(105deg, transparent ${p * 100 - 18}%, rgba(255,255,255,0.75) ${p * 100}%, transparent ${p * 100 + 18}%)`, mixBlendMode: 'soft-light'}} />;
+};
+
+/* ------------------------------------------------------------------ */
+/* scenes                                                              */
+/* ------------------------------------------------------------------ */
+
+/** HOOK 1 — "management ki ekkuva use chese oka screen": the real Taara admin desk in a browser. */
+const ScreenHook: React.FC<{b: Beat}> = ({b}) => (
+  <AbsoluteFill>
+    <WarmStage seed={1} />
+    <Key text="management ki" size={88} at={3} top={430} />
+    <PopCard x={70} y={580} w={940} h={700} radius={30}>
+      <Browser w={940} h={700} url="taaraerp.com/app/desk">
+        <Pan name="desk_screen" w={940} h={636} from={{cx: 0.5, cy: 0.45, z: 1}} to={{cx: 0.6, cy: 0.33, z: 1.55}} dur={46} delay={6} />
+      </Browser>
+      <Sheen at={8} />
+    </PopCard>
+    <Key text={b.below} size={128} at={14} top={1330} />
+  </AbsoluteFill>
+);
+
+/** HOOK 2 — "ade Fees": peach stage, orange disc, real KPI cut-outs (reference's product-on-disc beat). */
+const FeesPeach: React.FC = () => {
+  const f = useCurrentFrame();
+  const d = focusIn(f, 0, {dur: 8, blur: 10, y: 0, scale: 0.7});
   return (
     <AbsoluteFill>
       <PeachStage />
-      <div style={{position: 'absolute', left: 540 - 330, top: 640, width: 660, height: 660, borderRadius: '50%', transform: `scale(${disc})`, opacity: Math.min(1, disc * 1.6),
-        background: 'radial-gradient(circle at 35% 30%, #FFB25E 0%, #F57C1F 55%, #E0620E 100%)', boxShadow: '0 40px 80px rgba(200,90,10,0.35)'}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 500, display: 'flex', justifyContent: 'center'}}>
-        <OrangeText size={72} at={0} weight={700}>ade…</OrangeText>
-      </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 760, display: 'flex', justifyContent: 'center', ...e}}>
-        <div style={{width: 400, height: 470, background: '#fff', borderRadius: 34, transform: 'rotate(-6deg)', boxShadow: '0 30px 60px rgba(120,50,0,0.35)', padding: 36, fontFamily: SANS}}>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}><TaraLogo size={44} /><span style={{fontSize: 22, color: '#8A8F9C', fontWeight: 600}}>FEE</span></div>
-          <div style={{marginTop: 40, fontSize: 30, color: '#7A8090', fontWeight: 600}}>Term 2 · Class 8-B</div>
-          <div style={{marginTop: 8, fontSize: 78, fontWeight: 900, letterSpacing: '-0.05em'}}>{inr(18500)}</div>
-          <div style={{marginTop: 28, height: 14, borderRadius: 7, background: '#EEF0F4'}}><div style={{width: '64%', height: '100%', borderRadius: 7, background: C.taraGreen}} /></div>
-          <div style={{marginTop: 18, display: 'flex', justifyContent: 'space-between', fontSize: 24, fontWeight: 700}}><span style={{color: C.taraGreen}}>Paid 64%</span><span style={{color: C.orangeBot}}>Due {inr(6660)}</span></div>
-        </div>
-      </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1360, display: 'flex', justifyContent: 'center'}}>
-        <OrangeText size={210} weight={900} at={3} gold>Fees</OrangeText>
-      </div>
+      <div style={{position: 'absolute', left: 190, top: 470, width: 700, height: 700, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #FFB570, #F47A1C 60%, #E2600A)',
+        boxShadow: '0 30px 80px rgba(226,96,10,0.35)', ...d}} />
+      <Float name="kpi_outstanding" x={250} y={560} w={600} at={2} rot={6} from={{y: -80, s: 0.8}} />
+      <Float name="kpi_collected" x={200} y={790} w={680} at={5} rot={-4} from={{y: 90, s: 0.8}} />
+      <Key text="ade..." size={70} at={0} top={330} />
+      <Key text="Fees" size={230} at={6} top={1250} grad={GRAD.gold} />
     </AbsoluteFill>
   );
 };
 
-/** Speaker shrinks into a tilted black & white card on black (ref 26.17–27.67). */
+/** Emphasis — the reference's tilted black & white speaker card. */
 const BW: React.FC<{b: Beat; srcFrom: number}> = ({b, srcFrom}) => {
   const f = useCurrentFrame();
   const p = prog(f, 0, 7);
   const sc = interpolate(p, [0, 1], [1, 0.8]);
   const rot = interpolate(p, [0, 1], [0, -3.2]);
-  const sat = interpolate(p, [0, 1], [1, 0]);
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${sc}) rotate(${rot}deg)`, borderRadius: 40 * p, overflow: 'hidden', filter: `grayscale(${1 - sat}) contrast(1.15) brightness(0.95)`, boxShadow: '0 40px 90px rgba(0,0,0,0.6)'}}>
-        <OffthreadVideo src={staticFile('raw/speaker.mp4')} startFrom={srcFrom} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.12)', transformOrigin: '510px 880px'}} />
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${sc}) rotate(${rot}deg)`, borderRadius: 40 * p, overflow: 'hidden',
+        filter: `grayscale(${p}) contrast(1.15) brightness(0.95)`, boxShadow: '0 40px 90px rgba(0,0,0,0.6)'}}>
+        <OffthreadVideo src={staticFile('raw/speaker.mp4')} startFrom={srcFrom} muted
+          style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.12)', transformOrigin: '510px 880px'}} />
         <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,0.75) 100%)'}} />
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1240, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: 'rotate(-3.2deg)'}}>
-        <div style={{...focusIn(f, 3, {blur: 14}), fontFamily: SERIF, fontStyle: 'italic', fontSize: 96, color: '#fff', textShadow: '0 4px 20px rgba(0,0,0,0.7)'}}>{b.line}</div>
-        <div style={{...focusIn(f, 10, {blur: 24, scale: 1.2}), fontFamily: SANS, fontWeight: 900, fontSize: 190, letterSpacing: '-0.06em', color: '#fff', lineHeight: 0.9, textShadow: '0 10px 30px rgba(0,0,0,0.7)'}}>{b.big}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1230, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: 'rotate(-3.2deg)'}}>
+        <div style={{...focusIn(f, 3, {blur: 14}), fontFamily: SERIF, fontStyle: 'italic', fontSize: 100, color: '#fff', textShadow: '0 4px 20px rgba(0,0,0,0.7)'}}>{b.line}</div>
+        <div style={{...focusIn(f, 10, {blur: 24, scale: 1.2}), marginTop: -6}}>
+          <GradWord text={b.big} size={200} grad={GRAD.wo} weight={900}
+            style={{letterSpacing: '-0.06em', filter: 'drop-shadow(0 8px 4px rgba(0,0,0,0.5)) drop-shadow(0 6px 24px rgba(0,0,0,0.5))'}} />
+        </div>
       </div>
     </AbsoluteFill>
   );
 };
 
-const KpiBeat: React.FC<{b: Beat; which: 'collected' | 'pending'}> = ({b, which}) => (
+/** "ee month entha collect?" — coins footage in the dark card + the real "Total Collected" card floating over it. */
+const Collect: React.FC<{b: Beat}> = ({b}) => (
   <AbsoluteFill>
     <DarkStage />
-    <DarkCard>
-      <AppFrame title="Fees Dashboard">
-        <div style={{display: 'flex', flexDirection: 'column', gap: 24}}>
-          {which === 'collected' ? (
-            <>
-              <Kpi big label="Collected · This Month" value={1248500} color={C.taraGreen} icon="₹" start={3} />
-              <Kpi label="Receipts today" value={86} money={false} color={C.taraBlue} icon="#" start={8} />
-            </>
-          ) : (
-            <>
-              <Kpi big label="Pending · This Month" value={326000} color={C.orange} icon="!" start={3} />
-              <Kpi label="Students with dues" value={148} money={false} color={C.red} icon="●" start={8} />
-            </>
-          )}
-        </div>
-      </AppFrame>
-    </DarkCard>
-    <DarkStack serif={b.serif} big={b.big} at={5} y={1040} />
+    <DarkFrame>
+      <Stock name="coins" ox="50% 40%" />
+    </DarkFrame>
+    <Float name="kpi_collected" x={380} y={300} w={620} at={9} rot={3} from={{x: 140, y: -20, s: 0.85}} />
+    <div style={{position: 'absolute', left: 45, top: 390, width: 990, height: 1130}}>
+      <CardText serif={b.serif} big={b.big} at={4} />
+    </div>
   </AbsoluteFill>
 );
 
-const DuesBeat: React.FC<{b: Beat}> = ({b}) => (
+/** "inka entha pending?" — real fee-settlement donut (Collected / Pending / Overdue). */
+const Pending: React.FC<{b: Beat}> = ({b}) => (
   <AbsoluteFill>
     <DarkStage />
-    <DarkCard>
-      <AppFrame title="Due List" tab="Overdue first">
-        <DuesList start={2} />
-      </AppFrame>
-    </DarkCard>
-    <DarkStack serif={b.serif} big={b.big} at={4} y={1080} />
+    <DarkFrame bg="#fff" strong>
+      <div style={{position: 'absolute', left: 0, top: 30, width: 990, height: 700}}>
+        <Pan name="fees_donut" w={990} h={700} from={{cx: 0.5, cy: 0.55, z: 1}} to={{cx: 0.62, cy: 0.62, z: 1.22}} dur={40} />
+      </div>
+    </DarkFrame>
+    <Float name="kpi_outstanding" x={70} y={300} w={600} at={8} rot={-3} from={{x: -140, y: -20, s: 0.85}} />
+    <div style={{position: 'absolute', left: 45, top: 390, width: 990, height: 1130}}>
+      <CardText serif={b.serif} big={b.big} at={3} />
+    </div>
   </AbsoluteFill>
 );
 
-const ClassBeat: React.FC<{b: Beat}> = ({b}) => (
-  <AbsoluteFill>
-    <DarkStage />
-    <DarkCard>
-      <AppFrame title="Class-wise Pending">
-        <ClassBars start={2} />
-      </AppFrame>
-    </DarkCard>
-    <DarkStack serif={b.serif} big={b.big} sub={b.sub} at={5} y={1010} />
-  </AbsoluteFill>
-);
-
-const ChatBeat: React.FC<{b: Beat}> = ({b}) => (
-  <AbsoluteFill>
-    <DarkStage />
-    <DarkCard>
-      <ChatAsk start={2} />
-    </DarkCard>
-    <DarkStack serif={b.serif} big={b.big} sub={b.sub} at={22} y={1060} />
-  </AbsoluteFill>
-);
-
-const LogoBeat: React.FC = () => {
-  const f = useCurrentFrame();
-  const e = focusIn(f, 6, {dur: 10, blur: 30, y: 0, scale: 1.25});
-  const ring = prog(f, 4, 20);
+/** "evariki due undi?" — the real "Dues to follow up" list; each overdue amount gets ringed. */
+const Dues: React.FC<{b: Beat}> = ({b}) => {
+  const k = 760 / 712;
+  const ys = [176, 326, 474, 624, 772];
   return (
     <AbsoluteFill>
       <WarmStage seed={3} tone="tan" />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 620, display: 'flex', justifyContent: 'center'}}>
-        <OrangeText size={96} at={0}>anduke</OrangeText>
-      </div>
-      <div style={{position: 'absolute', left: 140, top: 760, width: 800, height: 420, borderRadius: 48, background: 'rgba(255,255,255,0.92)', boxShadow: `0 30px 80px rgba(90,40,0,0.3), 0 0 0 ${10 * (1 - ring)}px rgba(255,255,255,${0.5 * (1 - ring)})`,
-        display: 'grid', placeItems: 'center', ...e}}>
-        <TaraLogo size={200} />
-      </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1240, display: 'flex', justifyContent: 'center'}}>
-        <OrangeText size={110} weight={900} at={14}>Tara lo</OrangeText>
-      </div>
+      <Key text={b.serif} size={92} at={2} top={250} />
+      <PopCard x={160} y={380} w={760} h={912 * k} radius={30} bg="#FBFBF6">
+        <Img src={staticFile('taara/desk_dues.png')} style={{width: 760, height: 912 * k}} />
+        {ys.map((y, i) => (
+          <Ring key={i} x={568 * k} y={(y - 26) * k} w={122 * k} h={52 * k} at={7 + i * 3} radius={14} />
+        ))}
+      </PopCard>
+      <Key text={b.big} size={136} at={9} top={1420} />
     </AbsoluteFill>
   );
 };
 
-const DashboardBeat: React.FC<{b: Beat}> = ({b}) => {
-  const f = useCurrentFrame();
-  const e = focusIn(f, 0, {dur: 9, blur: 24, y: 0, scale: 0.84});
-  return (
-    <AbsoluteFill>
-      <WarmStage seed={5} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center'}}>
-        <OrangeText size={84} at={3}>clear picture</OrangeText>
-      </div>
-      <div style={{opacity: e.opacity, filter: e.filter, transform: e.transform, position: 'absolute', inset: 0}}>
-        <Card w={940} h={1010} y={370} radius={34}>
-          <AppFrame title="Fees Overview">
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 26}}>
-              <Kpi label="Collected" value={1248500} color={C.taraGreen} icon="₹" start={3} />
-              <Kpi label="Pending" value={326000} color={C.orange} icon="!" start={6} />
-            </div>
-            <ClassBars start={8} />
-          </AppFrame>
-        </Card>
-      </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1410, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <OrangeText size={78} at={10}>{b.above}</OrangeText>
-        <OrangeText size={128} weight={900} at={14}>{b.below}</OrangeText>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-const MoneyStand: React.FC<{b: Beat}> = ({b}) => (
+/** "ee class nunchi ekkuva pending undi?" — camera travels down the real fee ledger (class + status). */
+const ClassLedger: React.FC<{b: Beat}> = ({b}) => (
   <AbsoluteFill>
     <DarkStage />
-    <DarkCard>
-      <AppFrame title="Live Collection" tab="Today · Live">
-        <Kpi big label="Total Fee Value" value={1574500} color={C.taraBlue} icon="₹" start={2} />
-        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginTop: 22}}>
-          <Kpi label="In bank" value={1248500} color={C.taraGreen} icon="✓" start={6} />
-          <Kpi label="Still out" value={326000} color={C.orange} icon="…" start={9} />
-        </div>
-      </AppFrame>
-    </DarkCard>
-    <DarkStack serif={b.serif} big={b.big} sub={b.sub} at={5} y={1070} />
+    <DarkFrame bg="#fff" strong>
+      <Pan name="fees_table" w={990} h={1130} from={{cx: 0.36, cy: 0.12, z: 1.25}} to={{cx: 0.44, cy: 0.62, z: 1.25}} dur={56} />
+    </DarkFrame>
+    <div style={{position: 'absolute', left: 45, top: 390, width: 990, height: 1130}}>
+      <CardText serif={b.serif} big={b.big} sub={b.sub} at={3} />
+    </div>
   </AbsoluteFill>
 );
 
-const NextVideo: React.FC = () => {
+/** "every single time" — stressed office worker (stock) in the dark card. */
+const EveryTime: React.FC<{b: Beat}> = ({b}) => (
+  <AbsoluteFill>
+    <DarkStage />
+    <DarkFrame>
+      <Stock name="stress" filter="saturate(0.75) contrast(1.08)" push={0.1} />
+    </DarkFrame>
+    <div style={{position: 'absolute', left: 45, top: 390, width: 990, height: 1130}}>
+      <CardText serif={b.serif} big={b.big} at={2} />
+    </div>
+  </AbsoluteFill>
+);
+
+const Bubble: React.FC<{text: string; at: number; side: 'l' | 'r'; y: number}> = ({text, at, side, y}) => {
   const f = useCurrentFrame();
-  const e = focusIn(f, 4, {dur: 9, blur: 22, y: 0, scale: 0.85});
+  const p = interpolate(f, [at, at + 8], [0, 1], {...clamp, easing: easeOut});
+  if (p <= 0) return null;
+  return (
+    <div style={{position: 'absolute', top: y, [side === 'l' ? 'left' : 'right']: 70, maxWidth: 680, padding: '22px 30px', borderRadius: 30,
+      borderBottomLeftRadius: side === 'l' ? 8 : 30, borderBottomRightRadius: side === 'r' ? 8 : 30,
+      background: side === 'l' ? '#fff' : '#DCF8C6', fontFamily: SANS, fontWeight: 600, fontSize: 38, color: '#1b1b1b', letterSpacing: '-0.02em',
+      boxShadow: '0 18px 40px rgba(0,0,0,0.3)', opacity: p, transform: `translateY(${(1 - p) * 30}px) scale(${0.8 + 0.2 * p})`,
+      transformOrigin: side === 'l' ? '0% 100%' : '100% 100%'}}>
+      {text}
+    </div>
+  );
+};
+
+/** "accounts team ni adige situation rakoodadu" — accountant footage + the WhatsApp back-and-forth. */
+const Accounts: React.FC<{b: Beat}> = ({b}) => (
+  <AbsoluteFill>
+    <WarmStage seed={5} />
+    <Key text={b.serif} size={84} at={2} top={300} />
+    <PopCard x={70} y={430} w={940} h={760} radius={34} bg="#222">
+      <Stock name="accountant" push={0.1} />
+      <Bubble text="Sir, ee month collection entha?" at={12} side="l" y={470} />
+      <Bubble text="Checking sir… 10 mins ⏳" at={30} side="r" y={600} />
+    </PopCard>
+    <Key text={b.big} size={150} at={8} top={1240} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1430, display: 'flex', justifyContent: 'center'}}>
+      <FocusIn at={16} o={{blur: 12}}>
+        <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 60, letterSpacing: '-0.04em', color: '#5A2A08'}}>{b.sub}</div>
+      </FocusIn>
+    </div>
+  </AbsoluteFill>
+);
+
+/** "anduke Taara lo" — the real Taara ERP logo on a white card, with a light sheen. */
+const LogoBeat: React.FC = () => {
+  const f = useCurrentFrame();
+  const m = interpolate(f, [2, 14], [0, 1], {...clamp, easing: easeOut});
+  return (
+    <AbsoluteFill>
+      <WarmStage seed={4} />
+      <Key text="anduke" size={92} at={0} top={500} />
+      <PopCard x={110} y={660} w={860} h={340} radius={44} bg="#FBFBF6">
+        <div style={{position: 'absolute', left: 90, top: 85, width: 680, height: 168}}>
+          <Img src={staticFile('taara/logo.png')} style={{width: 680, height: 680 * 265 / 1075,
+            clipPath: `inset(0 ${(1 - m) * 74}% 0 0)`, transform: `scale(${1.08 - 0.08 * m})`, transformOrigin: '20% 50%'}} />
+        </div>
+        <Sheen at={14} dur={16} />
+      </PopCard>
+      <Key text="Taara lo" size={156} at={8} top={1090} />
+    </AbsoluteFill>
+  );
+};
+
+/** "fees ni oka receipt la" — paper bills footage cropped into the orange disc (peach product stage). */
+const Receipt: React.FC = () => {
+  const f = useCurrentFrame();
+  const d = focusIn(f, 0, {dur: 7, blur: 14, y: 0, scale: 0.75});
   return (
     <AbsoluteFill>
       <PeachStage />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 360, display: 'flex', justifyContent: 'center'}}>
-        <OrangeText size={76} at={0} weight={700}>next video lo</OrangeText>
+      <Key text="fees ni oka" size={74} at={0} top={330} />
+      <div style={{position: 'absolute', left: 170, top: 470, width: 740, height: 740, borderRadius: '50%', overflow: 'hidden',
+        boxShadow: '0 0 0 22px #F47A1C, 0 30px 90px rgba(226,96,10,0.45)', ...d}}>
+        <Stock name="bills" ox="45% 45%" />
       </div>
-      <div style={{position: 'absolute', left: 540 - 320, top: 560, width: 640, height: 640, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #FFB25E 0%, #F57C1F 55%, #E0620E 100%)', ...focusIn(f, 0, {dur: 8, blur: 10, y: 0, scale: 0.6})}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 660, display: 'flex', justifyContent: 'center', ...e}}>
-        <div style={{width: 380, height: 460, background: '#fff', borderRadius: 30, transform: 'rotate(5deg)', padding: 34, boxShadow: '0 30px 60px rgba(120,50,0,0.35)', fontFamily: SANS}}>
-          <div style={{fontWeight: 800, fontSize: 36}}>Exam Results</div>
-          <div style={{fontSize: 22, color: '#8A8F9C', fontWeight: 600, marginTop: 4}}>Class 10 · Term 2</div>
-          {[['Maths', 92], ['Science', 88], ['English', 95], ['Social', 81]].map(([s, m], i) => (
-            <div key={s as string} style={{display: 'flex', justifyContent: 'space-between', marginTop: 22, fontSize: 28, fontWeight: 600, ...focusIn(f, 8 + i * 3, {x: 30, y: 0, blur: 8, scale: 1})}}>
-              <span>{s}</span><span style={{fontWeight: 800, color: C.taraBlue}}>{m}</span>
-            </div>
-          ))}
+      <Key text="receipt la" size={150} at={4} top={1300} />
+    </AbsoluteFill>
+  );
+};
+
+/** "management ki oka clear picture la design chesamu" — real admin desk, camera glides to the dues KPI. */
+const Dashboard: React.FC<{b: Beat}> = ({b}) => {
+  // desk_screen view: cover k = 936/1800 = 0.52; KPI "Outstanding Fee Dues" card sits at ~ (1660..2040, 570..820)px
+  return (
+    <AbsoluteFill>
+      <WarmStage seed={6} />
+      <Key text={b.above} size={96} at={2} top={290} />
+      <PopCard x={60} y={430} w={960} h={1000} radius={30}>
+        <Browser w={960} h={1000} url="taaraerp.com/app/desk">
+          <Pan name="desk_screen" w={960} h={936} from={{cx: 0.49, cy: 0.38, z: 1.0}} to={{cx: 0.5, cy: 0.46, z: 1.16}} dur={40} />
+        </Browser>
+        <Sheen at={6} />
+      </PopCard>
+      <Key text={b.below} size={120} at={10} top={1480} />
+    </AbsoluteFill>
+  );
+};
+
+/** "money ekkada stand avtundo" — real monthly collection vs outstanding trend, drawn left->right. */
+const Trend: React.FC<{b: Beat}> = ({b}) => {
+  const f = useCurrentFrame();
+  const rv = interpolate(f, [4, 30], [0, 1], {...clamp, easing: easeInOut});
+  const h = (990 * 712) / 2240;
+  return (
+    <AbsoluteFill>
+      <DarkStage />
+      <DarkFrame bg="#FBFBF6">
+        <div style={{position: 'absolute', left: 0, top: 70, width: 990, height: h, clipPath: `inset(0 ${(1 - rv) * 100}% 0 0)`}}>
+          <Img src={staticFile('taara/desk_trend.png')} style={{width: 990, height: h}} />
         </div>
-      </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1300, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <OrangeText size={112} weight={900} at={8}>exams tarvata</OrangeText>
-        <OrangeText size={70} at={14} weight={700}>vache headache</OrangeText>
+        <div style={{position: 'absolute', left: 0, top: 70, width: 990, height: h, clipPath: 'inset(0 0 0 0)', opacity: 1 - rv}}>
+          <Img src={staticFile('taara/desk_trend.png')} style={{width: 990, height: h, filter: 'grayscale(1) opacity(0.12)'}} />
+        </div>
+      </DarkFrame>
+      <Float name="kpi_collected" x={80} y={830} w={440} at={10} from={{y: 50, s: 0.85}} />
+      <Float name="kpi_outstanding" x={560} y={830} w={440} at={14} from={{y: 50, s: 0.85}} />
+      <div style={{position: 'absolute', left: 45, top: 390, width: 990, height: 1130}}>
+        <CardText serif={b.serif} big={b.big} sub={b.sub} at={6} bottom={90} />
       </div>
     </AbsoluteFill>
   );
 };
 
+/** "instant ga teliyali" — the real fee ledger, cursor taps "WhatsApp Reminder" on an overdue row. */
+const Instant: React.FC<{b: Beat}> = ({b}) => {
+  // fees_table5 (2240x774) cover-fit into 940x560 -> k = 0.7235, view starts 535px in (status + action columns)
+  const k = 560 / 774, ox = -535;
+  return (
+    <AbsoluteFill>
+      <PeachStage />
+      <Key text={b.above} size={88} at={0} top={330} />
+      <PopCard x={70} y={480} w={940} h={560} radius={30}>
+        <Img src={staticFile('taara/fees_table5.png')} style={{position: 'absolute', left: ox, top: 0, width: 2240 * k, height: 560}} />
+        <Ring x={1676 * k + ox} y={148 * k} w={308 * k} h={88 * k} at={14} radius={12} />
+        <Cursor path={[[420, 470], [1830 * k + ox, 192 * k]]} at={3} dur={11} />
+      </PopCard>
+      <Key text={b.below} size={156} at={6} top={1130} grad={GRAD.gold} />
+    </AbsoluteFill>
+  );
+};
+
+/** "next video lo exams tarvata vache headache" — classroom exam footage. */
+const NextVideo: React.FC<{b: Beat}> = ({b}) => (
+  <AbsoluteFill>
+    <DarkStage />
+    <DarkFrame>
+      <Stock name="classroom" push={0.1} />
+    </DarkFrame>
+    <div style={{position: 'absolute', left: 45, top: 390, width: 990, height: 1130}}>
+      <CardText serif={b.serif} big={b.big} at={3} bigSize={140} />
+    </div>
+  </AbsoluteFill>
+);
+
+/** "Taara gurinchi" — the real taaraerp.com homepage. */
+const SiteHero: React.FC<{b: Beat}> = ({b}) => (
+  <AbsoluteFill>
+    <WarmStage seed={8} />
+    <Key text="taaraerp.com" size={74} at={0} top={420} />
+    <PopCard x={60} y={560} w={960} h={680} radius={30}>
+      <Browser w={960} h={680} url="taaraerp.com">
+        <Pan name="site_top" w={960} h={616} from={{cx: 0.42, cy: 0.42, z: 1.1}} to={{cx: 0.36, cy: 0.42, z: 1.22}} dur={30} />
+      </Browser>
+    </PopCard>
+    <Key text={b.big} size={130} at={4} top={1300} />
+  </AbsoluteFill>
+);
+
+/** Closing card — real logo, real tagline + pricing from taaraerp.com. */
 export const EndCard: React.FC = () => {
-  const f = useCurrentFrame();
   return (
     <AbsoluteFill>
       <WarmStage seed={7} />
-      <div style={{position: 'absolute', left: 140, top: 700, width: 800, height: 380, borderRadius: 48, background: 'rgba(255,255,255,0.94)', display: 'grid', placeItems: 'center', boxShadow: '0 30px 80px rgba(90,40,0,0.3)', ...focusIn(f, 0, {dur: 10, blur: 28, y: 0, scale: 1.2})}}>
-        <TaraLogo size={190} />
+      <PopCard x={110} y={560} w={860} h={340} radius={44} bg="#FBFBF6">
+        <div style={{position: 'absolute', left: 90, top: 85}}>
+          <Img src={staticFile('taara/logo.png')} style={{width: 680, height: 680 * 265 / 1075}} />
+        </div>
+        <Sheen at={10} />
+      </PopCard>
+      <Key text="Complete School ERP" size={76} at={8} top={970} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1100, display: 'flex', justifyContent: 'center'}}>
+        <FocusIn at={13} o={{blur: 14, y: 20, scale: 1.08}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 22, padding: '28px 52px', borderRadius: 26, background: C.tGreen, color: '#fff',
+            fontFamily: SANS, fontWeight: 800, fontSize: 64, letterSpacing: '-0.03em', boxShadow: '0 24px 50px rgba(35,74,54,0.45)'}}>
+            taaraerp.com <span style={{color: C.tGold}}>↗</span>
+          </div>
+        </FocusIn>
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1150, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <OrangeText size={64} at={8} weight={700}>fees · dues · reports</OrangeText>
-        <OrangeText size={104} at={13} weight={900}>taraerp.com</OrangeText>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1290, display: 'flex', justifyContent: 'center'}}>
+        <FocusIn at={18} o={{blur: 12}}>
+          <div style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 64, color: '#5A2A08'}}>plans from ₹45,000 / year</div>
+        </FocusIn>
       </div>
     </AbsoluteFill>
   );
@@ -308,18 +421,24 @@ export const EndCard: React.FC = () => {
 
 export const Scene: React.FC<{b: Beat; srcFrom: number}> = ({b, srcFrom}) => {
   switch (b.kind) {
-    case 'warmScreen': return <WarmScreen b={b} />;
-    case 'feesReveal': return <FeesReveal />;
+    case 'screenHook': return <ScreenHook b={b} />;
+    case 'feesPeach': return <FeesPeach />;
     case 'bw': return <BW b={b} srcFrom={srcFrom} />;
-    case 'kpiCollected': return <KpiBeat b={b} which="collected" />;
-    case 'kpiPending': return <KpiBeat b={b} which="pending" />;
-    case 'dues': return <DuesBeat b={b} />;
-    case 'classBars': return <ClassBeat b={b} />;
-    case 'chat': return <ChatBeat b={b} />;
+    case 'collect': return <Collect b={b} />;
+    case 'pending': return <Pending b={b} />;
+    case 'dues': return <Dues b={b} />;
+    case 'ledger': return <ClassLedger b={b} />;
+    case 'everyTime': return <EveryTime b={b} />;
+    case 'accounts': return <Accounts b={b} />;
     case 'logo': return <LogoBeat />;
-    case 'dashboard': return <DashboardBeat b={b} />;
-    case 'moneyStand': return <MoneyStand b={b} />;
-    case 'nextVideo': return <NextVideo />;
+    case 'receipt': return <Receipt />;
+    case 'dashboard': return <Dashboard b={b} />;
+    case 'trend': return <Trend b={b} />;
+    case 'instant': return <Instant b={b} />;
+    case 'nextVideo': return <NextVideo b={b} />;
+    case 'siteHero': return <SiteHero b={b} />;
     default: return null;
   }
 };
+
+export {IMG};

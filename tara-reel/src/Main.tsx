@@ -15,10 +15,10 @@ const CommentCTA: React.FC = () => {
   return (
     <div style={{position: 'absolute', left: 90, right: 90, top: 300, opacity: interpolate(f, [0, 5], [0, 1], clamp), transform: `scale(${s})`, transformOrigin: '50% 100%'}}>
       <div style={{background: 'rgba(255,255,255,0.97)', borderRadius: 34, padding: '28px 32px', display: 'flex', gap: 22, alignItems: 'center', boxShadow: '0 24px 60px rgba(0,0,0,0.35)', fontFamily: SANS}}>
-        <span style={{width: 76, height: 76, borderRadius: 38, background: 'linear-gradient(135deg,#76C04D,#0098DB)', display: 'grid', placeItems: 'center', color: '#fff', fontWeight: 900, fontSize: 32}}>P</span>
+        <span style={{width: 76, height: 76, borderRadius: 38, background: '#234A36', display: 'grid', placeItems: 'center', color: '#fff', fontWeight: 900, fontSize: 32}}>P</span>
         <div style={{flex: 1}}>
           <div style={{fontWeight: 700, fontSize: 26, color: '#737373'}}>principal_rao · now</div>
-          <div style={{fontWeight: 600, fontSize: 36, color: '#111', ...focusIn(f, 6, {blur: 8, y: 6, scale: 1})}}>Tara details kavali 🙌</div>
+          <div style={{fontWeight: 600, fontSize: 36, color: '#111', ...focusIn(f, 6, {blur: 8, y: 6, scale: 1})}}>Taara details kavali 🙌</div>
         </div>
         <span style={{fontSize: 40, color: '#ED4956'}}>♥</span>
       </div>
