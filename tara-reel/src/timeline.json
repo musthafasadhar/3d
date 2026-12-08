@@ -1,0 +1,545 @@
+{
+ "duration": 40.11,
+ "speechEnd": 38.51,
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 1.226,
+   "top": "Tara lo",
+   "y": 1290,
+   "big": "management",
+   "bigAt": 0.546,
+   "tone": "orange"
+  },
+  {
+   "start": 1.226,
+   "end": 2.346,
+   "top": "ekkuva use chese",
+   "y": 1290,
+   "big": "oka screen",
+   "bigAt": 2.206,
+   "tone": "orange"
+  },
+  {
+   "start": 4.891,
+   "end": 6.109,
+   "top": "fees collect cheyadam",
+   "y": 1290
+  },
+  {
+   "start": 12.684,
+   "end": 13.744,
+   "top": "information kosam",
+   "y": 1290
+  },
+  {
+   "start": 13.744,
+   "end": 14.844,
+   "top": "every single",
+   "y": 1290,
+   "big": "time",
+   "bigAt": 14.594,
+   "tone": "orange"
+  },
+  {
+   "start": 18.406,
+   "end": 19.725,
+   "top": "fees ni oka",
+   "y": 1290,
+   "big": "receipt la",
+   "bigAt": 18.975,
+   "tone": "orange"
+  },
+  {
+   "start": 19.725,
+   "end": 20.461,
+   "top": "kaakunda",
+   "y": 1290
+  },
+  {
+   "start": 20.461,
+   "end": 22.447,
+   "top": "management ki oka",
+   "y": 1290,
+   "big": "clear picture",
+   "bigAt": 21.437,
+   "tone": "orange"
+  },
+  {
+   "start": 23.779,
+   "end": 24.948,
+   "top": "so money collect cheyadam",
+   "y": 1290
+  },
+  {
+   "start": 24.948,
+   "end": 26.128,
+   "top": "okkate",
+   "y": 1290,
+   "big": "important kaadu",
+   "bigAt": 25.298,
+   "tone": "orange"
+  },
+  {
+   "start": 27.698,
+   "end": 29.062,
+   "top": "instant ga",
+   "y": 1290,
+   "big": "teliyali",
+   "bigAt": 28.398,
+   "tone": "gold"
+  },
+  {
+   "start": 29.062,
+   "end": 29.857,
+   "top": "next video lo",
+   "y": 1290
+  },
+  {
+   "start": 31.657,
+   "end": 32.957,
+   "top": "actual headache ni",
+   "y": 1290,
+   "big": "simplify",
+   "bigAt": 32.027,
+   "tone": "orange",
+   "sub": "cheddam",
+   "subAt": 32.557
+  },
+  {
+   "start": 32.957,
+   "end": 34.357,
+   "top": "ippudaithe",
+   "y": 1290,
+   "big": "Tara gurinchi",
+   "bigAt": 33.557,
+   "tone": "orange"
+  },
+  {
+   "start": 34.357,
+   "end": 35.857,
+   "top": "inka details",
+   "y": 1290,
+   "big": "kavali ante",
+   "bigAt": 34.857,
+   "tone": "orange"
+  },
+  {
+   "start": 35.857,
+   "end": 36.865,
+   "top": "comment",
+   "y": 1290,
+   "big": "cheyandi",
+   "bigAt": 36.207,
+   "tone": "gold"
+  },
+  {
+   "start": 36.865,
+   "end": 38.51,
+   "top": "memu malli",
+   "y": 1290,
+   "big": "contact avtamu",
+   "bigAt": 37.477,
+   "tone": "orange"
+  }
+ ],
+ "broll": [
+  {
+   "kind": "warmScreen",
+   "above": "management ki",
+   "below": "No.1 screen",
+   "tone": "cream",
+   "start": 2.266,
+   "end": 3.993
+  },
+  {
+   "kind": "feesReveal",
+   "start": 3.993,
+   "end": 4.891
+  },
+  {
+   "kind": "bw",
+   "line": "okkate work",
+   "big": "kaadu!",
+   "start": 5.719,
+   "end": 6.879
+  },
+  {
+   "kind": "kpiCollected",
+   "serif": "ee month entha",
+   "big": "collect?",
+   "start": 6.879,
+   "end": 8.268
+  },
+  {
+   "kind": "kpiPending",
+   "serif": "inka entha",
+   "big": "pending?",
+   "start": 8.268,
+   "end": 9.668
+  },
+  {
+   "kind": "dues",
+   "serif": "evariki",
+   "big": "due undi?",
+   "start": 9.668,
+   "end": 10.728
+  },
+  {
+   "kind": "classBars",
+   "serif": "ee class nunchi",
+   "big": "ekkuva",
+   "sub": "pending undi?",
+   "start": 10.728,
+   "end": 12.684
+  },
+  {
+   "kind": "chat",
+   "serif": "accounts team ni",
+   "big": "adige",
+   "sub": "situation rakoodadu",
+   "start": 14.844,
+   "end": 17.108
+  },
+  {
+   "kind": "logo",
+   "start": 17.108,
+   "end": 18.406
+  },
+  {
+   "kind": "dashboard",
+   "above": "design",
+   "below": "chesamu",
+   "start": 22.447,
+   "end": 23.779
+  },
+  {
+   "kind": "moneyStand",
+   "serif": "money ekkada",
+   "big": "stand",
+   "sub": "avtundo",
+   "start": 26.128,
+   "end": 27.698
+  },
+  {
+   "kind": "nextVideo",
+   "start": 29.857,
+   "end": 31.657
+  }
+ ],
+ "zooms": [
+  {
+   "at": 0,
+   "scale": 1.22
+  },
+  {
+   "at": 0.12,
+   "scale": 1.0,
+   "ramp": 0.45
+  },
+  {
+   "at": 1.566,
+   "scale": 1.08
+  },
+  {
+   "at": 3.993,
+   "scale": 1.12
+  },
+  {
+   "at": 4.891,
+   "scale": 1.0
+  },
+  {
+   "at": 6.879,
+   "scale": 1.12
+  },
+  {
+   "at": 12.684,
+   "scale": 1.0
+  },
+  {
+   "at": 14.594,
+   "scale": 1.2
+  },
+  {
+   "at": 17.108,
+   "scale": 1.12
+  },
+  {
+   "at": 18.406,
+   "scale": 1.0
+  },
+  {
+   "at": 20.461,
+   "scale": 1.12
+  },
+  {
+   "at": 21.437,
+   "scale": 1.14
+  },
+  {
+   "at": 23.779,
+   "scale": 1.0
+  },
+  {
+   "at": 28.398,
+   "scale": 1.2
+  },
+  {
+   "at": 29.062,
+   "scale": 1.12
+  },
+  {
+   "at": 32.027,
+   "scale": 1.12
+  },
+  {
+   "at": 36.207,
+   "scale": 1.18
+  },
+  {
+   "at": 36.865,
+   "scale": 1.0
+  },
+  {
+   "at": 37.477,
+   "scale": 1.08
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "id": "1468",
+   "db": -9,
+   "off": 0.0
+  },
+  {
+   "t": 0.0,
+   "id": "2297",
+   "db": -16,
+   "off": 0.0
+  },
+  {
+   "t": 1.216,
+   "id": "1492",
+   "db": -8,
+   "off": 0.0
+  },
+  {
+   "t": 2.266,
+   "id": "1133",
+   "db": -10,
+   "off": 0.0
+  },
+  {
+   "t": 3.113,
+   "id": "2903",
+   "db": -5,
+   "off": 0.0
+  },
+  {
+   "t": 4.043,
+   "id": "3083",
+   "db": -11,
+   "off": 0.0
+  },
+  {
+   "t": 5.519,
+   "id": "1481",
+   "db": -9,
+   "off": 0.0
+  },
+  {
+   "t": 6.879,
+   "id": "1133",
+   "db": -9,
+   "off": 0.0
+  },
+  {
+   "t": 6.899,
+   "id": "166",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 7.829,
+   "id": "2867",
+   "db": -16,
+   "off": 0.0
+  },
+  {
+   "t": 8.268,
+   "id": "2577",
+   "db": -9,
+   "off": 0.0
+  },
+  {
+   "t": 8.288,
+   "id": "166",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 9.668,
+   "id": "2577",
+   "db": -9,
+   "off": 0.0
+  },
+  {
+   "t": 9.688,
+   "id": "166",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 10.728,
+   "id": "2577",
+   "db": -9,
+   "off": 0.0
+  },
+  {
+   "t": 10.748,
+   "id": "166",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 14.844,
+   "id": "2577",
+   "db": -10,
+   "off": 0.0
+  },
+  {
+   "t": 14.844,
+   "id": "2356",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 15.077,
+   "id": "2356",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 15.311,
+   "id": "2356",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 15.544,
+   "id": "2356",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 15.777,
+   "id": "2356",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 16.608,
+   "id": "2638",
+   "db": -11,
+   "off": 0.0
+  },
+  {
+   "t": 17.228,
+   "id": "871",
+   "db": -12,
+   "off": 0.0
+  },
+  {
+   "t": 22.447,
+   "id": "1133",
+   "db": -10,
+   "off": 0.0
+  },
+  {
+   "t": 22.497,
+   "id": "1464",
+   "db": -12,
+   "off": 0.0
+  },
+  {
+   "t": 26.128,
+   "id": "2577",
+   "db": -10,
+   "off": 0.0
+  },
+  {
+   "t": 26.128,
+   "id": "166",
+   "db": -15,
+   "off": 0.0
+  },
+  {
+   "t": 29.607,
+   "id": "1481",
+   "db": -11,
+   "off": 0.0
+  },
+  {
+   "t": 30.157,
+   "id": "2580",
+   "db": -13,
+   "off": 0.0
+  },
+  {
+   "t": 35.907,
+   "id": "3005",
+   "db": -8,
+   "off": 0.0
+  },
+  {
+   "t": 36.207,
+   "id": "2356",
+   "db": -14,
+   "off": 0.0
+  },
+  {
+   "t": 38.53,
+   "id": "2903",
+   "db": -9,
+   "off": 0.6
+  },
+  {
+   "t": 38.61,
+   "id": "3083",
+   "db": -13,
+   "off": 0.0
+  }
+ ],
+ "cta": {
+  "start": 35.857,
+  "end": 36.865
+ },
+ "defocus": [
+  2.266,
+  3.993,
+  6.879,
+  8.268,
+  9.668,
+  10.728,
+  14.844,
+  17.108,
+  22.447,
+  26.128,
+  29.857
+ ],
+ "cuts": [
+  3.993,
+  4.891,
+  6.879,
+  12.684,
+  17.108,
+  18.406,
+  20.461,
+  23.779,
+  29.062,
+  36.865
+ ],
+ "musicOffset": 15.5
+}
