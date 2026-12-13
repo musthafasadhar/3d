@@ -1,0 +1,187 @@
+{
+  "skills": {
+    "add-component": {
+      "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "computedHash": "d82d1cc8faff998d7a5efa1192c668fc454eed368b1272a7250eda3cb1a91ffd",
+      "skillPath": "skills/add-component/SKILL.md",
+      "source": "motiondivision/ai-kit",
+      "sourceType": "github"
+    },
+    "anatomy": {
+      "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "computedHash": "a9a04fcc6d8e5e8229657523b02779954821b31d630617cdb6457dfd34cd0993",
+      "skillPath": "SKILL.md",
+      "source": "wheresryan22/anatomy",
+      "sourceType": "github"
+    },
+    "animate": {
+      "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "computedHash": "3ee07b5bd95a236d1150baab3df23ac3cfd0f559001efe51d113f20ec7a42055",
+      "skillPath": "skills/animate/SKILL.md",
+      "source": "motiondivision/ai-kit",
+      "sourceType": "github"
+    },
+    "css-spring": {
+      "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "computedHash": "b215208d3f5c0d53efd57bee8399f195a458aaaffe9c106bd77ee5fbb68b67fa",
+      "skillPath": "skills/css-spring/SKILL.md",
+      "source": "motiondivision/ai-kit",
+      "sourceType": "github"
+    },
+    "docs": {
+      "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "computedHash": "e273fe72a3464c57bf12d706f401d7f2cece354c8f4e6af6f2ad9decabba3882",
+      "skillPath": "skills/docs/SKILL.md",
+      "source": "motiondivision/ai-kit",
+      "sourceType": "github"
+    },
+    "figma-designer": {
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "computedHash": "7dd0425720ec529650af8fc6840eb7c02ae1721dd895dcfbc68b4c741658f607",
+      "skillPath": "skills/figma-designer/SKILL.md",
+      "source": "elayadesign/ai-design-skills",
+      "sourceType": "github"
+    },
+    "landing-page-design": {
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "computedHash": "98fa8463d5fc56f969d52f24512366d66655271080cb67b43ca0790d8e951bc6",
+      "skillPath": "skills/landing-page-design/SKILL.md",
+      "source": "elayadesign/ai-design-skills",
+      "sourceType": "github"
+    },
+    "motion-design": {
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "computedHash": "be5bc38a720ec04b0c78ebf33b30e2bc8fde2d0cb3c5d4f37d383059d341802f",
+      "skillPath": "skills/motion-design/SKILL.md",
+      "source": "LottieFiles/motion-design-skill",
+      "sourceType": "github"
+    },
+    "performance-audit": {
+      "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "computedHash": "64843fca3721988c3fbdae19b75171dd7b80536566f1267f0992fcb6fed0dfbc",
+      "skillPath": "skills/performance-audit/SKILL.md",
+      "source": "motiondivision/ai-kit",
+      "sourceType": "github"
+    },
+    "remotion-best-practices": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "f4dfae9c1b7d3ae4af86983b706fbbeb539e9b771927d86daf0541d55186135e",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-captions": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "a688cbf375a867987906cf3c93383bd1a40e500573a8dc7fc8a219527418260e",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-create": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "5745b817779398925339164e8ad8094087efbaa1f04045c9ac02940fe52e9d16",
+      "skillPath": "skills/remotion-create/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-docs": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "b0bce2d12e00baeab4696619b0f5b48205e4f138518cae2147cb8a384150dede",
+      "skillPath": "skills/remotion-docs/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-elements": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "eef54a221734993ba73dd409e11e3d75fd331fc734bcb42b31d76c49d62c3578",
+      "skillPath": "skills/remotion-elements/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-interactivity": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "b8a2ae109c87db04a4d1f4715c4b233f4cdceb7ed542dd32841a9fa904abde61",
+      "skillPath": "skills/remotion-interactivity/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-license": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "f0f0c783fadc60e240cd5dc8ef9c02c1a448e6b84d49831b709d1cb991e14f6f",
+      "skillPath": "skills/remotion-license/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-maps": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "08483bbaa46c7f025993f9b518e80c43fcbfd0f4f907422c6b64123e14cf9828",
+      "skillPath": "skills/remotion-maps/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-markup": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "7a2c2fae9a8ede7c5d0bc8bc7ebd52190e7ccfb4e1e3c3e2a053abddb05e788e",
+      "skillPath": "skills/remotion-markup/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-multimedia": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "6f404ff1f5c8fb4bfc760cfa4a2961c472da696d7e8181c17251c024acf27445",
+      "skillPath": "skills/remotion-multimedia/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-render": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "5b2b927c920d6f9574d16ffce53a1d0df85b8882ac8486974ceb4e055cae5620",
+      "skillPath": "skills/remotion-render/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-saas": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "e3336c120d2321cdd83399eaad689547f416ae8b4a7327c16933e2854b2be660",
+      "skillPath": "skills/remotion-saas/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-studio": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "c68f2b9423f58a691bcf1d9f5bdb7d1c8d5a44ee1d85777321d0dfb00877d1c1",
+      "skillPath": "skills/remotion-studio/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-upgrade": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "dc38202809c809b3482ee3e236e887e9d1b75224f8c3d4753387421191a27cfd",
+      "skillPath": "skills/remotion-upgrade/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "transition-preview": {
+      "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "computedHash": "f55921ce84c2a6756abc0a6715404063d11861744d95cdcddd95b2bc8ca3d16b",
+      "skillPath": "skills/transition-preview/SKILL.md",
+      "source": "motiondivision/ai-kit",
+      "sourceType": "github"
+    },
+    "upgrade": {
+      "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "computedHash": "fe825fff728d1303edc37ca1fc57abeece631acb6b250cc04b549db34a76ad0c",
+      "skillPath": "skills/upgrade/SKILL.md",
+      "source": "motiondivision/ai-kit",
+      "sourceType": "github"
+    },
+    "voicestudio": {
+      "commit": "a9855fc026b9344b87f33d2ed39dc3a520329451",
+      "computedHash": "6be5d454355930839c1b2636f64199ce4087dc8e0243da74bd1fc5b90918932a",
+      "skillPath": "skills/voicestudio/SKILL.md",
+      "source": "debpalash/VoiceStudio",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
