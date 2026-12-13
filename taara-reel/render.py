@@ -284,7 +284,7 @@ def gray(img):
 # ----------------------------------------------------------------------------- shots
 # th framings: (scale, eye_x target, eye_y target)
 WIDE, MED, CLOSE, CLOSE_L, CLOSE_R = (1.0, 540, 800), (1.22, 540, 760), (1.50, 540, 720), (1.62, 380, 700), (1.55, 700, 720)
-UNDER = (1.0, 540, 1276)    # speaker low in frame (head top ~830 px), 3-D graphic above her head
+UNDER = (1.0, 540, 1110)    # speaker low in frame (head top ~810 px), 3-D graphic above her head
 SHOTS = [
     ('th', 0.00, 1.62, dict(f=WIDE, z=(1.00, 1.03))),
     ('th', 1.62, 2.42, dict(f=MED, z=(1.0, 1.03))),
@@ -333,7 +333,9 @@ def framing(t, shot):
     s *= 1 + 0.05 * (1 - eo((t - t0) / 0.12))
     hx = 540 + 0.6 * (HEAD['x'][fi] - 530); hy = HEAD['top'][fi] + 300
     tx = ex - s * hx; ty = ey - s * hy
-    tx = min(0, max(W - s * W, tx)) + shx; ty = min(0, max(H - s * H, ty)) + shy
+    tx = min(0, max(W - s * W, tx)) + shx
+    # on a 3-D graphic plate the raw frame may start below the top edge (only her cut-out is shown)
+    ty = (max(H - s * H, ty) if str(p.get('bg', '')).startswith('mg') else min(0, max(H - s * H, ty))) + shy
     return fi, np.float32([[s, 0, tx], [0, s, ty]]), s, tx, ty
 
 def face_box(fi, M):
@@ -677,9 +679,9 @@ def build():
     caption([[('subject', 9.08, 's'), ('wise', 9.34, 's')], [('enter', 9.58, 'k')], [('cheyali,', 9.84, 's')]], 10.42, y=250)
     # ------------------------------------------------ 10.45 - 13.44  rapid background swap
     fx('2909', 10.45, 0.70); hit(10.45, 0.03)
-    caption([[('totals', 10.54, 's'), ('ni', 10.88, 's')], [('verify', 11.02, 'k')], [('cheyali,', 11.24, 's')]], 11.86, y=1520)
+    caption([[('totals', 10.54, 's'), ('ni', 10.88, 's')], [('verify', 11.02, 'k')], [('cheyali,', 11.24, 's')]], 11.86, y=1620)
     fx('2303', 11.57, 0.40)                       # 'Verified' pill
-    caption([[('grades', 11.92, 's'), ('ni', 12.12, 's')], [('assign', 12.36, 'k')], [('cheyali,', 12.60, 's')]], 13.30, y=1520)
+    caption([[('grades', 11.92, 's'), ('ni', 12.12, 's')], [('assign', 12.36, 'k')], [('cheyali,', 12.60, 's')]], 13.30, y=1620)
     fx('2909', 12.18, 0.55); hit(12.18, 0.02)     # A+ badge lands
     # ------------------------------------------------ 13.44 leak -> reports
     fx('774', 13.44, 0.85)
