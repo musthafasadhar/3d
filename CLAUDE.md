@@ -32,6 +32,12 @@ When the user tells you about a new skill or asks you to install one, add it to 
 
 ## Video editing rule
 
-Whenever the user asks you to **edit** a video, or do any kind of video or audio editing (cut, trim, join, captions, reels, shorts, speed, audio, exports and so on), invoke the **ffmpeg-skill** first and use it to do the work. Also use any other installed skill that fits the task: for example **voicestudio** for voiceovers, narration, dubbing, voice cloning or transcribing speech for captions.
+Whenever the user says **edit** about a video, or asks for any kind of video or audio editing (cut, trim, join, captions, reels, shorts, speed, audio, voiceover, dubbing, exports and so on), load and use **ALL** of these, every time:
+
+1. **claude-video-vision** plugin (`video-perception` / `watch-video` skills and `video_*` tools): watch the video first so you understand what's in it.
+2. **ffmpeg-skill**: do the actual editing.
+3. **voicestudio**: voiceovers, narration, dubbing, voice cloning, and transcribing speech for captions. Start the VoiceStudio backend first if it isn't running (see below).
+4. **landing-page-design** and **figma-designer**: for any on-screen design work, such as titles, text overlays, thumbnails, colours and layout.
+5. Any skill added to this file later.
 
 If ffmpeg-skill is missing from the available skills, run `npx --yes ffmpeg-skill` to reinstall it before you start.
