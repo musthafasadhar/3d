@@ -230,7 +230,7 @@ def mg_frame(name, t_local):
         if len(cache) > 8: cache.clear()
         im = cv2.imread(f'{ROOT}/mg/{name}/{fs[i]}').astype(np.float32) / 255
         im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
-        cache[i] = np.clip((im - 0.01) * 1.06, 0, 1)   # lift the studio floor to clean white
+        cache[i] = np.clip((im - 0.01) * 1.08, 0, 1)   # lift the studio floor to clean white
     return cache[i]
 def raw_and_matte(t):
     fi = min(NRAW - 1, max(0, int(round(t * FPS))))
