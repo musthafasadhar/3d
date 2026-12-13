@@ -29,7 +29,7 @@ WHITE = (255, 255, 255)
 ORANGE = (255, 104, 0)
 SUPPORT = (255, 146, 52)
 GOLD = (238, 212, 140)
-GRAD = (WHITE, ORANGE, 1.0, 1.0)            # top -> bottom
+GRAD = (ORANGE, WHITE, 1.0, 1.0)            # top -> bottom (orange crown, white base)
 WARM = (255, 170, 95)
 
 cv2.setNumThreads(2)
@@ -47,7 +47,7 @@ _fc = {}
 def font(kind, size):
     key = (kind, size)
     if key in _fc: return _fc[key]
-    paths = {'hero': f'{INTER}/InterDisplay-Bold.otf', 'semi': f'{INTER}/InterDisplay-SemiBold.otf',
+    paths = {'hero': f'{INTER}/InterDisplay-ExtraBold.otf', 'semi': f'{INTER}/InterDisplay-Bold.otf',
              'xb': f'{INTER}/InterDisplay-ExtraBold.otf', 'anton': f'{FD}/Anton.ttf',
              'serif': f'{FD}/NewsreaderItalic.ttf', 'serifr': f'{FD}/Newsreader.ttf', 'jak': f'{FD}/Jakarta.ttf'}
     f = ImageFont.truetype(paths[kind], size)
@@ -122,11 +122,15 @@ UNITS, SFX, HITS = [], [], []
 # transient position (s) inside each SFX file, so the hit lands on the cue time
 SFX_HIT = {'2358': 0.0, '2354': 0.0, '2364': 0.0, '2357': 0.0, '1109': 0.0, '2568': 0.0, '1125': 0.07,
            '1143': 0.45, '2902': 1.0, '1144': 6.3, '2870': 0.0, '2627': 0.22, '1461': 0.08, '166': 0.25,
-           '1492': 1.0, '1489': 0.65, '2350': 0.3, '2903': 0.85, '3005': 0.0, '951': 0.0, '1133': 0.1}
-def fx(name, t, vol): SFX.append(dict(file=f'sfx_{name}.mp3', t=round(t - SFX_HIT[name], 3), vol=vol))
+           '1492': 1.0, '1489': 0.65, '2350': 0.3, '2903': 0.85, '3005': 0.0, '951': 0.0, '1133': 0.1,
+           '1471': 0.40, '1486': 0.62, '498': 0.09, '3115': 0.11, '1490': 0.72, '645': 1.93}
+def fx(name, t, vol, dur=None):
+    c = dict(file=f'sfx_{name}.mp3', t=round(t - SFX_HIT[name], 3), vol=vol)
+    if dur: c['dur'] = dur
+    SFX.append(c)
 def hit(t, amp=0.025, shake=0.0): HITS.append((t, amp, shake))
 
-DEFAULT_SFX = {'rise': ('2358', 0.20), 'pop': ('1143', 0.42), 'blur': ('1461', 0.26)}
+DEFAULT_SFX = {'rise': ('1471', 0.30), 'pop': ('1143', 0.36), 'blur': ('1486', 0.14)}
 
 def _unit(spr, cx, cy, scx, scy, t_in, t_out, layer, **kw):
     u = dict(spr=spr, cx=cx, cy=cy, scx=scx, scy=scy, t_in=t_in, t_out=t_out, layer=layer, mode='blur',
@@ -164,8 +168,8 @@ def text(txt, kind, size, cx, cy, t_in, t_out, layer='front', color=WHITE, glow=
         k += 1
 
 def words(seq, kind, size, x, y, layer='front', color=SUPPORT, align='center', lines=None, lh=1.18,
-          glow=0.15, glow_sigma=8, shadow=0.45, t_out=None, gradient=None, sfx=('1125', 0.65), **kw):
-    """Words revealed one at a time (mask-rise), each with a soft key click."""
+          glow=0.15, glow_sigma=8, shadow=0.45, t_out=None, gradient=None, sfx=('1461', 0.12), **kw):
+    """Words revealed one at a time (mask-rise); one soft air swoosh as the line starts."""
     fnt = font(kind, size)
     lines = lines or [len(seq)]
     asc, desc = fnt.getmetrics(); space = fnt.getlength(' ')
@@ -180,7 +184,7 @@ def words(seq, kind, size, x, y, layer='front', color=SUPPORT, align='center', l
             mask, _ = line_mask(w, fnt)
             pad = 50
             spr = make_sprite(mask, color, glow, glow_sigma, shadow, gradient, pad, (40 + asc * 0.25, 40 + asc))
-            if sfx: fx(sfx[0], ti, sfx[1])
+            if sfx and (w, ti) == seq[0]: fx(sfx[0], ti, sfx[1])
             p = dict(mode='rise', rise=size * 0.9, half=size * 0.55, din=0.24, dout=0.2); p.update(kw)
             _unit(spr, x0 + ww / 2, ly, 40 + ww / 2 + pad, 40 + asc * 0.62 + pad, ti, t_out, layer, **p)
             x0 += ww + space
@@ -188,7 +192,7 @@ def words(seq, kind, size, x, y, layer='front', color=SUPPORT, align='center', l
 def strike(x0, x1, y, t_in, t_out, color=ORANGE, thick=8, layer='front'):
     UNITS.append(dict(kind='strike', x0=x0, x1=x1, y=y, t_in=t_in, t_out=t_out, layer=layer,
                       color=np.array(color[::-1], np.float32) / 255, thick=thick))
-    fx('2627', t_in + 0.12, 0.30)
+    fx('1461', t_in + 0.12, 0.22)
 
 def ticker(items, y0, t_start, t_end, size=84, row=122):
     """Scrolling checklist: current item bright, previous scroll up and dim, progress bar fills."""
@@ -203,7 +207,7 @@ def ticker(items, y0, t_start, t_end, size=84, row=122):
         its.append(dict(spr=spr, scx=(xs.min() + xs.max()) / 2 + 70, scy=(ys.min() + ys.max()) / 2 + 70,
                         w=xs.max() - xs.min(), nspr=nspr, nscx=(nxs.min() + nxs.max()) / 2 + 70,
                         nscy=(nys.min() + nys.max()) / 2 + 70, nw=nxs.max() - nxs.min(), t=t))
-        fx('1109', t, 0.32); fx('2358', t, 0.12); hit(t, 0.03)
+        fx('3115', t, 0.80); fx('498', t, 0.14, dur=1.2); hit(t, 0.03)
     UNITS.append(dict(kind='ticker', items=its, y0=y0, row=row, t_in=t_start, t_out=t_end, layer='front'))
 
 def draw_ticker(frame, u, t):
@@ -387,12 +391,12 @@ SW = 0.13   # half-duration of a swipe
 
 def transition_sfx():
     for T, tr in TRANS.items():
-        if tr[0] == 'swipe': fx('2627', T, 0.34)
+        if tr[0] == 'swipe': fx('1490', T, 0.55)
         elif tr[0] == 'punch': fx('166', T, 0.30)
         elif tr[0] == 'glass': fx('1492', T, 0.40)
-        elif tr[0] == 'flash': fx('1489', T, 0.30); fx('2350', T, 0.22)
+        elif tr[0] == 'flash': fx('1489', T, 0.30); fx('498', T, 0.20, dur=1.5)
         elif tr[0] == 'cut': fx('166', T, 0.28)
-    fx('1144', 19.35, 0.22)      # riser into the Taara reveal
+    fx('645', 19.35, 0.16, dur=2.4)   # synth riser into the Taara reveal
     fx('2903', 42.85, 0.20)      # end card
 
 def shot_at(t):
@@ -520,7 +524,7 @@ def build_timeline():
     # "Intha pedda process untadi."
     words([('such', 17.52), ('a', 17.80), ('big', 17.95)], 'semi', 56, 540, 285, 'behind', t_out=19.28)
     text('PROCESS', 'anton', 300, 540, 455, 18.24, 19.28, 'behind', glow=0.15, stagger=0.035,
-         gradient=(WHITE, ORANGE, 1.0, 0.75))
+         gradient=(ORANGE, WHITE, 0.75, 1.0))
     # "Andhuke Taara lo exam create chese stage nunchi"
     words([("that's", 19.40), ('why', 19.60)], 'semi', 54, 540, 250, 'behind', t_out=20.42)
     text('Taara', 'serif', 260, 540, 425, 19.84, 20.42, 'behind', glow=0.4, glow_sigma=20, dout=0.14,
@@ -555,16 +559,15 @@ def build_timeline():
     # "Aithe fast ga comment cheyandi."
     words([('then,', 38.92), ('fast', 39.38)], 'semi', 56, 540, 285, 'behind', t_out=40.94)
     text('COMMENT', 'anton', 280, 540, 455, 40.02, 40.94, 'behind', stagger=0.04)
-    fx('2354', 40.40, 0.45)                                  # notification ping
     # "Memu mimmalni malli contact avuthamu."
     words([("We'll", 41.14), ('contact', 41.62), ('you.', 41.96)], 'hero', 104, 540, 250, 'behind', color=WHITE,
-          gradient=GRAD, glow=0.2, shadow=0.4, t_out=42.60, lines=[1, 2], lh=1.05, sfx=('2358', 0.2))
+          gradient=GRAD, glow=0.2, shadow=0.4, t_out=42.60, lines=[1, 2], lh=1.05, sfx=('1471', 0.26))
     hit(41.62, 0.03)
     # end card
     text('Your school.', 'serifr', 100, 540, 1010, 43.20, DUR + 1, 'front', glow=0.15, din=0.45, camera=False,
-         sfx=('2357', 0.25))
+         sfx=('1471', 0.24))
     text('One connected ERP.', 'serif', 100, 540, 1125, 43.50, DUR + 1, 'front', color=GOLD, glow=0.2, din=0.45,
-         camera=False, sfx=('2357', 0.22))
+         camera=False, sfx=('1461', 0.16))
     words([('taaraerp.com', 43.95)], 'jak', 40, 540, 1290, 'front', color=(232, 238, 234), glow=0.05, t_out=DUR + 1)
     transition_sfx()
 

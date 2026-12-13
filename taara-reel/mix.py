@@ -22,7 +22,10 @@ for c in json.load(open(CUES)):
     clip = cache[c['file']] * c['vol']
     st = int(round(c['t'] * SR)); off = 0
     if st < 0: off, st = -st, 0
-    seg = clip[off:off + N - st]
+    seg = clip[off:off + N - st].copy()
+    if 'dur' in c:                       # trim long tails with a short fade
+        n = int(c['dur'] * SR); seg = seg[:n]
+        f = min(len(seg), int(0.25 * SR)); seg[len(seg) - f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]
     bus[st:st + len(seg)] += seg
 # gentle bus limiter so stacked hits never clip
 peak = np.abs(bus).max()
@@ -36,7 +39,7 @@ flt = (f"[0:a]aresample={SR},highpass=f=75,acompressor=threshold=-24dB:ratio=2.5
        f"[1:a]aresample={SR},atrim=0:{DUR},volume=0.34,afade=t=in:d=0.3,afade=t=out:st=43.9:d=1.3[m];"
        f"[m][vk]sidechaincompress=threshold=0.015:ratio=6:attack=25:release=400[md];"
        f"[2:a]aresample={SR},volume=1.0[fx];"
-       f"[vo][md][fx]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.93,atrim=0:{DUR}[out]")
+       f"[vo][md][fx]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.84:level=disabled,atrim=0:{DUR}[out]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{A}/raw.mov', '-i', f'{A}/audio/music_132.mp3', '-i', sfx_path,
                 '-filter_complex', flt, '-map', '[out]', '-ac', '2', '-ar', str(SR), OUT], check=True)
 print('wrote', OUT)
