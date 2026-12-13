@@ -1,6 +1,6 @@
 # Taara reel — exam management (IMG_4067)
 
-Final: `output/taara_exam_reel.mp4` — 1080x1920, 30 fps, 45.2 s, -14 LUFS.
+Final: `output/taara_exam_reel.mp4` — 1080x1920, 30 fps, 45.2 s, -14 LUFS (v6: bold captions + Blender 3D motion graphics).
 
 Edit style copied from the user's second reference reel (`STYLE_REFERENCE_2.md`; v1–v4 followed `STYLE_REFERENCE.md`). Product facts: `TAARA.md`.
 
