@@ -2,8 +2,8 @@
 """Taara ERP reel compositor — v2 (retention cut).
 
 Look: speaker kept at raw colour (no grade on her; only the wall behind her is shaped via the
-person matte). Type is a white->orange vertical gradient with a soft shadow. Every text hit has
-motion (mask-rise, scroll-out, elastic letter pops, blur-ins), a camera pulse and a sound effect.
+person matte). Type is an orange->white vertical gradient with a soft shadow. Every text hit has
+motion (mask-rise, scroll-out, elastic letter pops, blur-ins), and a camera pulse.
 Opens with a slide-up-from-black entrance; cuts use vertical swipe ("scroll") transitions, punch-zooms,
 liquid glass and glow flashes. Sound design is deliberately minimal: no whooshes or pops, only a soft
 low thud under the big headline words.
