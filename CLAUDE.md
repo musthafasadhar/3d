@@ -57,6 +57,8 @@ Installed skills (committed in `.agents/skills`, linked from `.claude/skills`):
 
 **What the user uses in every video:** GSAP (animation), FFmpeg (encoding), faster-whisper (word timing and captions), and the anatomy skill for diagrams.
 
+- **claude-animate-skills** (github.com/maverickmaltin/claude-animate-skills), six skills that make 1080x1920 vertical MP4s: **breakdown** (exploded product teardown), **graph** (animated chart), **map-route** (3D map with a route), **minimal-graphics** (shapes-and-dots explainer), **stick-figure** (cartoon explainer), **zachdfilms** (what-if 3D clip, needs the Higgsfield connector). They live in `~/.claude/skills`, not the repo. Reinstall: `git clone --depth 1 https://github.com/maverickmaltin/claude-animate-skills /tmp/cas && cp -r /tmp/cas/skills/* ~/.claude/skills/`. Use them for short vertical explainer videos.
+
 Not installed yet, install when a video needs it:
 - GSAP: `npm i gsap` (free for all uses). Three.js: `npm i three`. react-three-rapier, react-postprocessing, three.quarks, Tweakpane, Lottie (`lottie-web`), Manim (`pip install manim`), WhisperX (already in the VoiceStudio environment), librosa (installed with Earshot, finds the beat so animation follows the music).
 - Skills on other sites: hairline (hairline.lucasmarkes.com/skills), anatomy-reveal (typingmind.com/skills/annnguyentt-anatomy-reveal), blender-agents (github.com/scenario-labs/blender-plugin, needs Blender). Those sites may need allowing in the environment's network settings.
