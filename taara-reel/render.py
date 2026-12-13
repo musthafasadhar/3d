@@ -4,7 +4,9 @@
 Look: speaker kept at raw colour (no grade on her; only the wall behind her is shaped via the
 person matte). Type is a white->orange vertical gradient with a soft shadow. Every text hit has
 motion (mask-rise, scroll-out, elastic letter pops, blur-ins), a camera pulse and a sound effect.
-Cuts use vertical swipe ("scroll") transitions, punch-zooms, liquid glass and glow flashes.
+Opens with a slide-up-from-black entrance; cuts use vertical swipe ("scroll") transitions, punch-zooms,
+liquid glass and glow flashes. Sound design is deliberately minimal: no whooshes or pops, only a soft
+low thud under the big headline words.
 
 Usage:
   python3 render.py stills t1 t2 ...        -> JPG stills into $REEL_ASSETS/stills
@@ -130,7 +132,8 @@ def fx(name, t, vol, dur=None):
     SFX.append(c)
 def hit(t, amp=0.025, shake=0.0): HITS.append((t, amp, shake))
 
-DEFAULT_SFX = {'rise': ('1471', 0.30), 'pop': ('1143', 0.36), 'blur': ('1486', 0.14)}
+# No whooshes / pops: only a soft low thud under the big headline words.
+DEFAULT_SFX = {'rise': None, 'pop': ('498', 0.22), 'blur': None}
 
 def _unit(spr, cx, cy, scx, scy, t_in, t_out, layer, **kw):
     u = dict(spr=spr, cx=cx, cy=cy, scx=scx, scy=scy, t_in=t_in, t_out=t_out, layer=layer, mode='blur',
@@ -168,7 +171,7 @@ def text(txt, kind, size, cx, cy, t_in, t_out, layer='front', color=WHITE, glow=
         k += 1
 
 def words(seq, kind, size, x, y, layer='front', color=SUPPORT, align='center', lines=None, lh=1.18,
-          glow=0.15, glow_sigma=8, shadow=0.45, t_out=None, gradient=None, sfx=('1461', 0.12), **kw):
+          glow=0.15, glow_sigma=8, shadow=0.45, t_out=None, gradient=None, sfx=None, **kw):
     """Words revealed one at a time (mask-rise); one soft air swoosh as the line starts."""
     fnt = font(kind, size)
     lines = lines or [len(seq)]
@@ -192,7 +195,6 @@ def words(seq, kind, size, x, y, layer='front', color=SUPPORT, align='center', l
 def strike(x0, x1, y, t_in, t_out, color=ORANGE, thick=8, layer='front'):
     UNITS.append(dict(kind='strike', x0=x0, x1=x1, y=y, t_in=t_in, t_out=t_out, layer=layer,
                       color=np.array(color[::-1], np.float32) / 255, thick=thick))
-    fx('1461', t_in + 0.12, 0.22)
 
 def ticker(items, y0, t_start, t_end, size=84, row=122):
     """Scrolling checklist: current item bright, previous scroll up and dim, progress bar fills."""
@@ -207,7 +209,7 @@ def ticker(items, y0, t_start, t_end, size=84, row=122):
         its.append(dict(spr=spr, scx=(xs.min() + xs.max()) / 2 + 70, scy=(ys.min() + ys.max()) / 2 + 70,
                         w=xs.max() - xs.min(), nspr=nspr, nscx=(nxs.min() + nxs.max()) / 2 + 70,
                         nscy=(nys.min() + nys.max()) / 2 + 70, nw=nxs.max() - nxs.min(), t=t))
-        fx('3115', t, 0.80); fx('498', t, 0.14, dur=1.2); hit(t, 0.03)
+        hit(t, 0.03)
     UNITS.append(dict(kind='ticker', items=its, y0=y0, row=row, t_in=t_start, t_out=t_end, layer='front'))
 
 def draw_ticker(frame, u, t):
@@ -386,18 +388,12 @@ TRANS = {1.55: ('swipe', 1), 2.42: ('swipe', 1), 3.10: ('swipe', -1), 6.75: ('gl
          10.45: ('swipe', -1), 11.85: ('swipe', 1), 13.35: ('swipe', -1), 14.75: ('punch',), 16.05: ('swipe', 1),
          17.45: ('swipe', -1), 19.35: ('flash',), 20.45: ('cut',), 22.80: ('swipe', -1), 25.20: ('cut',),
          27.40: ('swipe', -1), 29.27: ('glass',), 32.65: ('punch',), 34.75: ('flash',), 36.75: ('swipe', -1),
-         38.85: ('punch',), 41.00: ('punch',), 0.0: ('punch',)}
+         38.85: ('punch',), 41.00: ('punch',)}
 SW = 0.13   # half-duration of a swipe
 
 def transition_sfx():
-    for T, tr in TRANS.items():
-        if tr[0] == 'swipe': fx('1490', T, 0.55)
-        elif tr[0] == 'punch': fx('166', T, 0.30)
-        elif tr[0] == 'glass': fx('1492', T, 0.40)
-        elif tr[0] == 'flash': fx('1489', T, 0.30); fx('498', T, 0.20, dur=1.5)
-        elif tr[0] == 'cut': fx('166', T, 0.28)
-    fx('645', 19.35, 0.16, dur=2.4)   # synth riser into the Taara reveal
-    fx('2903', 42.85, 0.20)      # end card
+    # transitions are silent (music + voice carry them); one low thud on the Taara reveal
+    fx('498', 19.35, 0.18, dur=2.0)
 
 def shot_at(t):
     for s in SHOTS:
@@ -528,7 +524,7 @@ def build_timeline():
     # "Andhuke Taara lo exam create chese stage nunchi"
     words([("that's", 19.40), ('why', 19.60)], 'semi', 54, 540, 250, 'behind', t_out=20.42)
     text('Taara', 'serif', 260, 540, 425, 19.84, 20.42, 'behind', glow=0.4, glow_sigma=20, dout=0.14,
-         sfx=('2902', 0.30))
+         sfx=None)
     text('Exam creation', 'hero', 96, 540, 220, 21.12, 22.74, 'front')
     words([('from', 21.60), ('the', 21.76), ('very', 21.80), ('first', 21.86), ('stage', 21.92)], 'semi', 46, 540, 318,
           'front', t_out=22.74, sfx=None)
@@ -561,19 +557,38 @@ def build_timeline():
     text('COMMENT', 'anton', 280, 540, 455, 40.02, 40.94, 'behind', stagger=0.04)
     # "Memu mimmalni malli contact avuthamu."
     words([("We'll", 41.14), ('contact', 41.62), ('you.', 41.96)], 'hero', 104, 540, 250, 'behind', color=WHITE,
-          gradient=GRAD, glow=0.2, shadow=0.4, t_out=42.60, lines=[1, 2], lh=1.05, sfx=('1471', 0.26))
+          gradient=GRAD, glow=0.2, shadow=0.4, t_out=42.60, lines=[1, 2], lh=1.05, sfx=None)
     hit(41.62, 0.03)
     # end card
     text('Your school.', 'serifr', 100, 540, 1010, 43.20, DUR + 1, 'front', glow=0.15, din=0.45, camera=False,
-         sfx=('1471', 0.24))
+         sfx=None)
     text('One connected ERP.', 'serif', 100, 540, 1125, 43.50, DUR + 1, 'front', color=GOLD, glow=0.2, din=0.45,
-         camera=False, sfx=('1461', 0.16))
+         camera=False, sfx=None)
     words([('taaraerp.com', 43.95)], 'jak', 40, 540, 1290, 'front', color=(232, 238, 234), glow=0.05, t_out=DUR + 1)
     transition_sfx()
 
 build_timeline()
 
 # ----------------------------------------------------------------------------- frame
+INTRO = 0.62   # slide-up entrance length (s)
+def intro(img, t):
+    """Opening hook: the frame slides up from below out of black with motion blur, overshoots
+    slightly and settles, then keeps a slow push-in until the first cut."""
+    if t < INTRO:
+        p = t / INTRO; e = backout(p)
+        dy = 360 * (1 - e)
+        z = 1.10 - 0.10 * eo(p)
+    else:
+        dy = 0.0; z = 1.0
+    z *= 1 + 0.045 * eio(clamp(t / 1.55))
+    M = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z) + dy]])
+    img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if t < INTRO:
+        k = int(1 + 120 * (1 - eo(p)) ** 1.5)
+        if k > 2: img = cv2.blur(img, (1, k))
+        img = img * eo(clamp(t / 0.30))
+    return img
+
 def render_frame(i):
     t = i / FPS
     shot = shot_at(t)
@@ -612,6 +627,7 @@ def render_frame(i):
             sg = 7 * (1 - p)
             if sg > 0.5: img = cv2.GaussianBlur(img, (0, 0), sg)
             img = img + 0.10 * (1 - p) ** 2
+    if t < 1.55: img = intro(img, t)
     img = img + GRAIN[i % len(GRAIN)]
     return (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)
 
