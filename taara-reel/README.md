@@ -6,10 +6,19 @@ Edit style copied from the reference Pinterest reel (`STYLE_REFERENCE.md`). Prod
 
 ## Rebuild
 Assets live in `$REEL_ASSETS` (raw clip, RVM person mattes, head track, fonts, Mixkit b-roll/music/SFX, taaraerp.com captures).
+
+The raw iPhone clip is HDR (HLG / BT.2020, 10-bit). It is tone-mapped once to SDR so skin stays as shot,
+and the grade/vignette is applied to the background only (via the person matte):
+```
+ffmpeg -i raw.mov -vf zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p \
+       -c:v libx264 -crf 8 raw_sdr.mp4
+```
+Then:
 ```
 python3 render.py stills 4.3 18.9          # check frames
+python3 render.py sfx sfx.json             # SFX cue sheet (text pops, swipes, hits)
 for k in 0 1 2 3; do python3 render.py chunk $((k*339)) $(((k+1)*339)) c$k.mp4 & done; wait
-./mix_audio.sh $REEL_ASSETS mix.wav
+python3 mix.py $REEL_ASSETS sfx.json mix.wav
 ffmpeg -f concat -i list.txt -i mix.wav -map 0:v -map 1:a -c:v libx264 -crf 19 -c:a aac out.mp4
 ```
 All type timings live in `build_timeline()` in `render.py`, synced to Whisper word timestamps.
