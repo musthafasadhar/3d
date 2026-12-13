@@ -685,9 +685,9 @@ def build():
     fx('774', 13.44, 0.85)
     caption([[('reports', 13.44, 's'), ('ni', 13.68, 's')], [('prepare', 13.92, 'k')], [('cheyali,', 14.14, 's')]], 14.72, y=1330)
     fx('2299', 14.75, 0.5)
-    caption([[('aa', 14.84, 's'), ('tarvatha', 15.08, 's')], [('parents', 15.84, 'k'), ('ki', 15.96, 's')]], 16.10, y=1660)
+    caption([[('aa', 14.84, 's'), ('tarvatha', 15.08, 's')], [('parents', 15.84, 'k'), ('ki', 15.96, 's')]], 16.10, y=1730)
     fx('2303', 15.85, 0.35)                       # report card drops into the phone
-    caption([[('reports', 16.12, 's'), ('ni', 16.40, 's')], [('send', 16.52, 'k'), ('cheyali.', 16.64, 's')]], 17.40, y=1660)
+    caption([[('reports', 16.12, 's'), ('ni', 16.40, 's')], [('send', 16.52, 'k'), ('cheyali.', 16.64, 's')]], 17.40, y=1730)
     fx('2299', 16.49, 0.50); hit(16.49, 0.02)     # 'sent to parents' notification
     # ------------------------------------------------ 17.45 glitch -> 6 STEPS (marble, B&W, brackets)
     fx('546', 17.45, 0.85); hit(17.45, 0.04)
