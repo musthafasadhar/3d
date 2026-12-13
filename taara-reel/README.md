@@ -2,7 +2,7 @@
 
 Final: `output/taara_exam_reel.mp4` — 1080x1920, 30 fps, 45.2 s, -14 LUFS.
 
-Edit style copied from the reference Pinterest reel (`STYLE_REFERENCE.md`). Product facts: `TAARA.md`.
+Edit style copied from the user's second reference reel (`STYLE_REFERENCE_2.md`; v1–v4 followed `STYLE_REFERENCE.md`). Product facts: `TAARA.md`.
 
 ## Rebuild
 Assets live in `$REEL_ASSETS` (raw clip, RVM person mattes, head track, fonts, Mixkit b-roll/music/SFX, taaraerp.com captures).
@@ -16,11 +16,11 @@ ffmpeg -i raw.mov -vf zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,to
 Then:
 ```
 python3 render.py stills 4.3 18.9          # check frames
-python3 render.py sfx sfx.json             # SFX cue sheet (text pops, swipes, hits)
+python3 render.py sfx sfx.json             # SFX cue sheet (sub impacts, bass hits, swell)
 for k in 0 1 2 3; do python3 render.py chunk $((k*339)) $(((k+1)*339)) c$k.mp4 & done; wait
-python3 mix.py $REEL_ASSETS sfx.json mix.wav
+python3 mix.py $REEL_ASSETS sfx.json mix.wav  # music audio/mus/m_363.mp3 from its drop at 13.70 s
 ffmpeg -f concat -i list.txt -i mix.wav -map 0:v -map 1:a -c:v libx264 -crf 19 -c:a aac out.mp4
 ```
-All type timings live in `build_timeline()` in `render.py`, synced to Whisper word timestamps.
+All type timings live in `build()` in `render.py`, synced to Whisper word timestamps.
 
-Credits: b-roll, music ("Hazy After Hours") and SFX from Mixkit (free licence). Product shots captured from taaraerp.com.
+Credits: b-roll, music (Mixkit track #363, dark trap ~143 BPM) and SFX from Mixkit (free licence). Product shots captured from taaraerp.com.

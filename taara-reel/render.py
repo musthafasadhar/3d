@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Taara ERP reel compositor — v2 (retention cut).
+"""Taara ERP reel compositor, v5: "creator story" style (see STYLE_REFERENCE_2.md).
 
-Look: speaker kept at raw colour (no grade on her; only the wall behind her is shaped via the
-person matte). Type is an orange->white vertical gradient with a soft shadow. Every text hit has
-motion (mask-rise, scroll-out, elastic letter pops, blur-ins), and a camera pulse.
-Opens with a slide-up-from-black entrance; cuts use vertical swipe ("scroll") transitions, punch-zooms,
-liquid glass and glow flashes. Sound design is deliberately minimal: no whooshes or pops, only a soft
-low thud under the big headline words.
+Look: speaker kept at raw colour (HLG source tone-mapped once; no grade on her). Word-by-word
+captions at chest height the whole way (small white Liberation Sans, cyan bold keywords), condensed
+italic yellow headlines (Anton + shear) often behind the head, a dark smoky band with tiny words at
+eye level, punch-in framing jumps, split / triple collages, a tilted photo insert, rapid background
+swaps behind her cut-out, light-leak + white-flash transitions, a black-and-white spotlight with face
+brackets, a grey-swirl scene with pills, a red negative headline scene, glitch transitions.
+Sound: dark sub-heavy trap bed + low sub hits only (no bright whooshes); cues come from this file.
 
 Usage:
   python3 render.py stills t1 t2 ...        -> JPG stills into $REEL_ASSETS/stills
@@ -26,13 +27,15 @@ MATTE = f'{ROOT}/matte'
 HEAD = json.load(open(f'{ROOT}/head.json'))
 NRAW = len(HEAD['top'])
 FD = f'{ROOT}/assets/fonts'
-INTER = '/usr/share/fonts/opentype/inter'
-WHITE = (255, 255, 255)
-ORANGE = (255, 104, 0)
-SUPPORT = (255, 146, 52)
-GOLD = (238, 212, 140)
-GRAD = (ORANGE, WHITE, 1.0, 1.0)            # top -> bottom (orange crown, white base)
-WARM = (255, 170, 95)
+LIB = '/usr/share/fonts/truetype/liberation'
+
+# colours (BGR, 0-1)
+def C(r, g, b): return np.array([b, g, r], np.float32) / 255
+WHITE = C(255, 255, 255)
+CYAN = C(44, 205, 242)
+YELLOW = C(233, 240, 29)
+RED = C(215, 38, 30)
+DARK = C(16, 14, 12)
 
 cv2.setNumThreads(2)
 
@@ -40,435 +43,357 @@ def clamp(x, a=0.0, b=1.0): return a if x < a else b if x > b else x
 def eo(x): x = clamp(x); return 1 - (1 - x) ** 3
 def eio(x): x = clamp(x); return x * x * (3 - 2 * x)
 def lerp(a, b, p): return a + (b - a) * p
-def backout(x):
-    x = clamp(x); c1 = 1.70158; c3 = c1 + 1
-    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+def backout(x, k=1.70158):
+    x = clamp(x); return 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2
 
-# ----------------------------------------------------------------------------- fonts
+# ----------------------------------------------------------------------------- text sprites
 _fc = {}
 def font(kind, size):
     key = (kind, size)
-    if key in _fc: return _fc[key]
-    paths = {'hero': f'{INTER}/InterDisplay-ExtraBold.otf', 'semi': f'{INTER}/InterDisplay-Bold.otf',
-             'xb': f'{INTER}/InterDisplay-ExtraBold.otf', 'anton': f'{FD}/Anton.ttf',
-             'serif': f'{FD}/NewsreaderItalic.ttf', 'serifr': f'{FD}/Newsreader.ttf', 'jak': f'{FD}/Jakarta.ttf'}
-    f = ImageFont.truetype(paths[kind], size)
-    if kind in ('serif', 'serifr', 'jak'):
-        vals = []
-        for ax in f.get_variation_axes():
-            n = ax['name']; n = n.decode() if isinstance(n, bytes) else str(n)
-            vals.append(72 if ('pt' in n.lower() or 'optic' in n.lower()) else {'serif': 440, 'serifr': 430, 'jak': 600}[kind])
-        f.set_variation_by_axes(vals)
-    _fc[key] = f
-    return f
+    if key not in _fc:
+        p = {'cap': f'{LIB}/LiberationSans-Regular.ttf', 'capb': f'{LIB}/LiberationSans-Bold.ttf',
+             'anton': f'{FD}/Anton.ttf'}[kind]
+        _fc[key] = ImageFont.truetype(p, size)
+    return _fc[key]
 
-# ----------------------------------------------------------------------------- sprites
-def line_mask(text, fnt, tracking=0):
-    m = 40; adv = []; x = 0.0
-    for i, ch in enumerate(text):
-        w = fnt.getlength(text[:i + 1]) - fnt.getlength(text[:i])
-        adv.append((x, x + w)); x += w + tracking
-    asc, desc = fnt.getmetrics()
-    im = Image.new('L', (int(x + 2 * m), asc + desc + 2 * m), 0)
-    d = ImageDraw.Draw(im)
-    if tracking == 0: d.text((m, m), text, font=fnt, fill=255)
-    else:
-        for (x0, _), ch in zip(adv, text): d.text((m + x0, m), ch, font=fnt, fill=255)
-    return np.asarray(im, np.float32) / 255.0, [(a + m, b + m) for a, b in adv]
+def text_mask(text, fnt, tracking=0):
+    m = 60; asc, desc = fnt.getmetrics()
+    wid = sum(fnt.getlength(ch) + tracking for ch in text) if tracking else fnt.getlength(text)
+    im = Image.new('L', (int(wid + 2 * m), asc + desc + 2 * m), 0); d = ImageDraw.Draw(im)
+    if tracking:
+        x = m
+        for ch in text: d.text((x, m), ch, font=fnt, fill=255); x += fnt.getlength(ch) + tracking
+    else: d.text((m, m), text, font=fnt, fill=255)
+    return np.asarray(im, np.float32) / 255
 
-def make_sprite(mask, color=WHITE, glow=0.25, glow_sigma=14, shadow=0.35, gradient=None, pad=70, ink=None):
-    m = np.pad(mask, pad); h, w = m.shape
-    a = m.copy()
-    if gradient is not None:
-        rows = np.where(mask.max(1) > 0.05)[0] if ink is None else np.array(ink)
-        y0, y1 = rows[0] + pad, rows[-1] + pad
-        g = np.clip((np.arange(h, dtype=np.float32) - y0) / max(1, y1 - y0), 0, 1)[:, None]
-        c0 = np.array(gradient[0][::-1], np.float32) / 255; c1 = np.array(gradient[1][::-1], np.float32) / 255
-        g2 = g ** 1.7
-        rgb = (c0[None, None] * (1 - g2[..., None]) + c1[None, None] * g2[..., None]) * np.ones((h, w, 1), np.float32)
-        a = a * (gradient[2] * (1 - g) + gradient[3] * g)
-        gc = np.array(WARM[::-1], np.float32) / 255
-    else:
-        rgb = np.empty((h, w, 3), np.float32); rgb[:] = np.array(color[::-1], np.float32) / 255
-        gc = rgb[0, 0]
-    out = rgb * a[..., None]; oa = a.copy()
-    if glow > 0:
-        gl = cv2.GaussianBlur(m, (0, 0), glow_sigma) * glow
-        out = out + gc[None, None] * gl[..., None] * (1 - oa[..., None]); oa = oa + gl * (1 - oa)
-    if shadow > 0:
-        sh = np.clip(cv2.GaussianBlur(np.roll(m, 5, 0), (0, 0), 7) * shadow * 1.25 + cv2.GaussianBlur(m, (0, 0), 26) * shadow * 0.9, 0, 0.95)
-        oa = oa + sh * (1 - oa)
-    return np.dstack([out, oa]).astype(np.float32)
+def shear(mask, k):
+    """italic: lean right by k (dx per px of height)."""
+    h, w = mask.shape; extra = int(abs(k) * h) + 4
+    M = np.float32([[1, -k, k * h + 2], [0, 1, 0]])
+    return cv2.warpAffine(mask, M, (w + extra, h), flags=cv2.INTER_LINEAR)
 
-def blit(frame, spr, cx, cy, scx, scy, s=1.0, blur=0.0, a=1.0, clip_top=None, clip_bot=None):
+_spr = {}
+def sprite(text, kind, size, color, glow=None, glow_sigma=10, glow_a=0.0, shadow=0.5, hard=None, shear_k=0.0,
+           tracking=0, extrude=None):
+    """Premultiplied BGRA float sprite, plus ink centre. hard=(dx,dy,alpha) hard drop shadow;
+    extrude=(dx,dy,steps,color) 3-D extrusion."""
+    key = (text, kind, size, tuple(color), None if glow is None else tuple(glow), glow_sigma, glow_a, shadow, hard,
+           shear_k, tracking, None if extrude is None else (extrude[0], extrude[1], extrude[2], tuple(extrude[3])))
+    if key in _spr: return _spr[key]
+    m = text_mask(text, font(kind, size), tracking)
+    if shear_k: m = shear(m, shear_k)
+    pad = 50; m = np.pad(m, pad); h, w = m.shape
+    rgb = np.zeros((h, w, 3), np.float32); a = np.zeros((h, w), np.float32)
+    def over(col, al):
+        nonlocal rgb, a
+        rgb = col * al[..., None] + rgb * (1 - al[..., None]); a = al + a * (1 - al)
+    if shadow:
+        over(np.zeros(3, np.float32), np.clip(cv2.GaussianBlur(m, (0, 0), 12) * shadow, 0, 1))
+    if glow is not None and glow_a:
+        over(glow, np.clip(cv2.GaussianBlur(m, (0, 0), glow_sigma) * glow_a, 0, 1))
+    if hard:
+        dx, dy, ha = hard
+        sh = cv2.warpAffine(m, np.float32([[1, 0, dx], [0, 1, dy]]), (w, h))
+        over(np.zeros(3, np.float32), cv2.GaussianBlur(sh, (0, 0), 1.5) * ha)
+    if extrude:
+        dx, dy, n, col = extrude
+        for i in range(n, 0, -1):
+            sh = cv2.warpAffine(m, np.float32([[1, 0, dx * i / n], [0, 1, dy * i / n]]), (w, h))
+            over(col * (0.55 + 0.45 * (1 - i / n)), sh)
+    over(color, m)
+    spr = np.dstack([rgb, a]).astype(np.float32)   # rgb is composited over black = premultiplied
+    ys, xs = np.nonzero(m > 0.05)
+    fnt = font(kind, size); asc = fnt.getmetrics()[0]
+    adv = (sum(fnt.getlength(ch) + tracking for ch in text) if tracking else fnt.getlength(text))
+    res = (spr, ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2), (xs.max() - xs.min(), ys.max() - ys.min()),
+           (pad + 60, pad + 60 + asc, adv))
+    _spr[key] = res
+    return res
+
+def blit(frame, spr, cx, cy, scx, scy, s=1.0, a=1.0, blur=0.0, mblur=0, rot=0.0, sx=1.0):
+    """Composite premultiplied BGRA sprite; (scx,scy) in sprite lands on (cx,cy). mblur = horizontal
+    motion-blur length in px, rot in degrees, sx = extra horizontal squash (fake 3-D swing)."""
     if a <= 0.003: return
     sh, sw = spr.shape[:2]
-    ox = cx - s * scx; oy = cy - s * scy
-    x0 = int(math.floor(ox)); y0 = int(math.floor(oy))
-    M = np.float32([[s, 0, ox - x0], [0, s, oy - y0]])
-    dw, dh = int(math.ceil(sw * s)) + 2, int(math.ceil(sh * s)) + 2
-    if x0 >= W or y0 >= H or x0 + dw <= 0 or y0 + dh <= 0: return
-    img = cv2.warpAffine(spr, M, (dw, dh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    cr, sr_ = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    A = np.float32([[s * sx * cr, -s * sr_], [s * sx * sr_, s * cr]])
+    # bounding box of transformed sprite
+    corners = np.float32([[0, 0], [sw, 0], [0, sh], [sw, sh]]) - [scx, scy]
+    tc = corners @ A.T + [cx, cy]
+    x0, y0 = int(math.floor(tc[:, 0].min())) - 2 - mblur, int(math.floor(tc[:, 1].min())) - 2
+    x1, y1 = int(math.ceil(tc[:, 0].max())) + 2 + mblur, int(math.ceil(tc[:, 1].max())) + 2
+    if x0 >= W or y0 >= H or x1 <= 0 or y1 <= 0: return
+    off = np.float32([cx - x0, cy - y0]) - A @ np.float32([scx, scy])
+    M = np.hstack([A, off[:, None]]).astype(np.float32)
+    img = cv2.warpAffine(spr, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    if mblur > 2: img = cv2.blur(img, (int(mblur), 1))
     if blur > 0.4: img = cv2.GaussianBlur(img, (0, 0), blur)
-    if a < 1: img *= a
-    fx0, fy0 = max(0, x0), max(0, y0); fx1, fy1 = min(W, x0 + dw), min(H, y0 + dh)
-    if clip_top is not None: fy0 = max(fy0, int(clip_top))
-    if clip_bot is not None: fy1 = min(fy1, int(clip_bot))
-    if fy1 <= fy0 or fx1 <= fx0: return
+    if a < 1: img = img * a
+    fx0, fy0, fx1, fy1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+    if fx1 <= fx0 or fy1 <= fy0: return
     sub = img[fy0 - y0:fy1 - y0, fx0 - x0:fx1 - x0]
     reg = frame[fy0:fy1, fx0:fx1]
     reg *= (1 - sub[..., 3:4]); reg += sub[..., :3]
 
-# ----------------------------------------------------------------------------- cues: units, sfx, camera hits
-UNITS, SFX, HITS = [], [], []
-# transient position (s) inside each SFX file, so the hit lands on the cue time
-SFX_HIT = {'2358': 0.0, '2354': 0.0, '2364': 0.0, '2357': 0.0, '1109': 0.0, '2568': 0.0, '1125': 0.07,
-           '1143': 0.45, '2902': 1.0, '1144': 6.3, '2870': 0.0, '2627': 0.22, '1461': 0.08, '166': 0.25,
-           '1492': 1.0, '1489': 0.65, '2350': 0.3, '2903': 0.85, '3005': 0.0, '951': 0.0, '1133': 0.1,
-           '1471': 0.40, '1486': 0.62, '498': 0.09, '3115': 0.11, '1490': 0.72, '645': 1.93}
+def card_sprite(img, border=14, radius=10):
+    """image -> premultiplied BGRA with white border and soft shadow pad."""
+    h, w = img.shape[:2]
+    out = np.ones((h + 2 * border, w + 2 * border, 3), np.float32)
+    out[border:border + h, border:border + w] = img
+    a = np.ones(out.shape[:2], np.float32)
+    pad = 60
+    a = np.pad(a, pad); out = np.pad(out, ((pad, pad), (pad, pad), (0, 0)))
+    sh = cv2.GaussianBlur(np.roll(np.roll(a, 18, 0), 10, 1), (0, 0), 18) * 0.6
+    rgb = out * a[..., None]; al = a + sh * (1 - a)
+    return np.dstack([rgb, al]).astype(np.float32)
+
+# ----------------------------------------------------------------------------- cues
+SFX, HITS = [], []
+SFX_HIT = {'546': 0.16, '2909': 0.17, '774': 0.08, '2299': 0.10, '2303': 0.21, '786': 3.86}
 def fx(name, t, vol, dur=None):
     c = dict(file=f'sfx_{name}.mp3', t=round(t - SFX_HIT[name], 3), vol=vol)
     if dur: c['dur'] = dur
     SFX.append(c)
-def hit(t, amp=0.025, shake=0.0): HITS.append((t, amp, shake))
-
-# No whooshes / pops: only a soft low thud under the big headline words.
-DEFAULT_SFX = {'rise': None, 'pop': ('498', 0.22), 'blur': None}
-
-def _unit(spr, cx, cy, scx, scy, t_in, t_out, layer, **kw):
-    u = dict(spr=spr, cx=cx, cy=cy, scx=scx, scy=scy, t_in=t_in, t_out=t_out, layer=layer, mode='blur',
-             din=0.30, dout=0.24, bin=18, bout=12, sin=0.10, dyin=22, drift=0.03, half=40, rise=80)
-    u.update(kw); UNITS.append(u)
-
-def text(txt, kind, size, cx, cy, t_in, t_out, layer='front', color=WHITE, glow=0.25, glow_sigma=14,
-         shadow=0.5, gradient='auto', stagger=None, tracking=0, mode=None, sfx='auto', camera=True, **kw):
-    fnt = font(kind, size)
-    mask, adv = line_mask(txt, fnt, tracking)
-    ys, xs = np.nonzero(mask > 0.05)
-    icx, icy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
-    half = (ys.max() - ys.min()) / 2
-    ink = (ys.min(), ys.max())
-    if gradient == 'auto': gradient = GRAD if color == WHITE else None
-    mode = mode or ('pop' if stagger else 'rise' if kind in ('hero', 'xb', 'semi') else 'blur')
-    pad = 70
-    if sfx == 'auto': sfx = DEFAULT_SFX[mode]
-    if sfx: fx(sfx[0], t_in, sfx[1])
-    if camera: hit(t_in, 0.05 if mode == 'pop' else 0.025, 1.0 if mode == 'pop' else 0.0)
-    if not stagger:
-        spr = make_sprite(mask, color, glow, glow_sigma, shadow, gradient, pad, ink)
-        _unit(spr, cx, cy, icx + pad, icy + pad, t_in, t_out, layer, mode=mode, half=half, **kw)
-        return
-    k = 0
-    for i, ch in enumerate(txt):
-        if ch == ' ': continue
-        a0 = int(adv[i][0] - (adv[i][0] - adv[i - 1][1]) / 2) - 2 if i else 0
-        a1 = int(adv[i][1] + 3) if i < len(txt) - 1 else mask.shape[1]
-        sub = np.zeros_like(mask); sub[:, a0:a1] = mask[:, a0:a1]
-        sx = (adv[i][0] + adv[i][1]) / 2
-        spr = make_sprite(sub, color, glow, glow_sigma, shadow, gradient, pad, ink)
-        p = dict(din=0.34, bin=10); p.update(kw)
-        _unit(spr, cx + (sx - icx), cy, sx + pad, icy + pad, t_in + k * stagger, t_out, layer, mode='pop', half=half, **p)
-        k += 1
-
-def words(seq, kind, size, x, y, layer='front', color=SUPPORT, align='center', lines=None, lh=1.18,
-          glow=0.15, glow_sigma=8, shadow=0.45, t_out=None, gradient=None, sfx=None, **kw):
-    """Words revealed one at a time (mask-rise); one soft air swoosh as the line starts."""
-    fnt = font(kind, size)
-    lines = lines or [len(seq)]
-    asc, desc = fnt.getmetrics(); space = fnt.getlength(' ')
-    idx = 0
-    for li, n in enumerate(lines):
-        ws = seq[idx:idx + n]; idx += n
-        widths = [fnt.getlength(w) for w, _ in ws]
-        total = sum(widths) + space * (len(ws) - 1)
-        x0 = x - total / 2 if align == 'center' else x
-        ly = y + li * size * lh
-        for (w, ti), ww in zip(ws, widths):
-            mask, _ = line_mask(w, fnt)
-            pad = 50
-            spr = make_sprite(mask, color, glow, glow_sigma, shadow, gradient, pad, (40 + asc * 0.25, 40 + asc))
-            if sfx and (w, ti) == seq[0]: fx(sfx[0], ti, sfx[1])
-            p = dict(mode='rise', rise=size * 0.9, half=size * 0.55, din=0.24, dout=0.2); p.update(kw)
-            _unit(spr, x0 + ww / 2, ly, 40 + ww / 2 + pad, 40 + asc * 0.62 + pad, ti, t_out, layer, **p)
-            x0 += ww + space
-
-def strike(x0, x1, y, t_in, t_out, color=ORANGE, thick=8, layer='front'):
-    UNITS.append(dict(kind='strike', x0=x0, x1=x1, y=y, t_in=t_in, t_out=t_out, layer=layer,
-                      color=np.array(color[::-1], np.float32) / 255, thick=thick))
-
-def ticker(items, y0, t_start, t_end, size=84, row=122):
-    """Scrolling checklist: current item bright, previous scroll up and dim, progress bar fills."""
-    fnt = font('hero', size); nf = font('semi', 40)
-    its = []
-    for i, (label, t) in enumerate(items):
-        mask, _ = line_mask(label, fnt); ys, xs = np.nonzero(mask > 0.05)
-        spr = make_sprite(mask, gradient=GRAD, glow=0.2, shadow=0.45, ink=(ys.min(), ys.max()))
-        num = f'{i + 1:02d}'
-        nm, _ = line_mask(num, nf); nys, nxs = np.nonzero(nm > 0.05)
-        nspr = make_sprite(nm, SUPPORT, glow=0.1, shadow=0.4)
-        its.append(dict(spr=spr, scx=(xs.min() + xs.max()) / 2 + 70, scy=(ys.min() + ys.max()) / 2 + 70,
-                        w=xs.max() - xs.min(), nspr=nspr, nscx=(nxs.min() + nxs.max()) / 2 + 70,
-                        nscy=(nys.min() + nys.max()) / 2 + 70, nw=nxs.max() - nxs.min(), t=t))
-        hit(t, 0.03)
-    UNITS.append(dict(kind='ticker', items=its, y0=y0, row=row, t_in=t_start, t_out=t_end, layer='front'))
-
-def draw_ticker(frame, u, t):
-    its = u['items']; n = len(its)
-    k = sum(1 for it in its if it['t'] <= t) - 1
-    f = -1.0 if k < 0 else (k - 1) + eo((t - its[k]['t']) / 0.38)
-    win = eo((t - u['t_in']) / 0.3) * (1 - eio((t - (u['t_out'] - 0.3)) / 0.3))
-    for i, it in enumerate(its):
-        d = i - f
-        if d < -1.8 or d >= 1.0: continue
-        a = clamp(1 - d) if d > 0 else (1 - 0.6 * min(1, -d)) * clamp((1.8 + d) / 0.8)
-        a *= win
-        s = 1 - 0.25 * min(1, abs(d))
-        y = u['y0'] + d * u['row'] * (0.85 if d < 0 else 1)
-        blur = 2.5 * min(1.5, abs(d))
-        blit(frame, it['spr'], 540 + 30 * s, y, it['scx'], it['scy'], s, blur, a)
-        nx = 540 + 30 * s - s * it['w'] / 2 - 26 - it['nw'] / 2
-        blit(frame, it['nspr'], nx, y, it['nscx'], it['nscy'], s, blur, a)
-    # progress bar
-    if win > 0.01:
-        bw, by = 560, int(u['y0'] + 84)
-        x0 = 540 - bw // 2 + 30
-        reg = frame[by:by + 6, x0:x0 + bw]; reg *= (1 - 0.35 * win); reg += 0.35 * win
-        fill = int(bw * clamp((f + 1) / n))
-        if fill > 0:
-            col = np.array(ORANGE[::-1], np.float32) / 255
-            reg = frame[by:by + 6, x0:x0 + fill]; reg *= (1 - win); reg += col * win
-
-def draw_units(frame, t, layer, shot=None):
-    for u in UNITS:
-        if u['layer'] != layer or t < u['t_in'] or t > u['t_out']: continue
-        if shot is not None and not (shot[1] - 0.4 <= u['t_in'] < shot[2]): continue
-        kind = u.get('kind')
-        if kind == 'ticker': draw_ticker(frame, u, t); continue
-        if kind == 'strike':
-            p = eo((t - u['t_in']) / 0.28); po = clamp((t - (u['t_out'] - 0.2)) / 0.2)
-            xe = int(lerp(u['x0'], u['x1'], p)); a = 1 - eio(po)
-            y0, y1 = int(u['y'] - u['thick'] / 2), int(u['y'] + u['thick'] / 2)
-            if xe > u['x0']:
-                reg = frame[y0:y1, int(u['x0']):xe]; reg *= (1 - a); reg += u['color'] * a
-            continue
-        tin, tout = u['t_in'], u['t_out']
-        pi_ = clamp((t - tin) / u['din']); po = clamp((t - (tout - u['dout'])) / u['dout'])
-        hold = clamp((t - tin) / max(0.01, tout - tin))
-        ct = cb = None
-        if u['mode'] == 'rise':      # rises out of a mask line, scrolls up and out
-            e, x = eo(pi_), eio(po)
-            a = clamp(pi_ * 2.5) * (1 - x)
-            dy = u['rise'] * (1 - e) - u['rise'] * 0.7 * x
-            blur = 3 * (1 - e) + 9 * x
-            s = 1 + u['drift'] * hold
-            if pi_ < 1: cb = u['cy'] + u['half'] + 14
-            if po > 0: ct = u['cy'] - u['half'] - 14
-        elif u['mode'] == 'pop':     # elastic overshoot
-            s = lerp(1.75, 1.0, backout(pi_)) * (1 + u['drift'] * hold) * (1 - 0.06 * eio(po))
-            a = eo(clamp(pi_ * 2)) * (1 - eio(po))
-            blur = 10 * (1 - eo(pi_)) + 12 * eio(po)
-            dy = -30 * eio(po)
-        else:                        # blur-in (serif)
-            a = eo(pi_) * (1 - eio(po))
-            blur = u['bin'] * (1 - eo(pi_)) + u['bout'] * eio(po)
-            s = (1 + u['sin'] * (1 - eo(pi_))) * (1 + u['drift'] * hold) * (1 - 0.035 * eio(po))
-            dy = u['dyin'] * (1 - eo(pi_)) - 20 * eio(po)
-        blit(frame, u['spr'], u['cx'], u['cy'] + dy, u['scx'], u['scy'], s, blur, a, ct, cb)
-
-# ----------------------------------------------------------------------------- camera energy
+def hit(t, amp=0.03, shake=0.0): HITS.append((t, amp, shake))
 def cam(t):
-    """zoom multiplier and shake offset from text hits."""
     z = 0.0; sx = sy = 0.0
     for th, amp, sh in HITS:
         x = t - th
-        if 0 <= x < 0.6:
-            env = x / 0.07 if x < 0.07 else math.exp(-(x - 0.07) / 0.16)
+        if 0 <= x < 0.5:
+            env = x / 0.05 if x < 0.05 else math.exp(-(x - 0.05) / 0.12)
             z += amp * env
             if sh:
-                d = math.exp(-x / 0.09)
-                sx += sh * 16 * math.sin(x * 95) * d; sy += sh * 12 * math.cos(x * 77) * d
+                d = math.exp(-x / 0.08); sx += sh * 14 * math.sin(x * 97) * d; sy += sh * 10 * math.cos(x * 79) * d
     return 1 + z, sx, sy
-
-# ----------------------------------------------------------------------------- finishing maps
-def _maps():
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    r = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.45) / (H * 0.62)) ** 2)
-    vig = 1 - 0.30 * np.clip((r - 0.55) / 0.55, 0, 1) ** 1.6
-    top = np.clip((H * 0.40 - yy) / (H * 0.40), 0, 1)
-    bot = np.clip((yy - H * 0.62) / (H * 0.38), 0, 1)
-    bgmap = vig * (1 - 0.50 * top ** 1.1)                        # wall only (behind her)
-    brmap = vig * (1 - 0.40 * top ** 1.2) * (1 - 0.45 * bot ** 1.3)  # b-roll legibility
-    return bgmap[..., None].astype(np.float32), brmap[..., None].astype(np.float32)
-BGMAP, BRMAP = _maps()
-_rng = np.random.default_rng(7)
-GRAIN = [cv2.resize(_rng.normal(0, 0.010, (H // 2, W // 2)).astype(np.float32), (W, H))[..., None] for _ in range(6)]
-
-def _glass_fields():
-    out = []
-    for seed in (3, 11):
-        r = np.random.default_rng(seed)
-        h = cv2.GaussianBlur(r.normal(0, 1, (H // 4, W // 4)).astype(np.float32), (0, 0), 22) * 6
-        h += cv2.GaussianBlur(r.normal(0, 1, (H // 4, W // 4)).astype(np.float32), (0, 0), 5) * 1.2
-        h /= np.abs(h).max(); gy, gx = np.gradient(h)
-        n = max(np.abs(gx).max(), np.abs(gy).max())
-        out.append((cv2.resize(gx / n, (W, H)).astype(np.float32), cv2.resize(gy / n, (W, H)).astype(np.float32)))
-    return out
-GLASS = None
-GX, GY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
-def glass(frame, k, phase):
-    global GLASS
-    if GLASS is None: GLASS = _glass_fields()
-    (ax, ay), (bx, by) = GLASS
-    dx = ax * (1 - phase) + bx * phase; dy = ay * (1 - phase) + by * phase
-    out = cv2.remap(frame, GX + dx * 150 * k, GY + dy * 150 * k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    spec = np.clip(dx * 0.75 - dy * 0.65, 0, 1) ** 3 * 2.6 * k + np.clip(-dx * 0.5 + dy * 0.8, 0, 1) ** 4 * 1.2 * k
-    return (out + spec[..., None]) * (1 - 0.15 * k) + 0.12 * k
 
 # ----------------------------------------------------------------------------- sources
 class Seq:
     """Forward-reading ffmpeg decoder (BT.709 matrix, so colours match the source exactly)."""
-    def __init__(self, path): self.path = path; self.p = None; self.i = -1; self.last = None
+    def __init__(self, path, w=W, h=H): self.path = path; self.p = None; self.i = -1; self.last = None; self.w = w; self.h = h
     def _open(self, idx):
         if self.p: self.p.kill()
         self.p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{idx / FPS:.4f}', '-i', self.path,
                                    '-vf', 'scale=in_color_matrix=bt709:in_range=tv', '-f', 'rawvideo',
-                                   '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=W * H * 3)
+                                   '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                  bufsize=self.w * self.h * 3)
         self.i = idx - 1
     def get(self, idx):
         idx = max(0, idx)
         if self.p is None or idx < self.i or idx > self.i + 90: self._open(idx)
+        n = self.w * self.h * 3
         while self.i < idx:
-            b = self.p.stdout.read(W * H * 3)
-            if len(b) < W * H * 3: break
-            self.last = np.frombuffer(b, np.uint8).reshape(H, W, 3); self.i += 1
+            b = self.p.stdout.read(n)
+            if len(b) < n: break
+            self.last = np.frombuffer(b, np.uint8).reshape(self.h, self.w, 3); self.i += 1
         return self.last
 
 RAWR = Seq(RAW); BR = {}
 def broll(name):
     if name not in BR: BR[name] = Seq(f'{ROOT}/broll/v/{name}.mp4')
     return BR[name]
-SHOT_IMG = None
-def site_img():
-    global SHOT_IMG
-    if SHOT_IMG is None: SHOT_IMG = cv2.imread(f'{ROOT}/web/shots/m_home_full.png')
-    return SHOT_IMG
+def broll_frame(name, t_local):
+    return broll(name).get(int(t_local * FPS)).astype(np.float32) / 255
 def raw_and_matte(t):
     fi = min(NRAW - 1, max(0, int(round(t * FPS))))
     return fi, RAWR.get(fi), cv2.imread(f'{MATTE}/{fi:05d}.png', 0)
 
+_still = {}
+def broll_still(name, sec):
+    k = (name, sec)
+    if k not in _still:
+        cap = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(sec), '-i', f'{ROOT}/broll/v/{name}.mp4', '-frames:v', '1',
+                              '-vf', 'scale=in_color_matrix=bt709:in_range=tv', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'],
+                             capture_output=True).stdout
+        _still[k] = np.frombuffer(cap, np.uint8).reshape(H, W, 3).astype(np.float32) / 255
+    return _still[k]
+SWAP_SET = [('20235', 0.3), ('22827', 0.6), ('45923', 1.2), ('20468', 0.5), ('15016', 0.2), ('20235', 1.6),
+            ('22827', 1.8), ('45923', 2.4), ('6078', 0.6), ('20468', 1.2)]
+
+_site = None
+def site():
+    global _site
+    if _site is None: _site = cv2.imread(f'{ROOT}/web/shots/m_home_full.png').astype(np.float32) / 255
+    return _site
+def site_crop(y, h_px, w_out, h_out):
+    s = site(); crop = s[y:y + h_px]
+    return cv2.resize(crop, (w_out, h_out), interpolation=cv2.INTER_AREA)
+
+# ----------------------------------------------------------------------------- procedural plates
+def _plates():
+    r = np.random.default_rng(5)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    # dark marble: veins from warped sine of smooth noise
+    n1 = cv2.resize(cv2.GaussianBlur(r.normal(0, 1, (H // 8, W // 8)).astype(np.float32), (0, 0), 6), (W, H))
+    n2 = cv2.resize(cv2.GaussianBlur(r.normal(0, 1, (H // 4, W // 4)).astype(np.float32), (0, 0), 3), (W, H))
+    v = np.abs(np.sin((xx * 0.004 + yy * 0.002 + n1 * 3.2 + n2 * 0.6) * 3.0))
+    marble = 0.13 + 0.07 * (1 - v ** 0.6) + 0.02 * n2 + 0.03 * n1
+    marble = np.clip(marble, 0, 1)[..., None] * np.array([1.0, 1.0, 1.02], np.float32)
+    # grey swirl: rotational blur of noise around the frame centre
+    base = cv2.resize(cv2.GaussianBlur(r.normal(0.5, 0.25, (H // 6, W // 6)).astype(np.float32), (0, 0), 2), (W, H))
+    acc = np.zeros_like(base)
+    for k in range(-10, 11):
+        M = cv2.getRotationMatrix2D((W / 2, H * 0.42), k * 0.9, 1.0)
+        acc += cv2.warpAffine(base, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    sw = acc / 21
+    sw = (sw - sw.min()) / (sw.max() - sw.min())
+    r_ = np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - H * 0.42) / H) ** 2)
+    swirl = (0.30 + 0.38 * sw) * (1.05 - 0.6 * np.clip(r_, 0, 1))
+    swirl = np.clip(swirl, 0, 1)[..., None] * np.array([1.0, 1.0, 1.0], np.float32)
+    # smoky band mask (horizontal), 1 x W profile and texture
+    bn = cv2.GaussianBlur(r.normal(0, 1, (40, W // 4)).astype(np.float32), (0, 0), 2.5)
+    bn = cv2.resize(bn, (W, 120)); bn = (bn - bn.min()) / (bn.max() - bn.min())
+    prof = np.exp(-((np.arange(120) - 60) / 40.0) ** 4)[:, None]
+    band = np.clip(prof * (0.55 + 0.45 * bn), 0, 1).astype(np.float32)
+    vig = (1 - 0.35 * np.clip((np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.45) / (H * 0.62)) ** 2) - 0.55) / 0.55, 0, 1) ** 1.6)
+    return marble.astype(np.float32), swirl.astype(np.float32), band, vig[..., None].astype(np.float32)
+MARBLE, SWIRL, BAND, VIG = _plates()
+_rng = np.random.default_rng(7)
+GRAIN = [cv2.resize(_rng.normal(0, 0.010, (H // 2, W // 2)).astype(np.float32), (W, H))[..., None] for _ in range(6)]
+
+def gray(img):
+    g = img[..., 0] * 0.114 + img[..., 1] * 0.587 + img[..., 2] * 0.299
+    return np.repeat(g[..., None], 3, 2)
+
 # ----------------------------------------------------------------------------- shots
+# th framings: (scale, eye_x target, eye_y target)
+WIDE, MED, CLOSE, CLOSE_L, CLOSE_R = (1.0, 540, 800), (1.22, 540, 760), (1.50, 540, 720), (1.62, 380, 700), (1.55, 700, 720)
 SHOTS = [
-    ('th', 0.00, 1.55, dict(s=(1.00, 1.06), tgt=(540, 800))),
-    ('br', 1.55, 2.42, dict(clip='20235')),
-    ('br', 2.42, 3.10, dict(clip='15016')),
-    ('th', 3.10, 6.75, dict(s=(1.30, 1.37), tgt=(540, 880))),
-    ('br', 6.75, 8.95, dict(clip='45923')),
+    ('th', 0.00, 1.62, dict(f=WIDE, z=(1.00, 1.03))),
+    ('th', 1.62, 2.42, dict(f=MED, z=(1.0, 1.03))),
+    ('split', 2.42, 3.02, dict(a=('20235', 0.4), b=('15016', 0.3))),
+    ('th', 3.02, 4.55, dict(f=WIDE, z=(1.02, 1.05))),
+    ('th', 4.55, 6.92, dict(f=CLOSE_L, z=(1.0, 1.04), insert=(6.35, 6.92, '45923'))),
+    ('br', 6.92, 8.95, dict(clip='45923')),
     ('br', 8.95, 10.45, dict(clip='22827')),
-    ('th', 10.45, 11.85, dict(s=(1.50, 1.56), tgt=(540, 940))),
-    ('br', 11.85, 13.35, dict(clip='20468')),
-    ('th', 13.35, 14.75, dict(s=(1.28, 1.33), tgt=(540, 880))),
-    ('th', 14.75, 16.05, dict(s=(1.03, 1.09), tgt=(540, 800))),
-    ('br', 16.05, 17.45, dict(clip='6078')),
-    ('th', 17.45, 19.35, dict(s=(1.40, 1.58), tgt=(540, 940))),
-    ('th', 19.35, 20.45, dict(s=(1.26, 1.32), tgt=(540, 880))),
-    ('web', 20.45, 22.80, dict(y=(0, 380))),
-    ('th', 22.80, 25.20, dict(s=(1.46, 1.53), tgt=(540, 940))),
-    ('web', 25.20, 27.40, dict(y=(5330, 6250))),
-    ('th', 27.40, 29.27, dict(s=(1.30, 1.36), tgt=(540, 880))),
-    ('th', 29.27, 32.65, dict(s=(1.02, 1.11), tgt=(540, 800))),
-    ('th', 32.65, 34.75, dict(s=(1.40, 1.62), tgt=(540, 940))),
-    ('web', 34.75, 36.75, dict(y=(10180, 10420))),
-    ('th', 36.75, 38.85, dict(s=(1.45, 1.51), tgt=(540, 940))),
-    ('th', 38.85, 41.00, dict(s=(1.28, 1.34), tgt=(540, 880))),
-    ('th', 41.00, 42.65, dict(s=(1.03, 1.09), tgt=(540, 800))),
-    ('end', 42.65, DUR, {}),
+    ('th', 10.45, 13.44, dict(f=MED, z=(1.0, 1.05), bg='swap')),
+    ('th', 13.44, 14.75, dict(f=CLOSE, z=(1.0, 1.03))),
+    ('br', 14.75, 17.45, dict(clip='6078')),
+    ('th', 17.45, 19.35, dict(f=MED, z=(1.0, 1.03), bg='marble', subj='bw', brackets=True)),
+    ('th', 19.35, 20.45, dict(f=WIDE, z=(1.0, 1.03))),
+    ('tri', 20.45, 22.80, dict()),
+    ('th', 22.80, 23.62, dict(f=CLOSE_L, z=(1.0, 1.02), bg='swirl')),
+    ('th', 23.62, 24.10, dict(f=CLOSE_R, z=(1.0, 1.02), bg='swirl')),
+    ('th', 24.10, 25.40, dict(f=WIDE, z=(0.96, 1.0), bg='swirl')),
+    ('th', 25.40, 27.30, dict(f=MED, z=(1.0, 1.03))),
+    ('th', 27.30, 29.26, dict(f=CLOSE, z=(1.0, 1.03))),
+    ('th', 29.26, 31.12, dict(f=WIDE, z=(1.0, 1.04))),
+    ('th', 31.12, 32.65, dict(f=MED, z=(1.0, 1.03), bg='grey', subj='desat')),
+    ('th', 32.65, 34.75, dict(f=CLOSE, z=(1.0, 1.04))),
+    ('th', 34.75, 36.75, dict(f=MED, z=(1.0, 1.03), insert=(34.80, 36.75, 'web'))),
+    ('th', 36.75, 38.85, dict(f=MED, z=(1.0, 1.03), spot=True)),
+    ('th', 38.85, 40.95, dict(f=WIDE, z=(1.0, 1.04))),
+    ('th', 40.95, 42.65, dict(f=CLOSE, z=(1.0, 1.03))),
+    ('th', 42.65, 43.60, dict(f=MED, z=(1.0, 1.02))),
+    ('end', 43.60, DUR, {}),
 ]
-# cut time -> transition
-TRANS = {1.55: ('swipe', 1), 2.42: ('swipe', 1), 3.10: ('swipe', -1), 6.75: ('glass',), 8.95: ('swipe', 1),
-         10.45: ('swipe', -1), 11.85: ('swipe', 1), 13.35: ('swipe', -1), 14.75: ('punch',), 16.05: ('swipe', 1),
-         17.45: ('swipe', -1), 19.35: ('flash',), 20.45: ('cut',), 22.80: ('swipe', -1), 25.20: ('cut',),
-         27.40: ('swipe', -1), 29.27: ('glass',), 32.65: ('punch',), 34.75: ('flash',), 36.75: ('swipe', -1),
-         38.85: ('punch',), 41.00: ('punch',)}
-SW = 0.13   # half-duration of a swipe
-
-def transition_sfx():
-    # transitions are silent (music + voice carry them); one low thud on the Taara reveal
-    fx('498', 19.35, 0.18, dur=2.0)
-
 def shot_at(t):
     for s in SHOTS:
         if s[1] <= t < s[2]: return s
     return SHOTS[-1]
 
+# light leak (+ white flash) and glitch events
+LEAKS = {13.44: 'warm', 19.35: 'warm', 25.40: 'pink', 32.65: 'warm', 43.60: 'warm'}
+GLITCH = {17.45: 1, 31.12: 1}
+
+def framing(t, shot):
+    _, t0, t1, p = shot
+    fi = min(NRAW - 1, max(0, int(round(t * FPS))))
+    pr = clamp((t - t0) / max(0.01, t1 - t0))
+    z, shx, shy = cam(t)
+    s0, ex, ey = p['f']
+    s = s0 * lerp(p['z'][0], p['z'][1], eio(pr)) * z
+    # punch-in settle: every th shot starts 5% bigger and settles in 0.12 s
+    s *= 1 + 0.05 * (1 - eo((t - t0) / 0.12))
+    hx = 540 + 0.6 * (HEAD['x'][fi] - 530); hy = HEAD['top'][fi] + 300
+    tx = ex - s * hx; ty = ey - s * hy
+    tx = min(0, max(W - s * W, tx)) + shx; ty = min(0, max(H - s * H, ty)) + shy
+    return fi, np.float32([[s, 0, tx], [0, s, ty]]), s, tx, ty
+
+def face_box(fi, M):
+    hx = HEAD['x'][fi]; top = HEAD['top'][fi]
+    pts = np.float32([[hx - 185, top + 10, 1], [hx + 185, top + 520, 1]])
+    q = pts @ M.T
+    return q[0, 0], q[0, 1], q[1, 0], q[1, 1]
+
 def th_compose(t, shot):
     _, t0, t1, p = shot
-    fi, src, m = raw_and_matte(t)
-    pr = clamp((t - t0) / (t1 - t0))
-    z, shx, shy = cam(t)
-    s = lerp(p['s'][0], p['s'][1], pr) * z
-    hx = 530 + 0.6 * (HEAD['x'][fi] - 530); hy = HEAD['top'][fi] + 300
-    tx = p['tgt'][0] - s * hx; ty = p['tgt'][1] - s * hy
-    tx = min(0, max(W - s * 1080, tx)) + shx; ty = min(0, max(H - s * 1920, ty)) + shy
-    M = np.float32([[s, 0, tx], [0, s, ty]])
+    fi, M, s, tx, ty = framing(t, shot)
+    _, src, m = raw_and_matte(t)
     img = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32) / 255
     mm = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)[..., None] / 255
-    bg = img * BGMAP
-    draw_units(bg, t, 'behind', shot)
-    return bg * (1 - mm) + img * mm, mm
+    bgm = p.get('bg')
+    if bgm == 'swap':
+        k = int((t - t0) * FPS) // 3
+        name, sec = SWAP_SET[k % len(SWAP_SET)]
+        bg = broll_still(name, sec) * 0.80 * VIG
+    elif bgm == 'marble': bg = MARBLE.copy()
+    elif bgm == 'swirl': bg = SWIRL.copy()
+    elif bgm == 'grey': bg = gray(img) * 0.55 * VIG
+    else: bg = img * VIG * (1 - 0.30 * TOPDARK)
+    subj = img
+    if p.get('subj') == 'bw': subj = gray(img) * 1.02
+    elif p.get('subj') == 'desat': subj = gray(img) * 0.75 + img * 0.25
+    draw_layer(bg, t, 'behind', fi, M)
+    out = bg * (1 - mm) + subj * mm
+    if p.get('brackets') or p.get('spot'):
+        bx0, by0, bx1, by1 = face_box(fi, M)
+        if p.get('subj') == 'bw' or p.get('spot'):
+            # face stays in colour inside the brackets
+            fm = np.zeros((H, W), np.float32)
+            cx_, cy_ = (bx0 + bx1) / 2, (by0 + by1) / 2 + 0.06 * (by1 - by0)
+            cv2.ellipse(fm, (int(cx_), int(cy_)), (int((bx1 - bx0) * 0.50), int((by1 - by0) * 0.62)), 0, 0, 360, 1.0, -1)
+            fm = cv2.GaussianBlur(fm, (0, 0), 22)[..., None] * mm
+            k = 1.0
+            if p.get('spot'): k = eo((t - t0 - 0.05) / 0.2)
+            col = bg * (1 - mm) + img * mm
+            gr = gray(col) * 0.9
+            out = (gr * (1 - fm) + col * fm) * k + out * (1 - k) if p.get('spot') else out * (1 - fm) + col * fm
+        draw_brackets(out, t, t0, (bx0, by0, bx1, by1))
+    if p.get('insert'):
+        draw_insert(out, t, p['insert'])
+    return out, mm, fi, M
 
 def br_compose(t, shot):
     _, t0, t1, p = shot
-    f = broll(p['clip']).get(int((t - t0) * FPS))
+    f = broll_frame(p['clip'], t - t0)
     pr = clamp((t - t0) / (t1 - t0))
     z, shx, shy = cam(t)
-    s = (1.0 + 0.08 * pr) * z
+    s = (1.04 + 0.08 * pr) * z * (1 + 0.06 * (1 - eo((t - t0) / 0.14)))
     M = np.float32([[s, 0, W / 2 * (1 - s) + shx], [0, s, H / 2 * (1 - s) + shy]])
-    img = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32) / 255
-    img = img * BRMAP
-    draw_units(img, t, 'behind', shot)
-    return img
+    img = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    return img * VIG * (1 - 0.25 * BOTDARK)
 
-_web_bg = None; _card = {}
-CW, CH = 820, 1366
-def web_bg():
-    global _web_bg
-    if _web_bg is None:
-        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        top = np.array([62, 92, 23], np.float32) / 255; bot = np.array([30, 40, 9], np.float32) / 255
-        g = np.clip(yy / H, 0, 1)[..., None]
-        bg = top * (1 - g) + bot * g
-        r = np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - H * 0.3) / H) ** 2)[..., None]
-        _web_bg = (bg * (1.15 - 0.5 * np.clip(r, 0, 1))).astype(np.float32)
-    return _web_bg
-
-def card_assets():
-    if not _card:
-        mask = np.zeros((CH, CW), np.uint8); R = 44
-        cv2.rectangle(mask, (R, 0), (CW - R, CH), 255, -1); cv2.rectangle(mask, (0, R), (CW, CH - R), 255, -1)
-        for cx, cy in ((R, R), (CW - R, R), (R, CH - R), (CW - R, CH - R)): cv2.circle(mask, (cx, cy), R, 255, -1, cv2.LINE_AA)
-        _card['mask'] = cv2.GaussianBlur(mask.astype(np.float32) / 255, (0, 0), 0.7)
-        sh = np.pad(_card['mask'], 120)
-        sh = cv2.GaussianBlur(np.roll(sh, 34, 0), (0, 0), 34) * 0.55
-        _card['shadow'] = np.dstack([np.zeros(sh.shape + (3,), np.float32), sh]).astype(np.float32)
-    return _card
-
-def web_compose(t, shot):
+def split_compose(t, shot):
     _, t0, t1, p = shot
-    frame = web_bg().copy(); c = card_assets(); site = site_img()
-    winh = int(CH * site.shape[1] / CW)
-    pr = clamp((t - t0) / (t1 - t0))
-    y = int(lerp(p['y'][0], p['y'][1], eio(pr)))
-    crop = cv2.resize(site[y:y + winh], (CW, CH), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-    spr = np.dstack([crop * c['mask'][..., None], c['mask']]).astype(np.float32)
-    pi_ = clamp((t - t0) / 0.40); po = clamp((t - (t1 - 0.22)) / 0.22)
-    al = eo(pi_) * (1 - 0.6 * eio(po)); blur = 22 * (1 - eo(pi_)) + 8 * eio(po)
-    z, shx, shy = cam(t)
-    s = (0.90 + 0.10 * backout(pi_)) * (1 + 0.03 * pr) * z
-    cy = 1125 + 160 * (1 - eo(pi_)) - 120 * eio(po) + shy
-    # slight 3-D swing: horizontal squash as the card lands
-    blit(frame, c['shadow'], 540 + shx, cy, c['shadow'].shape[1] / 2, c['shadow'].shape[0] / 2, s, blur * 0.5, al)
-    blit(frame, spr, 540 + shx, cy, CW / 2, CH / 2, s, blur, al)
-    return frame
+    out = np.zeros((H, W, 3), np.float32) + DARK
+    hh = H // 2 - 4
+    for i, (name, off) in enumerate((p['a'], p['b'])):
+        f = broll_frame(name, off + (t - t0))
+        y0 = (H - hh * 2 - 8) // 2 + i * (hh + 8)
+        crop = f[H // 2 - hh // 2: H // 2 - hh // 2 + hh]
+        crop = cv2.resize(crop, (W, hh)) if crop.shape[0] != hh else crop
+        pin = eo((t - t0 - i * 0.06) / 0.20)
+        dy = int((1 - pin) * (-hh if i == 0 else hh))
+        yy0, yy1 = max(0, y0 + dy), min(H, y0 + dy + hh)
+        if yy1 > yy0: out[yy0:yy1] = crop[yy0 - (y0 + dy): yy1 - (y0 + dy)]
+    return out * VIG
+
+def tri_compose(t, shot):
+    _, t0, t1, p = shot
+    out = np.zeros((H, W, 3), np.float32) + DARK
+    ph = (H - 4 * 10) // 3
+    ys = [5600, 10180, 0]   # modules grid, exams/portal, hero
+    for i in range(3):
+        pr = clamp((t - t0) / (t1 - t0))
+        y = int(ys[i] + 140 * pr * (1 if i % 2 == 0 else -1)) + (140 if i % 2 else 0)
+        panel = site_crop(max(0, y), int(ph * 1290 / (W - 40)), W - 40, ph)
+        pin = eo((t - t0 - i * 0.10) / 0.24)
+        dx = int((1 - pin) * (W if i % 2 == 0 else -W))
+        y0 = 10 + i * (ph + 10)
+        x0 = 20 + dx
+        xa, xb = max(0, x0), min(W, x0 + W - 40)
+        if xb > xa: out[y0:y0 + ph, xa:xb] = panel[:, xa - x0: xb - x0]
+    return out
 
 _logo = None
 def logo_sprite():
@@ -484,157 +409,396 @@ def logo_sprite():
 
 def end_compose(t, shot):
     t0 = shot[1]
-    _, src, _ = raw_and_matte(t)
+    _, src, _ = raw_and_matte(min(t, 43.5))
     small = cv2.GaussianBlur(cv2.resize(src, (W // 6, H // 6), interpolation=cv2.INTER_AREA), (0, 0), 6)
-    bg = cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255
-    bg = bg * 0.40 + np.array([40, 62, 18], np.float32) / 255 * 0.22
-    lg = logo_sprite(); pi_ = clamp((t - (t0 + 0.25)) / 0.5)
-    blit(bg, lg, 540, 760 + 40 * (1 - eo(pi_)), lg.shape[1] / 2, lg.shape[0] / 2,
-         0.62 * lerp(1.35, 1.0, backout(pi_)) * (1 + 0.015 * clamp((t - t0) / 2.5)), 14 * (1 - eo(pi_)), eo(pi_))
+    bg = cv2.resize(small, (W, H)).astype(np.float32) / 255 * 0.30
+    lg = logo_sprite(); pi_ = clamp((t - (t0 + 0.15)) / 0.45)
+    blit(bg, lg, 540, 820 + 30 * (1 - eo(pi_)), lg.shape[1] / 2, lg.shape[0] / 2, 0.62 * lerp(1.3, 1.0, backout(pi_)), eo(pi_))
     return bg
 
-def compose_shot(t, shot):
-    k = shot[0]
-    if k == 'th': return th_compose(t, shot)
-    if k == 'br': return br_compose(t, shot), None
-    if k == 'web': return web_compose(t, shot), None
-    return end_compose(t, shot), None
+# ----------------------------------------------------------------------------- overlays
+UNITS = []   # dicts with kind, t_in, t_out, layer ('behind' | 'front')
+def U(**kw): UNITS.append(kw); return kw
 
-# ----------------------------------------------------------------------------- the edit
-def build_timeline():
-    # HOOK (0-3.1): her -> exam sheet b-roll -> kids leaving school
-    text('Students', 'hero', 136, 540, 478, 0.82, 1.52, 'behind')
-    text('EXAMS', 'anton', 360, 540, 1010, 1.62, 2.40, 'front', stagger=0.05, glow=0.3)
-    words([('are', 1.95), ('over.', 2.10)], 'semi', 58, 540, 1200, 'front', t_out=2.40)
-    text('relief.', 'serif', 250, 540, 1330, 2.50, 3.08, 'front', glow=0.35, glow_sigma=18)
-    # "Kani school management ki actual work start ayyedi appudu."
-    text('School', 'hero', 122, 540, 362, 3.44, 4.56, 'behind')
-    text('management', 'hero', 122, 540, 478, 3.80, 4.56, 'behind', sfx=None)
-    text('ACTUAL', 'anton', 250, 540, 270, 4.62, 6.66, 'behind', stagger=0.04)
-    text('WORK', 'anton', 250, 540, 470, 5.02, 6.66, 'behind', stagger=0.05)
-    words([('starts', 5.30), ('then.', 6.04)], 'semi', 52, 805, 720, 'front', lines=[1, 1], align='left', t_out=6.66)
-    # the list -> scrolling checklist across the montage
-    ticker([('Collect marks', 7.40), ('Enter subject-wise', 9.08), ('Verify totals', 10.54),
-            ('Assign grades', 11.92), ('Prepare reports', 13.44), ('Send to parents', 15.84)],
-           y0=330, t_start=7.25, t_end=17.40)
-    # "Intha pedda process untadi."
-    words([('such', 17.52), ('a', 17.80), ('big', 17.95)], 'semi', 56, 540, 285, 'behind', t_out=19.28)
-    text('PROCESS', 'anton', 300, 540, 455, 18.24, 19.28, 'behind', glow=0.15, stagger=0.035,
-         gradient=(ORANGE, WHITE, 0.75, 1.0))
-    # "Andhuke Taara lo exam create chese stage nunchi"
-    words([("that's", 19.40), ('why', 19.60)], 'semi', 54, 540, 250, 'behind', t_out=20.42)
-    text('Taara', 'serif', 260, 540, 425, 19.84, 20.42, 'behind', glow=0.4, glow_sigma=20, dout=0.14,
-         sfx=None)
-    text('Exam creation', 'hero', 96, 540, 220, 21.12, 22.74, 'front')
-    words([('from', 21.60), ('the', 21.76), ('very', 21.80), ('first', 21.86), ('stage', 21.92)], 'semi', 46, 540, 318,
-          'front', t_out=22.74, sfx=None)
-    # "marks, results, students academic performance ... one complete workflow"
-    text('Marks', 'hero', 150, 540, 475, 23.02, 23.58, 'behind', dout=0.16)
-    text('Results', 'hero', 150, 540, 475, 23.62, 24.68, 'behind', dout=0.16)
-    words([("students'", 24.10), ('academic', 24.34)], 'semi', 52, 540, 360, 'behind', t_out=25.14)
-    text('Performance', 'hero', 136, 540, 475, 24.74, 25.14, 'behind', dout=0.12)
-    words([('one', 26.08), ('complete', 26.30)], 'semi', 50, 540, 150, 'front', t_out=27.36)
-    text('WORKFLOW', 'anton', 190, 540, 300, 26.82, 27.36, 'front', stagger=0.035, dout=0.14)
-    text('Continuous', 'hero', 128, 540, 478, 27.52, 29.20, 'behind')
-    words([("that's", 28.26), ('how', 28.40), ('we', 28.62), ('built', 28.70), ('it.', 28.80)], 'semi', 48, 770, 700,
-          'front', align='left', lines=[2, 3], t_out=29.20)
-    # "So, exam management ante marks enter cheyadam kaadu."
-    text('Exam', 'hero', 124, 540, 362, 29.94, 31.10, 'behind')
-    text('management', 'hero', 124, 540, 478, 30.32, 31.10, 'behind', sfx=None)
-    text('entering marks', 'serif', 150, 540, 440, 31.20, 32.62, 'behind', glow=0.3, glow_sigma=16)
-    _w = font('serif', 150).getlength('entering marks')
-    strike(540 - _w / 2 - 10, 540 + _w / 2 + 10, 452, 32.08, 32.62, layer='behind')
-    hit(32.12, 0.04, 0.6)
-    # "Oka complete academic journey."
-    words([('a', 32.70), ('complete', 33.04), ('academic', 33.58)], 'semi', 56, 540, 260, 'behind', t_out=34.68)
-    text('journey.', 'serif', 260, 540, 430, 34.10, 34.68, 'behind', glow=0.45, glow_sigma=22, dout=0.12)
-    # "...Taara gurinchi telusukovalani ... curious ga anipisthundi kada?"
-    words([('want', 35.30), ('to', 35.42), ('know', 35.50), ('about', 35.60)], 'semi', 48, 540, 150, 'front', t_out=36.70)
-    text('Taara?', 'serif', 170, 540, 300, 35.70, 36.70, 'front', glow=0.35, glow_sigma=18)
-    text('curious?', 'serif', 250, 540, 430, 37.46, 38.80, 'behind', glow=0.4, glow_sigma=20)
-    # "Aithe fast ga comment cheyandi."
-    words([('then,', 38.92), ('fast', 39.38)], 'semi', 56, 540, 285, 'behind', t_out=40.94)
-    text('COMMENT', 'anton', 280, 540, 455, 40.02, 40.94, 'behind', stagger=0.04)
-    # "Memu mimmalni malli contact avuthamu."
-    words([("We'll", 41.14), ('contact', 41.62), ('you.', 41.96)], 'hero', 104, 540, 250, 'behind', color=WHITE,
-          gradient=GRAD, glow=0.2, shadow=0.4, t_out=42.60, lines=[1, 2], lh=1.05, sfx=None)
-    hit(41.62, 0.03)
-    # end card
-    text('Your school.', 'serifr', 100, 540, 1010, 43.20, DUR + 1, 'front', glow=0.15, din=0.45, camera=False,
-         sfx=None)
-    text('One connected ERP.', 'serif', 100, 540, 1125, 43.50, DUR + 1, 'front', color=GOLD, glow=0.2, din=0.45,
-         camera=False, sfx=None)
-    words([('taaraerp.com', 43.95)], 'jak', 40, 540, 1290, 'front', color=(232, 238, 234), glow=0.05, t_out=DUR + 1)
-    transition_sfx()
+def draw_layer(frame, t, layer, fi=None, M=None):
+    for u in UNITS:
+        if u['layer'] != layer or not (u['t_in'] - 0.4 <= t < u['t_out'] + 0.3): continue
+        if 'shots' in u and shot_at(t)[1] not in u['shots']: continue
+        DRAW[u['kind']](frame, t, u)
 
-build_timeline()
+def draw_brackets(frame, t, t0, box):
+    bx0, by0, bx1, by1 = box
+    p = eo((t - t0) / 0.22); g = 40 * (1 - p)
+    x0, y0, x1, y1 = int(bx0 - g), int(by0 - g), int(bx1 + g), int(by1 + g)
+    L = int(min(x1 - x0, y1 - y0) * 0.16); th = 4
+    al = p
+    ov = frame.copy()
+    for (ax, ay, dx, dy) in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+        cv2.line(ov, (ax, ay), (ax + dx * L, ay), (1, 1, 1), th, cv2.LINE_AA)
+        cv2.line(ov, (ax, ay), (ax, ay + dy * L), (1, 1, 1), th, cv2.LINE_AA)
+    frame[:] = frame * (1 - al) + ov * al
 
-# ----------------------------------------------------------------------------- frame
-INTRO = 0.62   # slide-up entrance length (s)
-def intro(img, t):
-    """Opening hook: the frame slides up from below out of black with motion blur, overshoots
-    slightly and settles, then keeps a slow push-in until the first cut."""
-    if t < INTRO:
-        p = t / INTRO; e = backout(p)
-        dy = 360 * (1 - e)
-        z = 1.10 - 0.10 * eo(p)
-    else:
-        dy = 0.0; z = 1.0
-    z *= 1 + 0.045 * eio(clamp(t / 1.55))
-    M = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z) + dy]])
-    img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    if t < INTRO:
-        k = int(1 + 120 * (1 - eo(p)) ** 1.5)
-        if k > 2: img = cv2.blur(img, (1, k))
-        img = img * eo(clamp(t / 0.30))
-    return img
+_ins = {}
+def draw_insert(frame, t, ins):
+    t_in, t_out, src = ins
+    if not (t_in <= t < t_out): return
+    if src not in _ins:
+        if src == 'web': img = site_crop(10180, 1300, 760, 760)
+        else: img = cv2.resize(broll_still(src, 1.0)[480:1440], (760, 760))
+        _ins[src] = card_sprite(img)
+    spr = _ins[src]
+    p = backout((t - t_in) / 0.32, 1.2); po = eio((t - (t_out - 0.12)) / 0.12)
+    cy = lerp(H + 500, 1450, p) + 600 * po
+    blit(frame, spr, 560, cy, spr.shape[1] / 2, spr.shape[0] / 2, 0.92, 1.0, rot=-6 + 3 * (1 - p))
+
+def d_caption(frame, t, u):
+    """u: words=[(spr, x, y, t)], t_out."""
+    out_a = 1 - eio((t - u['t_out']) / 0.10)
+    if out_a <= 0: return
+    for spr, x, y, tw, scx, scy in u['words']:
+        if t < tw - 0.02: continue
+        p = eo((t - tw + 0.02) / 0.14)
+        blit(frame, spr, x, y + 10 * (1 - p), scx, scy, 1.0 + 0.10 * (1 - p), p * out_a, blur=5 * (1 - p) + 4 * (1 - out_a))
+
+def d_headline(frame, t, u):
+    """condensed italic headline sliding in from u['from'] with motion blur."""
+    pi_ = clamp((t - u['t_in']) / 0.20); po = eio((t - u['t_out']) / 0.14)
+    if po >= 1: return
+    spr, (scx, scy) = u['spr'][:2]
+    d = u.get('from', -1)
+    dx = d * 420 * (1 - eo(pi_)) + 120 * po * -d
+    mb = int(70 * (1 - eo(pi_)) + 40 * po)
+    blit(frame, spr, u['x'] + dx, u['y'], scx, scy, u.get('s', 1.0) * (1 + 0.04 * (1 - eo(pi_))), eo(pi_) * (1 - po), mblur=mb)
+
+def d_pop(frame, t, u):
+    """scale pop (backout) + blur."""
+    pi_ = clamp((t - u['t_in']) / 0.24); po = eio((t - u['t_out']) / 0.12)
+    if po >= 1 or pi_ <= 0: return
+    spr, (scx, scy) = u['spr'][:2]
+    s = u.get('s', 1.0) * lerp(1.45, 1.0, backout(pi_)) * (1 - 0.06 * po)
+    blit(frame, spr, u['x'], u['y'], scx, scy, s, eo(pi_ * 1.5) * (1 - po), blur=8 * (1 - eo(pi_)) + 6 * po)
+
+def d_swing(frame, t, u):
+    """fake 3-D swing-in: horizontal squash + rotation settle, with a leading dot."""
+    pi_ = clamp((t - u['t_in']) / 0.36); po = eio((t - u['t_out']) / 0.12)
+    if po >= 1 or pi_ <= 0: return
+    spr, (scx, scy) = u['spr'][:2]
+    sx = lerp(0.15, 1.0, backout(pi_, 1.4)); rot = -14 * (1 - eo(pi_))
+    blit(frame, spr, u['x'], u['y'], scx, scy, u.get('s', 1.0), eo(pi_ * 1.6) * (1 - po), rot=rot, sx=sx,
+         blur=4 * (1 - eo(pi_)))
+    if u.get('dot'):
+        dx, dy = u['dot']; r = 15
+        ds = backout(clamp((t - u['t_in'] + 0.05) / 0.2))
+        a = (1 - po)
+        if a > 0.05:
+            ov = frame.copy()
+            cv2.circle(ov, (int(u['x'] + dx), int(u['y'] + dy)), max(1, int(r * ds)), (1.0, 1.0, 1.0), -1, cv2.LINE_AA)
+            frame[:] = frame * (1 - a) + ov * a
+
+def d_band(frame, t, u):
+    pi_ = eo((t - u['t_in']) / 0.22); po = eio((t - u['t_out']) / 0.15)
+    a = pi_ * (1 - po)
+    if a <= 0: return
+    y = int(u['y']); hb = BAND.shape[0]
+    half = int(W / 2 * pi_) + 1
+    y0, y1 = max(0, y - hb // 2), min(H, y - hb // 2 + hb)
+    m = BAND[(y0 - (y - hb // 2)):(y1 - (y - hb // 2))].copy()
+    m[:, :max(0, W // 2 - half)] = 0; m[:, W // 2 + half:] = 0
+    al = (np.clip(m * 1.3, 0, 1) * 0.9 * a)[..., None]
+    frame[y0:y1] = frame[y0:y1] * (1 - al) + C(30, 20, 14) * al
+    for spr_t in u['words']:
+        spr, x, tw, scx, scy = spr_t
+        p = eo((t - tw) / 0.12)
+        if t >= tw - 0.02: blit(frame, spr, x, y, scx, scy, 1.0, p * (1 - po), blur=4 * (1 - p))
+
+def d_pill(frame, t, u):
+    pi_ = clamp((t - u['t_in']) / 0.22); po = eio((t - u['t_out']) / 0.12)
+    if po >= 1 or pi_ <= 0: return
+    s = lerp(0.6, 1.0, backout(pi_)) * (1 - 0.1 * po)
+    blit(frame, u['spr'], u['x'], u['y'], u['spr'].shape[1] / 2, u['spr'].shape[0] / 2, s, eo(pi_ * 1.4) * (1 - po))
+
+def d_swoosh(frame, t, u):
+    """hand-drawn yellow tapered arc drawing on around a headline."""
+    p = eo((t - u['t_in']) / 0.32); po = eio((t - u['t_out']) / 0.12)
+    if p <= 0 or po >= 1: return
+    cx, cy, rx, ry, a0, a1, rot = u['geo']
+    n = 80; k = int(n * p)
+    if k < 2: return
+    ang = np.linspace(a0, a1, n)[:k]
+    pts = np.stack([cx + rx * np.cos(ang), cy + ry * np.sin(ang)], 1)
+    c, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    pts = (pts - [cx, cy]) @ np.float32([[c, -s_], [s_, c]]).T + [cx, cy]
+    ov = np.zeros((H, W), np.float32)
+    for i in range(k - 1):
+        th = max(1, int(2 + 9 * math.sin(math.pi * i / (n - 1))))
+        cv2.line(ov, tuple(int(v) for v in pts[i]), tuple(int(v) for v in pts[i + 1]), 1.0, th, cv2.LINE_AA)
+    ov = cv2.GaussianBlur(ov, (0, 0), 0.8)[..., None] * (1 - po)
+    glow = cv2.GaussianBlur(ov, (0, 0), 8)[..., None] if ov.ndim == 2 else cv2.GaussianBlur(ov[..., 0], (0, 0), 8)[..., None]
+    frame[:] = frame * (1 - ov) + YELLOW * ov + YELLOW * glow * 0.35
+
+def d_strip(frame, t, u):
+    """dark smoky strip beside the face for the two-tone label."""
+    p = eo((t - u['t_in']) / 0.2); po = eio((t - u['t_out']) / 0.12)
+    a = p * (1 - po)
+    if a <= 0: return
+    y = int(u['y']); hb = BAND.shape[0]
+    x0 = int(lerp(W, u['x0'], p))
+    m = cv2.resize(BAND, (W, int(hb * u.get('hs', 2.2))))
+    hh = m.shape[0]; y0 = y - hh // 2
+    m = m.copy(); m[:, :max(0, x0)] = 0
+    ys0, ys1 = max(0, y0), min(H, y0 + hh)
+    al = (np.clip(m[ys0 - y0: ys1 - y0] * 1.4, 0, 1) * 0.88 * a)[..., None]
+    frame[ys0:ys1] = frame[ys0:ys1] * (1 - al) + C(30, 22, 16) * al
+
+DRAW = dict(caption=d_caption, headline=d_headline, pop=d_pop, swing=d_swing, band=d_band, pill=d_pill,
+            swoosh=d_swoosh, strip=d_strip)
+
+# ----------------------------------------------------------------------------- builders
+def cap_word_sprite(w, style):
+    if style == 'k': return sprite(w, 'capb', 82, CYAN, glow=C(0, 0, 0), glow_sigma=9, glow_a=0.75, shadow=0.35)
+    if style == 'K': return sprite(w, 'capb', 82, WHITE, glow=C(0, 0, 0), glow_sigma=9, glow_a=0.7, shadow=0.35)
+    return sprite(w, 'cap', 48, WHITE, glow=C(0, 0, 0), glow_sigma=7, glow_a=0.85, shadow=0.45)
+
+def caption(lines, t_out, y=1240, layer='front', x=540):
+    """lines: list of lists of (word, t, style) with style 's' small white / 'k' cyan keyword / 'K' big white."""
+    words = []
+    heights = []
+    for ln in lines:
+        big = any(st in 'kK' for _, _, st in ln)
+        heights.append(92 if big else 56)
+    ytop = y - sum(heights) / 2
+    for ln, hgt in zip(lines, heights):
+        sprs = [cap_word_sprite(w, st) for w, _, st in ln]
+        sp = 13 if hgt < 60 else 20
+        widths = [d[3][2] for d in sprs]
+        total = sum(widths) + sp * (len(ln) - 1)
+        xx = x - total / 2; base = ytop + hgt * (0.80 if hgt < 60 else 0.84)
+        for (w, tw, st), (spr, _, _, (ox, by, adv)) in zip(ln, sprs):
+            words.append((spr, xx, base, tw, ox, by))
+            xx += adv + sp
+        ytop += hgt
+    t_in = min(w[3] for w in words)
+    U(kind='caption', t_in=t_in, t_out=t_out, layer=layer, words=words)
+
+def headline(text, x, y, t_in, t_out, size=230, color=YELLOW, frm=-1, layer='behind', s=1.0, extrude=None):
+    spr = sprite(text, 'anton', size, color, shadow=0.45, hard=(9, 11, 0.75) if extrude is None else None,
+                 shear_k=0.21, extrude=extrude)
+    U(kind='headline', t_in=t_in, t_out=t_out, layer=layer, spr=spr, x=x, y=y, s=s, **{'from': frm})
+    return spr
+
+def band(y, words, t_in, t_out):
+    ws = []
+    for w, x, tw in words:
+        spr, (icx, icy) = sprite(w, 'cap', 50, WHITE, shadow=0.25, tracking=3)[:2]
+        ws.append((spr, x, tw, icx, icy))
+    U(kind='band', t_in=t_in, t_out=t_out, layer='behind', y=y, words=ws)
+
+def pill(text, x, y, t_in, t_out):
+    fnt = font('cap', 50); tw = fnt.getlength(text)
+    h, w = 92, int(tw + 110)
+    pad = 30
+    a = np.zeros((h + 2 * pad, w + 2 * pad), np.float32)
+    cv2.rectangle(a, (pad + 20, pad), (pad + w - 20, pad + h), 1.0, -1)
+    cv2.circle(a, (pad + 20, pad + h // 2), h // 2, 1.0, -1, cv2.LINE_AA); cv2.circle(a, (pad + w - 20, pad + h // 2), h // 2, 1.0, -1, cv2.LINE_AA)
+    a = cv2.GaussianBlur(a, (0, 0), 0.8) * 0.62
+    rgb = np.zeros(a.shape + (3,), np.float32) + C(20, 20, 22)
+    spr = np.dstack([rgb * a[..., None], a])
+    cv2.circle(spr, (pad + 44, pad + h // 2), 13, (float(YELLOW[0]), float(YELLOW[1]), float(YELLOW[2]), 1.0), -1, cv2.LINE_AA)
+    tm = text_mask(text, fnt)
+    ys, xs = np.nonzero(tm > 0.05)
+    tm = tm[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    ty = pad + (h - tm.shape[0]) // 2; tx = pad + 72
+    reg = spr[ty:ty + tm.shape[0], tx:tx + tm.shape[1]]
+    reg[..., :3] = reg[..., :3] * (1 - tm[..., None]) + tm[..., None]
+    reg[..., 3] = reg[..., 3] * (1 - tm) + tm
+    U(kind='pill', t_in=t_in, t_out=t_out, layer='front', spr=spr.astype(np.float32), x=x, y=y)
+
+def swing(text, x, y, t_in, t_out, color=WHITE, size=110, dot=None, sub=None, layer='front'):
+    spr = sprite(text, 'capb', size, color, glow=C(0, 0, 0), glow_sigma=10, glow_a=0.6, shadow=0.35)
+    U(kind='swing', t_in=t_in, t_out=t_out, layer=layer, spr=spr, x=x, y=y, dot=dot)
+
+def pop(text, kind, size, color, x, y, t_in, t_out, layer='front', shear_k=0.0, glow=None, hard=None, s=1.0, tracking=0):
+    spr = sprite(text, kind, size, color, glow=glow if glow is not None else C(0, 0, 0), glow_sigma=10,
+                 glow_a=0.6, shadow=0.4, shear_k=shear_k, hard=hard, tracking=tracking)
+    U(kind='pop', t_in=t_in, t_out=t_out, layer=layer, spr=spr, x=x, y=y, s=s)
+
+def build():
+    # ------------------------------------------------ 0.0 - 3.0  hook
+    fx('546', 0.00, 0.95); hit(0.0, 0.04)
+    band(800, [('school lo', 215, 0.05), ('students ki', 870, 0.92)], 0.0, 1.60)
+    headline('EXAMS', 470, 1235, 1.62, 2.40, size=300, layer='front', frm=-1)
+    U(kind='swoosh', t_in=1.66, t_out=2.40, layer='front', geo=(540, 1240, 330, 120, math.radians(200), math.radians(500), -8))
+    fx('2299', 1.62, 0.75); hit(1.62, 0.05, 1.0)
+    caption([[('aypothe', 1.98, 's')]], 2.40, y=1430)
+    fx('2909', 2.42, 0.70)
+    caption([[('relief.', 2.50, 'k')]], 3.00, y=H / 2)
+    # ------------------------------------------------ 3.0 - 6.9
+    caption([[('kani', 3.02, 's')]], 3.44, y=1240)
+    headline('SCHOOL', 470, 560, 3.46, 4.52, size=250, frm=-1)
+    headline('MANAGEMENT', 560, 760, 3.78, 4.52, size=200, frm=1)
+    fx('2299', 3.46, 0.55); hit(3.46, 0.03)
+    caption([[('ki', 4.22, 's')]], 4.52, y=1240)
+    fx('774', 4.55, 0.70)
+    U(kind='strip', t_in=4.58, t_out=6.30, layer='behind', y=655, x0=690, hs=2.8)
+    pop('ACTUAL', 'anton', 118, CYAN, 860, 600, 4.62, 6.30, layer='behind', glow=C(0, 90, 160))
+    pop('WORK', 'anton', 98, WHITE, 860, 708, 5.02, 6.30, layer='behind', tracking=4)
+    hit(4.62, 0.03); hit(5.02, 0.03)
+    caption([[('start', 5.30, 's'), ('ayyedi', 5.56, 's')], [('appude.', 6.04, 'k')]], 6.40, y=1180)
+    fx('786', 6.92, 0.55, dur=3.95)
+    # ------------------------------------------------ 6.9 - 10.45  b-roll list
+    fx('546', 6.92, 0.95); hit(6.92, 0.04)
+    caption([[('endukante', 6.92, 's')], [('marks', 7.40, 'k'), ('ni', 8.08, 's')]], 8.20, y=1240)
+    caption([[('collect', 8.28, 'k')], [('cheyali,', 8.48, 's')]], 8.95, y=1240)
+    fx('2299', 8.95, 0.5)
+    caption([[('subject', 9.08, 's'), ('wise', 9.34, 's')], [('enter', 9.58, 'k')], [('cheyali,', 9.84, 's')]], 10.42, y=1240)
+    # ------------------------------------------------ 10.45 - 13.44  rapid background swap
+    fx('2909', 10.45, 0.70); hit(10.45, 0.03)
+    caption([[('totals', 10.54, 's'), ('ni', 10.88, 's')], [('verify', 11.02, 'k')], [('cheyali,', 11.24, 's')]], 11.86, y=1300)
+    caption([[('grades', 11.92, 's'), ('ni', 12.12, 's')], [('assign', 12.36, 'k')], [('cheyali,', 12.60, 's')]], 13.30, y=1300)
+    # ------------------------------------------------ 13.44 leak -> reports
+    fx('774', 13.44, 0.85)
+    caption([[('reports', 13.44, 's'), ('ni', 13.68, 's')], [('prepare', 13.92, 'k')], [('cheyali,', 14.14, 's')]], 14.72, y=1330)
+    fx('2299', 14.75, 0.5)
+    caption([[('aa', 14.84, 's'), ('tarvatha', 15.08, 's')], [('parents', 15.84, 'k'), ('ki', 15.96, 's')]], 16.10, y=1240)
+    caption([[('reports', 16.12, 's'), ('ni', 16.40, 's')], [('send', 16.52, 'k'), ('cheyali.', 16.64, 's')]], 17.40, y=1240)
+    # ------------------------------------------------ 17.45 glitch -> 6 STEPS (marble, B&W, brackets)
+    fx('546', 17.45, 0.85); hit(17.45, 0.04)
+    pop('6', 'anton', 480, YELLOW, 170, 760, 17.52, 19.30, layer='behind', shear_k=0.21, hard=(10, 12, 0.7), glow=C(0, 0, 0))
+    pop('STEPS', 'anton', 150, YELLOW, 930, 690, 17.70, 19.30, layer='behind', shear_k=0.21, hard=(8, 10, 0.7), glow=C(0, 0, 0))
+    fx('2303', 17.52, 0.6)
+    caption([[('intha', 17.52, 's'), ('pedda', 18.12, 's')], [('process', 18.26, 'K')], [('untadi.', 18.58, 's')]], 19.30, y=1250)
+    # ------------------------------------------------ 19.35 leak -> Taara tag
+    fx('774', 19.35, 0.85)
+    caption([[('anduke', 19.40, 's')]], 19.80, y=1240)
+    swing('Taara', 560, 1220, 19.84, 20.42, color=CYAN, size=150, dot=(-205, 0))
+    pop('ERP', 'cap', 44, WHITE, 640, 1305, 19.98, 20.42, tracking=6)
+    fx('2299', 19.84, 0.6); hit(19.84, 0.03)
+    # ------------------------------------------------ 20.45 tri collage of the site
+    fx('2909', 20.45, 0.65)
+    U(kind='strip', t_in=20.47, t_out=22.78, layer='front', y=H / 2, x0=0, hs=2.4)
+    caption([[('exam', 20.48, 'k'), ('create', 21.12, 'k')], [('chesina', 21.48, 's'), ('stage', 21.92, 's'), ('nunchi.', 22.20, 's')]], 22.78, y=H / 2)
+    # ------------------------------------------------ 22.80 grey swirl + pills
+    fx('546', 22.80, 0.70)
+    pill('Marks', 800, 600, 23.02, 25.38); fx('2303', 23.02, 0.5); hit(23.02, 0.03)
+    pill('Results', 300, 520, 23.62, 25.38); fx('2303', 23.62, 0.5); hit(23.62, 0.03)
+    pill('Performance', 760, 980, 24.74, 25.38); fx('2303', 24.74, 0.5); hit(24.74, 0.03)
+    caption([[('students', 24.10, 's'), ('academic', 24.34, 's')], [('performance', 24.74, 'k')]], 25.36, y=1330)
+    # ------------------------------------------------ 25.40 pink leak -> workflow
+    fx('774', 25.40, 0.80)
+    caption([[('mottham', 25.42, 's'), ('oka', 26.08, 's'), ('complete', 26.30, 's')], [('workflow', 26.82, 'k')], [('lo', 27.10, 's')]], 27.28, y=1250)
+    fx('2299', 26.82, 0.5); hit(26.82, 0.03)
+    caption([[('continue', 27.52, 's'), ('ayyela', 27.86, 's')], [('build', 28.26, 'k'), ('chesamu.', 28.62, 'k')]], 29.22, y=1300)
+    # ------------------------------------------------ 29.26 - 32.65 exam management -> red KAADU
+    caption([[('so,', 29.26, 's')], [('exam', 29.94, 'k'), ('management', 30.32, 'k')], [('ante', 30.80, 's')]], 31.10, y=1240)
+    fx('786', 31.12, 0.45, dur=3.95)
+    fx('546', 31.12, 0.90); hit(31.12, 0.04)
+    headline('MARKS ENTRY', 540, 1180, 31.20, 32.62, size=150, color=RED, frm=-1, extrude=(10, 12, 10, C(70, 6, 4)), layer='front')
+    headline('KAADU', 540, 1400, 32.16, 32.62, size=240, color=RED, frm=1, extrude=(10, 12, 10, C(70, 6, 4)), layer='front')
+    fx('2299', 32.16, 0.7); hit(32.16, 0.04, 1.0)
+    caption([[('marks', 31.20, 's'), ('ni', 31.46, 's'), ('enter', 31.64, 's'), ('cheyadam', 31.84, 's')]], 32.62, y=1640)
+    # ------------------------------------------------ 32.65 leak -> academic journey
+    fx('774', 32.65, 0.85)
+    caption([[('oka', 32.70, 's'), ('complete', 33.04, 's')], [('academic', 33.58, 'k')], [('journey.', 34.14, 's')]], 34.72, y=1330)
+    # ------------------------------------------------ 34.75 insert of the site
+    fx('2909', 34.75, 0.6)
+    caption([[('idhi', 34.82, 's'), ('vinaka', 35.34, 's')], [('Taara', 35.70, 'k'), ('gurinchi', 36.00, 's')]], 36.72, y=1090)
+    # ------------------------------------------------ 36.75 spotlight
+    fx('546', 36.75, 0.75)
+    caption([[('telusukovalani', 36.34, 's')], [('meeku', 37.08, 's'), ('kuda', 37.32, 's')]], 37.44, y=1290)
+    swing('curious?', 560, 1150, 37.48, 38.80, color=CYAN, size=130, dot=(-282, 0))
+    fx('2303', 37.48, 0.55)
+    caption([[('anipistundi', 37.96, 's'), ('ga?', 38.54, 's')]], 38.82, y=1290)
+    # ------------------------------------------------ 38.85 comment
+    band(800, [('aithe', 215, 38.92), ('fast ga', 865, 39.38)], 38.88, 40.92)
+    headline('COMMENT', 520, 1235, 40.02, 40.92, size=270, layer='front', frm=-1)
+    U(kind='swoosh', t_in=40.06, t_out=40.92, layer='front', geo=(540, 1245, 400, 120, math.radians(200), math.radians(500), -8))
+    fx('2299', 40.02, 0.8); hit(40.02, 0.05, 1.0)
+    caption([[('cheyandi.', 40.30, 's')]], 40.92, y=1420)
+    # ------------------------------------------------ 40.95 contact
+    fx('2299', 40.95, 0.4)
+    caption([[('memu', 41.14, 's'), ('mimmalni', 41.40, 's'), ('malli', 41.56, 's')], [('contact', 41.66, 'k')], [('avuthamu.', 41.96, 's')]], 42.62, y=1330)
+    # ------------------------------------------------ 42.65 thank you
+    swing('Thank you!', 560, 1180, 42.70, 43.58, color=WHITE, size=110, dot=(-320, 0))
+    pop('TAARA ERP', 'anton', 92, YELLOW, 540, 1290, 42.95, 43.58, tracking=3)
+    fx('2303', 42.70, 0.5)
+    # ------------------------------------------------ end card
+    fx('774', 43.60, 0.80)
+    caption([[('Your', 44.00, 's'), ('school.', 44.08, 's')], [('One', 44.25, 'k'), ('connected', 44.32, 'k'), ('ERP.', 44.40, 'k')], [('taaraerp.com', 44.60, 's')]], DUR + 1, y=1060)
+
+TOPDARK = np.clip((H * 0.40 - np.mgrid[0:H, 0:W][0].astype(np.float32)) / (H * 0.40), 0, 1)[..., None] ** 1.2
+BOTDARK = np.clip((np.mgrid[0:H, 0:W][0].astype(np.float32) - H * 0.55) / (H * 0.45), 0, 1)[..., None] ** 1.2
+build()
+
+# ----------------------------------------------------------------------------- post effects
+def leak(img, t, T, kind):
+    """light leak sweeping in, white flash at T, warm decay."""
+    x = t - T
+    if not (-0.28 <= x < 0.40): return img
+    yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32) * 4
+    if x < 0: k = eio((x + 0.28) / 0.28)
+    else: k = 1 - eo(x / 0.40)
+    cx = lerp(-200, 900, clamp((x + 0.28) / 0.68)); cy = lerp(1500, 500, clamp((x + 0.28) / 0.68))
+    blob = np.exp(-(((xx - cx) / 700) ** 2 + ((yy - cy) / 900) ** 2))
+    blob2 = np.exp(-(((xx - (W - cx * 0.6)) / 500) ** 2 + ((yy - (cy + 600)) / 700) ** 2))
+    col1 = C(255, 140, 40) if kind == 'warm' else C(240, 110, 200)
+    col2 = C(255, 210, 120) if kind == 'warm' else C(160, 120, 255)
+    L = blob[..., None] * col1 + blob2[..., None] * col2 * 0.7
+    L = cv2.resize(L, (W, H)) * (1.6 * k)
+    out = 1 - (1 - img) * (1 - np.clip(L, 0, 1))   # screen
+    if abs(x) < 0.034: out = out * 0.1 + 0.9          # the white frame
+    elif -0.07 < x < 0.07: out = out * 0.5 + 0.5 * (1 - abs(x) / 0.07)
+    return out
+
+def glitch(img, t, T):
+    x = t - T
+    if not (-0.10 <= x < 0.14): return img
+    k = 1 - abs(x) / 0.14
+    r = np.random.default_rng(int((t * 1000)) % 997)
+    out = img.copy()
+    for _ in range(14):
+        y0 = r.integers(0, H - 40); hh = r.integers(10, 120); dx = int(r.normal(0, 90 * k))
+        out[y0:y0 + hh] = np.roll(out[y0:y0 + hh], dx, 1)
+    sh = int(16 * k)
+    out[..., 2] = np.roll(out[..., 2], sh, 1); out[..., 0] = np.roll(out[..., 0], -sh, 1)
+    # liquid warp
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    mx = xx + 40 * k * np.sin(yy / 60 + t * 40); my = yy + 25 * k * np.sin(xx / 90 + t * 30)
+    return cv2.remap(out, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+def zoom_blur(img, t):
+    if t >= 0.30: return img
+    k = 1 - eo(t / 0.30)
+    acc = np.zeros_like(img)
+    n = 9
+    for i in range(n):
+        s = 1 + 0.30 * k * i / (n - 1)
+        M = np.float32([[s, 0, W / 2 * (1 - s)], [0, s, H * 0.42 * (1 - s)]])
+        acc += cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    out = acc / n
+    s = 1 + 0.18 * k
+    M = np.float32([[s, 0, W / 2 * (1 - s)], [0, s, H * 0.42 * (1 - s)]])
+    return cv2.warpAffine(out, M, (W, H), borderMode=cv2.BORDER_REFLECT)
 
 def render_frame(i):
     t = i / FPS
     shot = shot_at(t)
-    img = None; mm = None
-    for T, tr in TRANS.items():
-        if tr[0] == 'swipe' and T - SW <= t < T + SW:
-            A = next(s for s in SHOTS if abs(s[2] - T) < 1e-6); B = next(s for s in SHOTS if abs(s[1] - T) < 1e-6)
-            a, _ = compose_shot(t, A); b, _ = compose_shot(t, B)
-            p = eio((t - (T - SW)) / (2 * SW)); off = int(round(p * H))
-            img = np.concatenate([a[off:], b[:off]]) if tr[1] > 0 else np.concatenate([b[H - off:], a[:H - off]])
-            k = int(1 + 140 * math.sin(math.pi * clamp((t - (T - SW)) / (2 * SW))))
-            if k > 2: img = cv2.blur(img, (1, k))
-            break
-    if img is None:
-        img, mm = compose_shot(t, shot)
-        if shot[0] == 'end':
-            p = clamp((t - shot[1]) / 0.40)
-            if p < 1:
-                a, _ = th_compose(t, SHOTS[SHOTS.index(shot) - 1]); draw_units(a, t, 'front')
-                img = cv2.GaussianBlur(a, (0, 0), 1 + 18 * eio(p)) * (1 - eio(p)) + img * eio(p)
-    draw_units(img, t, 'front')
-
-    for T, tr in TRANS.items():
-        if tr[0] == 'glass' and T - 0.17 <= t < T + 0.17:
-            ph = clamp((t - (T - 0.17)) / 0.34); img = glass(img, math.sin(math.pi * ph), ph)
-        elif tr[0] == 'flash':
-            if T - 0.14 <= t < T and mm is not None:
-                k = clamp((t - (T - 0.14)) / 0.14)
-                img = img + cv2.GaussianBlur(mm, (0, 0), 22)[..., None] * (1.4 * k ** 1.5) + mm * (0.8 * k ** 2) + 0.10 * k
-            elif T <= t < T + 0.10:
-                img = img + 0.35 * (1 - (t - T) / 0.10) ** 2
-        elif tr[0] == 'punch' and T <= t < T + 0.22:
-            p = (t - T) / 0.22; z = 1 + 0.14 * (1 - eo(p))
-            M = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]])
-            img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            sg = 7 * (1 - p)
-            if sg > 0.5: img = cv2.GaussianBlur(img, (0, 0), sg)
-            img = img + 0.10 * (1 - p) ** 2
-    if t < 1.55: img = intro(img, t)
+    k = shot[0]
+    if k == 'th': img, mm, fi, M = th_compose(t, shot)
+    elif k == 'br': img = br_compose(t, shot)
+    elif k == 'split': img = split_compose(t, shot)
+    elif k == 'tri': img = tri_compose(t, shot)
+    else: img = end_compose(t, shot)
+    draw_layer(img, t, 'front')
+    for T, kind in LEAKS.items(): img = leak(img, t, T, kind)
+    for T in GLITCH: img = glitch(img, t, T)
+    img = zoom_blur(img, t)
     img = img + GRAIN[i % len(GRAIN)]
     return (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 def main():
     mode = sys.argv[1]
     if mode == 'sfx':
-        json.dump(SFX, open(sys.argv[2], 'w'), indent=0); print(len(SFX), 'cues'); return
+        json.dump(SFX, open(sys.argv[2], 'w'), indent=1); print(len(SFX), 'cues'); return
     if mode == 'stills':
         os.makedirs(f'{ROOT}/stills', exist_ok=True)
         for ts in sys.argv[2:]:
