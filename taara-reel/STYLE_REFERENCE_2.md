@@ -46,3 +46,16 @@ analysis of the audio. This reference replaces `STYLE_REFERENCE.md` for the Taar
   pops, low swell/riser into the big moments.
 - Our matches (Mixkit): 546 / 2909 / 774 sub impacts, 2299 / 2303 short bass hits, 786 swell,
   music #363 "UK".
+
+## Our adaptations (user feedback after v5)
+
+- **Captions:** the reference's small white subtitle-style captions read as "subtitles" to the user and were
+  rejected. Ours: **Montserrat Black Italic, all caps**, words pop in one by one (scale-from-centre overshoot).
+  Normal words **yellow #E9F01D with a dark outline**; keywords **white on a solid red #D7261E rounded tag**.
+  The user likes the red and yellow type (Anton headlines, red extruded negative headline); avoid plain white text.
+- **No stock b-roll** (the user called it "2015-type"). Explainer moments are **3-D motion graphics on a clean
+  white studio floor**, rendered in Blender (`mg/`): glossy rounded UI cards in Taara's palette (emerald #0e4b38,
+  green #10b981, mint #e2ece6), Plus Jakarta Sans UI type, soft shadows, slight depth of field, motion blur,
+  spring/overshoot animation, slow camera orbit. Content is the real product story (marks entry, totals/grade,
+  report card to the parent app), never abstract filler.
+- MG sound: soft deep bass thumps on landings, never whooshes or pops.
