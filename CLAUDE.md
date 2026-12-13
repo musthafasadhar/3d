@@ -28,6 +28,25 @@ curl http://localhost:3900/health
 
 Models are not included. Ask the user before downloading one (say its size and license), then use `POST /models/install`.
 
+## Sound tools
+
+These live outside the repo, so a fresh cloud session must reinstall them (Python 3 and ffmpeg are already there):
+
+- **Earshot** (https://github.com/Leonxlnx/earshot): listens to audio files for you (describe, match, rank, find, compare, realness, critique, measure) and makes sound effects from a request in words. Install:
+  ```sh
+  pip install torch --index-url https://download.pytorch.org/whl/cpu
+  pip install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"
+  earshot doctor --fetch
+  ```
+- **real-sfx** skill (https://github.com/Clipwing/skills, folder `skills/real-sfx`): adds real recorded sound effects to a video on the exact frame. Install:
+  ```sh
+  git clone --depth 1 https://github.com/Clipwing/skills /tmp/clipwing
+  mkdir -p ~/.claude/skills && cp -r /tmp/clipwing/skills/real-sfx ~/.claude/skills/real-sfx
+  cd ~/.claude/skills/real-sfx && python3 scripts/setup.py check
+  ```
+  It has no sound library of its own (only built-in UI sounds). Add sound folders with `python3 scripts/setup.py add-library NAME PATH --index`.
+- **Openverse** (no install): free API at `https://api.openverse.org/v1/audio/?q=WORDS`, which finds Creative Commons sounds. Add `&license=cc0` for sounds free to use anywhere. Sound files mostly come from `cdn.freesound.org`. Always credit the author when the licence asks for it.
+
 When the user tells you about a new skill or asks you to install one, add it to this list and commit it, so later sessions know about it too.
 
 ## Video editing rule
@@ -38,6 +57,9 @@ Whenever the user says **edit** about a video, or asks for any kind of video or 
 2. **ffmpeg-skill**: do the actual editing.
 3. **voicestudio**: voiceovers, narration, dubbing, voice cloning, and transcribing speech for captions. Start the VoiceStudio backend first if it isn't running (see below).
 4. **landing-page-design** and **figma-designer**: for any on-screen design work, such as titles, text overlays, thumbnails, colours and layout.
-5. Any skill added to this file later.
+5. **real-sfx**: sound effects (whooshes, hits, clicks, typing, UI sounds) placed on the right frames.
+6. **Earshot**: listen to and check every sound and the final mix before handing it over.
+7. **Openverse**: search for free sound effects and music when the user's library has nothing that fits.
+8. Any skill or tool added to this file later.
 
 If ffmpeg-skill is missing from the available skills, run `npx --yes ffmpeg-skill` to reinstall it before you start.
