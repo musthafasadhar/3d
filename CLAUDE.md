@@ -47,6 +47,21 @@ These live outside the repo, so a fresh cloud session must reinstall them (Pytho
   It has no sound library of its own (only built-in UI sounds). Add sound folders with `python3 scripts/setup.py add-library NAME PATH --index`.
 - **Openverse** (no install): free API at `https://api.openverse.org/v1/audio/?q=WORDS`, which finds Creative Commons sounds. Add `&license=cc0` for sounds free to use anywhere. Sound files mostly come from `cdn.freesound.org`. Always credit the author when the licence asks for it.
 
+## Motion and video toolkit
+
+Installed skills (committed in `.agents/skills`, linked from `.claude/skills`):
+- **motion-design** (LottieFiles/motion-design-skill): timing, easing, Disney's 12 principles.
+- **Motion ai-kit** (motiondivision/ai-kit): animate, css-spring, transition-preview, add-component, docs, upgrade, performance-audit.
+- **Remotion skills** (remotion-dev/skills): make videos with React: create, render, captions, studio, elements, markup, multimedia and more.
+- **anatomy** (wheresryan22/anatomy): machines and systems as isometric diagrams.
+
+**What the user uses in every video:** GSAP (animation), FFmpeg (encoding), faster-whisper (word timing and captions), and the anatomy skill for diagrams.
+
+Not installed yet, install when a video needs it:
+- GSAP: `npm i gsap` (free for all uses). Three.js: `npm i three`. react-three-rapier, react-postprocessing, three.quarks, Tweakpane, Lottie (`lottie-web`), Manim (`pip install manim`), WhisperX (already in the VoiceStudio environment), librosa (installed with Earshot, finds the beat so animation follows the music).
+- Skills on other sites: hairline (hairline.lucasmarkes.com/skills), anatomy-reveal (typingmind.com/skills/annnguyentt-anatomy-reveal), blender-agents (github.com/scenario-labs/blender-plugin, needs Blender). Those sites may need allowing in the environment's network settings.
+- Openverse API (api.openverse.org/v1) is already set up for free sounds.
+
 When the user tells you about a new skill or asks you to install one, add it to this list and commit it, so later sessions know about it too.
 
 ## Video editing rule
@@ -57,9 +72,10 @@ Whenever the user says **edit** about a video, or asks for any kind of video or 
 2. **ffmpeg-skill**: do the actual editing.
 3. **voicestudio**: voiceovers, narration, dubbing, voice cloning, and transcribing speech for captions. Start the VoiceStudio backend first if it isn't running (see below).
 4. **landing-page-design** and **figma-designer**: for any on-screen design work, such as titles, text overlays, thumbnails, colours and layout.
-5. **real-sfx**: sound effects (whooshes, hits, clicks, typing, UI sounds) placed on the right frames.
-6. **Earshot**: listen to and check every sound and the final mix before handing it over.
-7. **Openverse**: search for free sound effects and music when the user's library has nothing that fits.
-8. Any skill or tool added to this file later.
+5. **motion-design, Motion ai-kit, Remotion skills, anatomy**: animation, on-screen graphics and diagrams. Use GSAP, FFmpeg and faster-whisper by default.
+6. **real-sfx**: sound effects (whooshes, hits, clicks, typing, UI sounds) placed on the right frames.
+7. **Earshot**: listen to and check every sound and the final mix before handing it over.
+8. **Openverse**: search for free sound effects and music when the user's library has nothing that fits.
+9. Any skill or tool added to this file later.
 
 If ffmpeg-skill is missing from the available skills, run `npx --yes ffmpeg-skill` to reinstall it before you start.
