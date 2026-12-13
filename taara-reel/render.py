@@ -284,7 +284,7 @@ def gray(img):
 # ----------------------------------------------------------------------------- shots
 # th framings: (scale, eye_x target, eye_y target)
 WIDE, MED, CLOSE, CLOSE_L, CLOSE_R = (1.0, 540, 800), (1.22, 540, 760), (1.50, 540, 720), (1.62, 380, 700), (1.55, 700, 720)
-UNDER = (0.90, 540, 1090)   # speaker low in frame, 3-D graphic above her head
+UNDER = (1.0, 540, 1276)    # speaker low in frame (head top ~830 px), 3-D graphic above her head
 SHOTS = [
     ('th', 0.00, 1.62, dict(f=WIDE, z=(1.00, 1.03))),
     ('th', 1.62, 2.42, dict(f=MED, z=(1.0, 1.03))),
