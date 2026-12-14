@@ -302,7 +302,7 @@
 {
 "t": 29.7,
 "sfx": "3161",
-"gain_db": -15,
+"gain_db": -17,
 "align": "peak"
 },
 {
@@ -404,19 +404,19 @@
 {
 "t": 39.9,
 "sfx": "3115",
-"gain_db": -13,
+"gain_db": -16,
 "align": "peak"
 },
 {
 "t": 41.12,
 "sfx": "790",
-"gain_db": -11,
+"gain_db": -15,
 "align": "end"
 },
 {
 "t": 41.12,
 "sfx": "2900",
-"gain_db": -8,
+"gain_db": -11,
 "align": "start"
 },
 {

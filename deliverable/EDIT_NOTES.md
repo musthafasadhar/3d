@@ -24,9 +24,20 @@
 | 40.7–48.6 | Brand | Logo draws itself on the music drop, PLATFORM behind the subject, outro card with the demo link |
 
 ## Sound
-- **Voice:** high-pass, denoise, presence EQ and compression.
-- **Music:** Mixkit "Close Up" (103 BPM), ducked under the voice, cut on a beat into the drop at 41.12 s.
+- **Voice splice repair (v2):**
+  - The uploaded clip was already jump-cut: 18 joins, each a 40-130 ms hole of dead silence. At 11 of them a word is chopped mid-vowel, including 30.1 s ("visibility") and 40.7 s ("manage cheyochu").
+  - Every hole is now filled with the recording's own room tone.
+  - Each chopped vowel gets a smooth release built from the speaker's own last pitch periods, so the voice no longer drops out.
+  - The "-chu" syllable at 40.7 s was never in the uploaded file, so it cannot be restored from it.
+- **Voice chain:** high-pass, denoise, presence EQ and compression.
+- **Music:** Mixkit "Close Up" (103 BPM), ducked under the voice, held under the voice into the drop at 41.12 s with a closing low-pass sweep (it no longer stops at 40.35 s).
 - **SFX:** 78 real recorded Mixkit cues (whooshes peak-aligned to cuts, pops, clicks, glitch, shutter, riser, impact, chime), densest in the first 15 s. The cue list is in sfx_cues.json.
+
+## Numbers (v2)
+- "3" and "02": green-to-white gradient with a shine sweep.
+- "01": deep green with a white sheen.
+- "10+ problems": cream-gold-orange gradient. It greys out at SOLVED. PROBLEMS glows in the same orange.
+- Dashboard values: deep-green gradient.
 
 ## Things to know
 - On-screen spelling follows the site and logo: **Avni**.
