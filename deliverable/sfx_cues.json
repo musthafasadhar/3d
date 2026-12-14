@@ -1,0 +1,470 @@
+[
+{
+"t": 0.0,
+"sfx": "772",
+"gain_db": -7,
+"align": "start"
+},
+{
+"t": 0.5,
+"sfx": "1464",
+"gain_db": -13,
+"align": "peak"
+},
+{
+"t": 1.6,
+"sfx": "1143",
+"gain_db": -10,
+"align": "peak"
+},
+{
+"t": 1.74,
+"sfx": "2364",
+"gain_db": -17,
+"align": "start"
+},
+{
+"t": 2.95,
+"sfx": "1490",
+"gain_db": -10,
+"align": "peak"
+},
+{
+"t": 4.15,
+"sfx": "166",
+"gain_db": -12,
+"align": "peak"
+},
+{
+"t": 4.19,
+"sfx": "1120",
+"gain_db": -19,
+"align": "start"
+},
+{
+"t": 4.24,
+"sfx": "1120",
+"gain_db": -18,
+"align": "start"
+},
+{
+"t": 4.29,
+"sfx": "1120",
+"gain_db": -17,
+"align": "start"
+},
+{
+"t": 4.34,
+"sfx": "1120",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 4.38,
+"sfx": "1120",
+"gain_db": -15,
+"align": "start"
+},
+{
+"t": 4.42,
+"sfx": "772",
+"gain_db": -9,
+"align": "start"
+},
+{
+"t": 5.32,
+"sfx": "2946",
+"gain_db": -15,
+"align": "start"
+},
+{
+"t": 6.36,
+"sfx": "1464",
+"gain_db": -15,
+"align": "peak"
+},
+{
+"t": 6.42,
+"sfx": "2870",
+"gain_db": -13,
+"align": "start"
+},
+{
+"t": 7.22,
+"sfx": "2608",
+"gain_db": -11,
+"align": "peak"
+},
+{
+"t": 7.27,
+"sfx": "2902",
+"gain_db": -14,
+"align": "start"
+},
+{
+"t": 8.46,
+"sfx": "3005",
+"gain_db": -15,
+"align": "start"
+},
+{
+"t": 9.3,
+"sfx": "3115",
+"gain_db": -12,
+"align": "peak"
+},
+{
+"t": 9.44,
+"sfx": "168",
+"gain_db": -15,
+"align": "peak"
+},
+{
+"t": 9.48,
+"sfx": "2357",
+"gain_db": -18,
+"align": "start"
+},
+{
+"t": 10.56,
+"sfx": "174",
+"gain_db": -15,
+"align": "peak"
+},
+{
+"t": 10.6,
+"sfx": "2357",
+"gain_db": -18,
+"align": "start"
+},
+{
+"t": 11.88,
+"sfx": "168",
+"gain_db": -15,
+"align": "peak"
+},
+{
+"t": 11.92,
+"sfx": "2357",
+"gain_db": -18,
+"align": "start"
+},
+{
+"t": 12.96,
+"sfx": "174",
+"gain_db": -15,
+"align": "peak"
+},
+{
+"t": 13.0,
+"sfx": "2357",
+"gain_db": -18,
+"align": "start"
+},
+{
+"t": 14.62,
+"sfx": "3161",
+"gain_db": -13,
+"align": "peak"
+},
+{
+"t": 14.45,
+"sfx": "2574",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 15.84,
+"sfx": "2867",
+"gain_db": -14,
+"align": "start"
+},
+{
+"t": 16.5,
+"sfx": "1492",
+"gain_db": -10,
+"align": "peak"
+},
+{
+"t": 16.58,
+"sfx": "2902",
+"gain_db": -15,
+"align": "start"
+},
+{
+"t": 16.75,
+"sfx": "490",
+"gain_db": -15,
+"align": "start"
+},
+{
+"t": 17.55,
+"sfx": "490",
+"gain_db": -17,
+"align": "start"
+},
+{
+"t": 17.64,
+"sfx": "3005",
+"gain_db": -17,
+"align": "start"
+},
+{
+"t": 18.4,
+"sfx": "166",
+"gain_db": -12,
+"align": "peak"
+},
+{
+"t": 18.46,
+"sfx": "2356",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 18.98,
+"sfx": "3120",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 19.6,
+"sfx": "2357",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 20.95,
+"sfx": "2608",
+"gain_db": -12,
+"align": "peak"
+},
+{
+"t": 20.98,
+"sfx": "2354",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 22.12,
+"sfx": "2357",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 22.74,
+"sfx": "2356",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 23.58,
+"sfx": "2357",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 24.32,
+"sfx": "2364",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 25.6,
+"sfx": "2596",
+"gain_db": -19,
+"align": "start"
+},
+{
+"t": 26.2,
+"sfx": "2867",
+"gain_db": -14,
+"align": "start"
+},
+{
+"t": 27.78,
+"sfx": "1492",
+"gain_db": -11,
+"align": "peak"
+},
+{
+"t": 28.02,
+"sfx": "2568",
+"gain_db": -17,
+"align": "start"
+},
+{
+"t": 28.12,
+"sfx": "1464",
+"gain_db": -13,
+"align": "peak"
+},
+{
+"t": 29.7,
+"sfx": "3161",
+"gain_db": -15,
+"align": "peak"
+},
+{
+"t": 30.23,
+"sfx": "3124",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 31.03,
+"sfx": "2577",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 32.09,
+"sfx": "3124",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 32.95,
+"sfx": "1109",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 33.95,
+"sfx": "1490",
+"gain_db": -10,
+"align": "peak"
+},
+{
+"t": 34.0,
+"sfx": "490",
+"gain_db": -12,
+"align": "start"
+},
+{
+"t": 34.36,
+"sfx": "1031",
+"gain_db": -18,
+"align": "start"
+},
+{
+"t": 35.25,
+"sfx": "1133",
+"gain_db": -14,
+"align": "start"
+},
+{
+"t": 35.7,
+"sfx": "1133",
+"gain_db": -15,
+"align": "start"
+},
+{
+"t": 36.12,
+"sfx": "1432",
+"gain_db": -18,
+"align": "start"
+},
+{
+"t": 36.65,
+"sfx": "166",
+"gain_db": -12,
+"align": "peak"
+},
+{
+"t": 37.07,
+"sfx": "3114",
+"gain_db": -18,
+"align": "start"
+},
+{
+"t": 38.28,
+"sfx": "168",
+"gain_db": -16,
+"align": "peak"
+},
+{
+"t": 38.42,
+"sfx": "168",
+"gain_db": -16,
+"align": "peak"
+},
+{
+"t": 38.74,
+"sfx": "168",
+"gain_db": -16,
+"align": "peak"
+},
+{
+"t": 39.02,
+"sfx": "2867",
+"gain_db": -13,
+"align": "start"
+},
+{
+"t": 39.9,
+"sfx": "3115",
+"gain_db": -13,
+"align": "peak"
+},
+{
+"t": 41.12,
+"sfx": "790",
+"gain_db": -11,
+"align": "end"
+},
+{
+"t": 41.12,
+"sfx": "2900",
+"gain_db": -8,
+"align": "start"
+},
+{
+"t": 41.62,
+"sfx": "2568",
+"gain_db": -19,
+"align": "start"
+},
+{
+"t": 42.76,
+"sfx": "2358",
+"gain_db": -16,
+"align": "start"
+},
+{
+"t": 43.45,
+"sfx": "166",
+"gain_db": -12,
+"align": "peak"
+},
+{
+"t": 43.62,
+"sfx": "1464",
+"gain_db": -13,
+"align": "peak"
+},
+{
+"t": 45.06,
+"sfx": "3120",
+"gain_db": -19,
+"align": "start"
+},
+{
+"t": 45.95,
+"sfx": "2608",
+"gain_db": -12,
+"align": "peak"
+},
+{
+"t": 46.05,
+"sfx": "951",
+"gain_db": -15,
+"align": "start"
+},
+{
+"t": 46.78,
+"sfx": "2356",
+"gain_db": -17,
+"align": "start"
+}
+]
