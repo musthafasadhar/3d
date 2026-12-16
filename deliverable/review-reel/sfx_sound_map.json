@@ -1,0 +1,7 @@
+{"pop":{"ids":[5,7,21,34],"role":"ui"},
+ "chime":{"ids":[1,13,31,27],"role":"chime"},
+ "tick":{"ids":[16,33,8],"role":"click"},
+ "click":{"ids":[11,8],"role":"click"},
+ "key":{"ids":[16,33,8,11],"role":"click"},
+ "paper":{"ids":[25],"role":"whoosh"},
+ "thump":{"ids":[3],"role":"hit"}}
