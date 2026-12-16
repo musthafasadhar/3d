@@ -1,0 +1,44 @@
+[
+ {
+  "s": 0.0,
+  "e": 7.46,
+  "te_transcribe": "as a doctor, if you maintain these 3 things, there are chances that 10 plus operational problems will be solved in your hospital",
+  "en_transcribe": "As a doctor, if you maintain these 3 things, there are chances of solving 10 plus operational problems in your hospital.",
+  "te_translate": "As a doctor, if you maintain these 3 things, there are chances of solving 10 plus operational problems in your hospital."
+ },
+ {
+  "s": 7.46,
+  "e": 16.56,
+  "te_transcribe": "1. Patient Information. Patient History, Previous Consultation, Prescriptions, Lab Reports, అన్ని వన్ప్లేస్లో Accessible గా ఉండాలి.",
+  "en_transcribe": "Number 1 Patient Information Patient history, previous consultation, prescriptions, lab reports should be accessible in one place",
+  "te_translate": "1 Patient Information Patient history, previous consultation, prescriptions, lab reports should be accessible in one place."
+ },
+ {
+  "s": 16.56,
+  "e": 24.3,
+  "te_transcribe": "2. Department Connectivity. Prescription నుంచి Consultation వరకు, Reception నుంచి Lab, Consultation, Pharmacy.",
+  "en_transcribe": "2. Department connectivity From prescription to consultation From reception to lab, consultation, pharmacy",
+  "te_translate": "2. Department connectivity From prescription to consultation From reception to lab, consultation, pharmacy"
+ },
+ {
+  "s": 24.3,
+  "e": 32.92,
+  "te_transcribe": "3. రీయల్ టైమ్ హాస్పటల్ విజిబల్డ్",
+  "en_transcribe": "billing varku information flow connected ka undali number three real-time hospital visible appointment patient flow pending reports",
+  "te_translate": "till billing. Information flow should be connected. Number 3, real-time hospital visibility. Appointment, patient flow, pending reports,"
+ },
+ {
+  "s": 32.92,
+  "e": 40.68,
+  "te_transcribe": "daily collections. hospital లే ఇం జరువుతుందో క్లియర్గా తిలియాలి. interesting పాట్ ఇంటంటే ఇత్రి తింక్స్ నీ ఒకే చోటా మీరు మానేజ్ చేయిట్.",
+  "en_transcribe": "Daily collections. You should know what is happening in the hospital. The interesting part is that you can manage these three things in one place.",
+  "te_translate": "Daily collections. You should know what is happening in the hospital. The interesting part is that you can manage these three things in one place."
+ },
+ {
+  "s": 40.68,
+  "e": 45.93,
+  "te_transcribe": "Avanee Health ERP వన్ ప్లాట్ఫామ్ స్మాట్టర్ హస్పిటల్ మైనేజ్మింట",
+  "en_transcribe": "That is what we are building, Avani Health ERP. One platform, smarter hospital management.",
+  "te_translate": "That is the Avani Health ERP that we are building. One platform smarter hospital management."
+ }
+]
