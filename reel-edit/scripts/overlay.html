@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Pop;src:url(../fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:Pop;src:url(../fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Pop;src:url(../fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:Pop;src:url(../fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:Pop;src:url(../fonts/Poppins-Black.ttf);font-weight:900}
+@font-face{font-family:Anton;src:url(../fonts/Anton-Regular.ttf)}
+@font-face{font-family:Play;src:url("../fonts/PlayfairDisplay[wght].ttf");font-weight:400 900}
+@font-face{font-family:Play;src:url("../fonts/PlayfairDisplay-Italic[wght].ttf");font-weight:400 900;font-style:italic}
+@font-face{font-family:InterI;src:url("../fonts/Inter-Italic[opsz,wght].ttf");font-weight:100 900;font-style:italic}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+*{box-sizing:border-box}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.abs{position:absolute}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.grp{position:absolute;left:0;width:1080px;text-align:center;will-change:transform}
+.w{display:inline-block;white-space:pre}
+.sm{font-family:Pop;font-weight:600;font-size:52px;color:#fff;letter-spacing:-.5px;line-height:1.1;
+    text-shadow:0 3px 14px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.35)}
+.hero{font-family:Pop;font-weight:800;font-size:150px;line-height:1.0;letter-spacing:-5px;
+    background:linear-gradient(180deg,#ff6aa8 0%,#ff2d7a 52%,#ffd0e2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    padding:0 14px}
+.hero .cap{font-size:1.32em;letter-spacing:-6px}
+.heroW{font-family:Pop;font-weight:800;font-size:150px;line-height:1.0;letter-spacing:-5px;
+    background:linear-gradient(180deg,#ffffff 0%,#ffffff 50%,#ffd6e6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 14px}
+.heroW .cap{font-size:1.32em;letter-spacing:-6px;background:linear-gradient(180deg,#ff6aa8,#ff2d7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.anton{font-family:Anton;font-size:330px;line-height:.92;color:#fff;letter-spacing:2px;
+    text-shadow:0 10px 40px rgba(0,0,0,.45)}
+.serif{font-family:Play;font-style:italic;font-weight:700;color:#ffc83d;line-height:1;
+    text-shadow:0 0 26px rgba(255,180,30,.45),0 4px 16px rgba(0,0,0,.62),0 1px 3px rgba(0,0,0,.55)}
+.ibi{font-family:InterI;font-style:italic;font-weight:800;font-size:54px;color:#fff;text-transform:uppercase;letter-spacing:-.5px;
+    text-shadow:0 3px 14px rgba(0,0,0,.55)}
+/* cards */
+.dark{background:radial-gradient(120% 70% at 50% 45%,#1d1d22 0%,#0b0b0e 55%,#030304 100%)}
+.lines{background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 2px,transparent 2px 22px);
+   -webkit-mask:radial-gradient(60% 45% at 50% 70%,#000 0%,transparent 100%);mask:radial-gradient(60% 45% at 50% 70%,#000 0%,transparent 100%)}
+.paper{background:#fbfbfa}
+.grid{background-image:linear-gradient(rgba(0,0,0,.075) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.075) 2px,transparent 2px);
+   background-size:96px 96px;background-position:center center;
+   -webkit-mask:radial-gradient(55% 40% at 50% 50%,#000 30%,transparent 100%);mask:radial-gradient(55% 40% at 50% 50%,#000 30%,transparent 100%)}
+.pill{display:inline-block;font-family:Pop;font-weight:600;font-size:40px;color:#fff;background:#0d0d0f;border-radius:40px;padding:10px 34px 8px}
+.ptitle{font-family:Play;font-weight:900;font-size:176px;color:#111;letter-spacing:-2px;line-height:1}
+.pital{font-family:Play;font-style:italic;font-weight:700;font-size:176px;color:#ff2d7a;line-height:1;letter-spacing:-2px}
+.ctitle{font-family:Play;font-weight:900;font-size:150px;color:#fff;letter-spacing:0px;line-height:1.02;text-transform:uppercase}
+/* glass UI */
+.glass{background:rgba(18,18,22,.62);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);
+   border:1.5px solid rgba(255,255,255,.14);border-radius:30px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.cl{position:absolute;left:150px;width:780px;height:100px;display:flex;align-items:center;padding:0 34px;gap:30px;
+   font-family:Pop;font-weight:500;font-size:50px;color:#fff}
+.ring{width:46px;height:46px;border-radius:50%;border:4px solid #ff2d7a;flex:none;position:relative;display:flex;align-items:center;justify-content:center}
+.vig{background:
+  linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.52) 100%),
+  radial-gradient(130% 85% at 50% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.38) 100%)}
+.fbox{position:absolute;border:2.5px solid rgba(255,255,255,.95);
+   background:linear-gradient(90deg,rgba(110,12,52,.88),rgba(255,45,122,.42))}
+.hd{position:absolute;width:20px;height:20px;background:#fff;border:2.5px solid #ff2d7a;margin:-10px 0 0 -10px}
+.splat{position:absolute;border-radius:50%;background:#fff}
+</style></head>
+<body>
+<img id="bg">
+<div id="vig" class="full vig"></div>
+<div id="root" class="full"></div>
+<div id="fx" class="full" style="pointer-events:none"></div>
+<script>
+const R=document.getElementById('root'), FX=document.getElementById('fx');
+let T=null;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,t0,d)=>cl((t-t0)/d);
+const eo=k=>1-Math.pow(1-k,3), eo5=k=>1-Math.pow(1-k,5), eio=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const back=k=>{const c=1.9;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+function el(html,parent=R){const d=document.createElement('div');d.innerHTML=html.trim();const e=d.firstChild;parent.appendChild(e);return e}
+function vis(e,on){e.style.display=on?'':'none'}
+// ---------- word-level animations ----------
+function wIn(e,t,t0,o={}){ // soft blur reveal (ref 1)
+  const d=o.d||.30,k=P(t,t0,d),q=eo(k);
+  e.style.opacity=t<t0?0:cl(k*1.6);
+  const bl=(1-q)*(o.blur??16);
+  e.style.filter=(bl>.05?`blur(${bl}px) `:'')+(o.f||'');
+  e.style.transform=`translate(${(1-q)*(o.dx||0)}px,${(1-q)*(o.dy??22)}px) scale(${1+(1-q)*(o.s??.10)}) ${o.tr||''}`;
+}
+function pop(e,t,t0,o={}){ // hero pop with overshoot (ref 2)
+  const d=o.d||.36,k=P(t,t0,d),q=back(k);
+  e.style.opacity=t<t0?0:cl(k*4);
+  const bl=(1-eo(k))*(o.blur??18);
+  e.style.filter=(bl>.05?`blur(${bl}px) `:'')+(o.f||'');
+  const s=(o.s0??.55)+(1-(o.s0??.55))*q;
+  e.style.transform=`scale(${s}) ${o.tr||''}`;
+}
+function slam(e,t,t0,o={}){ // big type slams down from 1.5x (ref 1 "BOM")
+  const d=o.d||.22,k=P(t,t0,d),q=eo5(k);
+  e.style.opacity=t<t0?0:cl(k*3);
+  const bl=(1-q)*(o.blur??22);
+  e.style.filter=(bl>.05?`blur(${bl}px) `:'')+(o.f||'');
+  e.style.transform=`scale(${(o.s0||1.6)-((o.s0||1.6)-1)*q}) ${o.tr||''}`;
+}
+function grpOut(g,t,t1,d=.16){ // blur-out exit
+  if(t1==null)return;const k=P(t,t1-d,d);
+  if(k>0){g.style.opacity=1-k;g.style.filter=`blur(${k*14}px)`}else{g.style.opacity=1;g.style.filter=''}
+}
+function letters(text,cls,style=''){return text.split('').map(c=>`<span class="w ${cls}" style="${style}">${c===' '?'&nbsp;':c}</span>`).join('')}
+function heroHTML(word,cls='hero'){return `<span class="w ${cls}"><span class="cap">${word[0]}</span>${word.slice(1)}</span>`}
+// ---------- splash particles ----------
+function mkSplash(x,y,n=9,color='#fff',seed=1){
+  const parts=[];let s=seed*9301;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+  for(let i=0;i<n;i++){const a=rnd()*Math.PI*2,r=80+rnd()*200,sz=8+rnd()*26;
+    const e=el(`<div class="splat"></div>`);e.style.background=i%3==0?'#ff2d7a':color;
+    parts.push({e,a,r,sz,x,y,dl:rnd()*.05})}
+  return parts;
+}
+function splash(parts,t,t0){
+  for(const p of parts){const k=P(t,t0+p.dl,.5),q=eo(k);
+    vis(p.e,t>=t0+p.dl&&k<1);
+    const sz=p.sz*(1-k*.85);p.e.style.width=p.e.style.height=sz+'px';
+    p.e.style.left=(p.x+Math.cos(p.a)*p.r*q-sz/2)+'px';p.e.style.top=(p.y+Math.sin(p.a)*p.r*q-sz/2+k*k*60)+'px';
+    p.e.style.opacity=1-k*k}
+}
+function star(){return `<svg width="70" height="70" viewBox="-50 -50 100 100"><path d="M0-50C4-12 12-4 50 0C12 4 4 12 0 50C-4 12-12 4-50 0C-12-4-4-12 0-50Z" fill="#fff"/></svg>`}
+
+let S=[]; // scene list: {t0,t1,update(t)}
+function scene(t0,t1,build,update){S.push({t0,t1,root:null,build,update})}
+
+fetch('../work/tl.json').then(r=>r.json()).then(W=>{T=W;init(W)});
+
+function init(W){
+// ===================== HOOK =====================
+scene(0,W.three,(s)=>{
+  const g=el(`<div class="grp" style="top:1300px">
+    <div class="sm" style="margin-bottom:6px"><span class="w">If </span><span class="w">we </span><span class="w">were </span><span class="w">your </span><span class="w">business's</span></div>
+    <div style="position:relative;display:inline-block">${heroHTML('Marketing')}
+      <div class="w serif" style="position:absolute;right:-6px;bottom:-78px;font-size:128px">team</div></div>
+  </div>`);
+  s.g=g;s.ws=[...g.querySelectorAll('.sm .w')];s.h=g.querySelector('.hero');s.team=g.querySelector('.serif');
+  s.sp=mkSplash(560,1430,10,'#fff',3);
+},(s,t)=>{
+  [W.if_,W.we,W.were,W.your,W.biz].forEach((t0,i)=>wIn(s.ws[i],t,t0));
+  pop(s.h,t,W.mkt,{f:'drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.35))'});
+  wIn(s.team,t,W.team,{dy:30,dx:-20,s:.25,tr:'rotate(-5deg)'});
+  splash(s.sp,t,W.mkt);
+});
+// 3D "3" card
+scene(W.three,W.assalu+0.13,(s)=>{
+  const c=el(`<div class="full dark"><div class="full lines"></div>
+    <div id="sc" style="position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1500px">
+      <div id="n3" style="position:absolute;left:540px;top:820px;transform-style:preserve-3d"></div></div>
+    <div class="grp" style="top:1330px"><div class="w serif" style="font-size:170px;letter-spacing:2px">things</div></div>
+  </div>`);
+  const n3=c.querySelector('#n3');const L=44;
+  for(let i=L;i>=0;i--){const f=el(`<div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%) translateZ(${-i*2.4}px);
+     font-family:Pop;font-weight:900;font-size:900px;line-height:1;${i==0?
+     'background:linear-gradient(160deg,#ffffff 10%,#ffc2da 45%,#ff2d7a 100%);-webkit-background-clip:text;color:transparent':
+     `color:rgb(${Math.round(150-i*2.2)},${Math.round(20-i*.3)},${Math.round(70-i*1)})`}">3</div>`,n3)}
+  s.c=c;s.n3=n3;s.things=c.querySelector('.serif');s.tag=c.querySelector('.ibi');s.sc=c.querySelector('#sc');
+},(s,t)=>{
+  const u=t-W.three,k=eo5(P(t,W.three,.55));
+  const ry=-78+66*k+ (u>.55?(u-.55)*8:0), rx=14-8*k, z=-900+900*k;
+  s.n3.style.transform=`translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  wIn(s.things,t,W.things,{d:.35,dy:40});
+  // exit: zoom through the "3" into the next shot
+  const x=P(t,W.assalu-0.02,.15);
+  s.c.style.opacity=1-x;s.c.style.transform=`scale(${1+x*x*2.2})`;s.c.style.filter=x>0?`blur(${x*20}px)`:'';
+});
+scene(W.assalu,W.card[1][0],(s)=>{
+  const g=el(`<div class="grp" style="top:1240px">
+    <div style="position:relative;display:inline-block">
+      <div class="w anton">MISS</div>
+      <div class="w serif" style="position:absolute;left:-70px;top:-70px;font-size:150px">never</div>
+    </div></div>`);
+  s.m=g.querySelector('.anton');s.n=g.querySelector('.serif');s.g=g;
+},(s,t)=>{
+  wIn(s.n,t,W.assalu,{dy:30,s:.2,tr:'rotate(-7deg)'});
+  slam(s.m,t,W.miss,{s0:1.7});
+});
+// ===================== SECTION 1 : grid card =====================
+scene(W.card[1][0],W.card1_out+0.2,(s)=>{
+  const c=el(`<div class="full paper"><div class="full grid" id="gr"></div>
+    <div class="grp" style="top:700px"><span class="w pill">First</span></div>
+    <div class="grp" style="top:820px"><div class="ptitle">${letters('BRAND','L')}</div></div>
+    <div class="grp" style="top:1010px"><div class="w pital">Identity</div></div>
+  </div>`);
+  s.c=c;s.gr=c.querySelector('#gr');s.pill=c.querySelector('.pill');s.L=[...c.querySelectorAll('.L')];s.it=c.querySelector('.pital');
+},(s,t)=>{
+  const u=t-W.card[1][0];
+  s.gr.style.transform=`scale(${1.14-0.12*eo(P(u,0,1.3))})`;
+  pop(s.pill,t,W.first-0.08,{s0:.6,blur:8,d:.3});
+  s.L.forEach((e,i)=>wIn(e,t,W.brand+i*.045,{dy:40,blur:12,d:.28}));
+  wIn(s.it,t,W.identity,{dy:30,dx:-30,s:.12,d:.32});
+  const x=P(t,W.card1_out-0.04,.2);s.c.style.opacity=1-eio(x);
+});
+// light leak out of the grid card (ref 1 at 11.5s)
+scene(W.card1_out-0.22,W.card1_out+0.42,(s)=>{
+  s.l=el(`<div class="full" style="mix-blend-mode:screen"></div>`,FX);
+},(s,t)=>{
+  const k=P(t,W.card1_out-0.22,.64);const a=Math.sin(Math.PI*k);
+  const x=20+70*k;
+  s.l.style.background=`radial-gradient(60% 45% at ${x}% ${60-20*k}%,rgba(255,250,220,${a}) 0%,rgba(255,200,40,${a*.95}) 30%,rgba(255,90,20,${a*.8}) 60%,rgba(230,20,40,${a*.0}) 100%),
+    radial-gradient(50% 35% at ${100-x}% 30%,rgba(255,140,40,${a*.7}) 0%,rgba(255,60,60,0) 70%)`;
+});
+// P1 : "your BUSINESS what it does" -> NOT
+scene(W.card1_out,W.why,(s)=>{
+  const g=el(`<div class="grp" style="top:1300px">
+     <div class="sm"><span class="w">your</span></div>
+     <div style="position:relative;display:inline-block">${heroHTML('Business')}
+        <div id="st" class="abs" style="left:10px;top:86px;height:14px;border-radius:7px;background:#ff2d7a;box-shadow:0 4px 18px rgba(0,0,0,.4)"></div>
+        <div id="nt" class="abs w anton" style="right:-34px;top:-80px;font-size:120px;color:#fff;background:#ff2d7a;padding:6px 22px 0;border-radius:14px;line-height:1.05;text-shadow:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">NOT</div>
+     </div>
+     <div class="sm" style="margin-top:6px"><span class="w">what it does</span></div>
+  </div>`);
+  s.g=g;s.ws=[...g.querySelectorAll('.sm .w')];s.h=g.querySelector('.hero');s.st=g.querySelector('#st');s.nt=g.querySelector('#nt');
+  s.sp=mkSplash(540,1420,9,'#fff',5);
+},(s,t)=>{
+  wIn(s.ws[0],t,W.p1_your);pop(s.h,t,W.p1_biz,{f:'drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.35))'});wIn(s.ws[1],t,W.p1_what);
+  splash(s.sp,t,W.p1_biz);
+  const k=eo(P(t,W.p1_not,.16));s.st.style.width=(k*(s.h.offsetWidth-20))+'px';vis(s.st,t>=W.p1_not);
+  s.h.style.opacity=t>=W.p1_not?(1-.45*k):s.h.style.opacity;
+  slam(s.nt,t,W.p1_not+.04,{s0:1.8,tr:'rotate(8deg)'});
+  grpOut(s.g,t,W.why,.08);
+});
+// P2 : WE SHOW YOU / WHY / it's special
+scene(W.why,W.card[2][0],(s)=>{
+  const g=el(`<div class="grp" style="top:1170px">
+     <div class="ibi w" style="margin-bottom:-6px">we show you</div><br>
+     <div style="position:relative;display:inline-block"><div class="w anton">WHY</div>
+       <div class="w serif" style="position:absolute;right:-90px;bottom:-60px;font-size:136px;white-space:nowrap">it's special</div>
+       <div class="abs st" style="left:-60px;top:20px">${star()}</div><div class="abs st" style="right:-40px;top:-30px;transform:scale(.6)">${star()}</div><div class="abs st" style="right:-120px;bottom:-90px">${star()}</div>
+     </div></div>`);
+  s.top=g.querySelector('.ibi');s.a=g.querySelector('.anton');s.sp=g.querySelector('.serif');s.st=[...g.querySelectorAll('.st')];
+},(s,t)=>{
+  slam(s.a,t,W.why,{s0:1.6});wIn(s.sp,t,W.special,{dy:30,dx:30,s:.2,tr:'rotate(-6deg)'});wIn(s.top,t,W.weshow);
+  s.st.forEach((e,i)=>{const k=P(t,W.special+.05+i*.09,.55);vis(e,k>0&&k<1);e.style.opacity=Math.sin(Math.PI*k);e.querySelector('svg').style.transform=`scale(${Math.sin(Math.PI*k)}) rotate(${k*90}deg)`});
+});
+// ===================== SECTION 2 : dark card =====================
+scene(W.card[2][0],W.card2_out+0.1,(s)=>{
+  const c=el(`<div class="full dark"><div class="full lines"></div>
+    <div class="grp" style="top:700px"><div class="w serif" style="font-size:84px">Second,</div></div>
+    <div class="grp" style="top:830px"><div class="ctitle">${letters('PERSONAL','A')}</div><div class="ctitle">${letters('BRANDING','B')}</div></div>
+  </div>`);
+  s.c=c;s.sec=c.querySelector('.serif');s.A=[...c.querySelectorAll('.A')];s.B=[...c.querySelectorAll('.B')];
+},(s,t)=>{
+  const u=t-W.card[2][0];s.c.style.transform=`scale(${1.06-0.06*eo(P(u,0,1.4))})`;
+  wIn(s.sec,t,W.second,{d:.3});
+  s.A.forEach((e,i)=>wIn(e,t,W.personal+i*.038,{dy:0,s:0,blur:10,d:.2}));
+  s.B.forEach((e,i)=>wIn(e,t,W.branding+i*.038,{dy:0,s:0,blur:10,d:.2}));
+  s.c.style.opacity=1-P(t,W.card2_out,.04);
+});
+// product
+scene(W.card2_out,W.broll[0][0],(s)=>{
+  const g=el(`<div class="grp" style="top:1300px">
+     <div class="sm"><span class="w">promoting </span><span class="w">your</span></div>
+     ${heroHTML('Product')}
+     <div class="sm" style="margin-top:8px"><span class="w">and along with that…</span></div></div>`);
+  s.ws=[...g.querySelectorAll('.sm .w')];s.h=g.querySelector('.hero');s.sp=mkSplash(540,1430,9,'#fff',7);
+},(s,t)=>{
+  wIn(s.ws[1],t,W.p_your);wIn(s.ws[0],t,W.promoting);pop(s.h,t,W.product,{f:'drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.35))'});wIn(s.ws[2],t,W.along);
+  splash(s.sp,t,W.product);
+});
+// founder (on b-roll)
+scene(W.broll[0][0],W.broll[0][1],(s)=>{
+  const g=el(`<div class="grp" style="top:1300px">
+     <div class="sm"><span class="w">behind </span><span class="w">the product,</span></div>
+     ${heroHTML('Founder','heroW')}</div>`);
+  s.ws=[...g.querySelectorAll('.sm .w')];s.h=g.querySelector('.heroW');s.sp=mkSplash(540,1430,10,'#fff',11);
+},(s,t)=>{
+  wIn(s.ws[1],t,W.fb_theprod);wIn(s.ws[0],t,W.fb_behind);pop(s.h,t,W.founder,{f:'drop-shadow(0 10px 24px rgba(0,0,0,.5))'});
+  splash(s.sp,t,W.founder);
+});
+// strong identity : figma selection box + multiplayer cursor
+scene(W.broll[0][1],W.card[3]?W.third-0.04:0,(s)=>{
+  const g=el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+     <div class="fbox" id="fb"></div>
+     <div class="hd" id="h0"></div><div class="hd" id="h1"></div><div class="hd" id="h2"></div><div class="hd" id="h3"></div>
+     <div class="abs" id="tx" style="left:0;width:1080px;text-align:center;top:1332px;font-family:Pop;font-weight:700;font-size:86px;color:#fff;letter-spacing:-2px;text-shadow:0 4px 14px rgba(0,0,0,.35)">
+        <span class="w">Strong </span><span class="w">Identity</span></div>
+     <div class="abs" id="cur" style="width:300px"><svg width="46" height="52" viewBox="0 0 46 52"><path d="M3 3L40 22L22 27L14 46Z" fill="#ff2d7a" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg>
+        <div class="w" id="tag" style="position:absolute;left:34px;top:44px;font-family:Pop;font-weight:600;font-size:36px;color:#fff;background:#ff2d7a;border-radius:10px;padding:4px 16px 2px;white-space:nowrap">we create ✦</div></div>
+  </div>`);
+  s.fb=g.querySelector('#fb');s.h=[0,1,2,3].map(i=>g.querySelector('#h'+i));s.ws=[...g.querySelectorAll('#tx .w')];s.cur=g.querySelector('#cur');s.tag=g.querySelector('#tag');s.g=g;
+},(s,t)=>{
+  const cy=1382,hh=150;
+  const k1=eo(P(t,W.strong-.04,.28)), k2=eio(P(t,W.identity2-.1,.36));
+  const w=(380+(700-380)*k2)*k1, x0=540-(380+(700-380)*k2)/2, x1=x0+w;
+  vis(s.fb,t>=W.strong-.04);s.fb.style.left=x0+'px';s.fb.style.top=(cy-hh/2)+'px';s.fb.style.width=w+'px';s.fb.style.height=hh+'px';
+  const pts=[[x0,cy-hh/2],[x1,cy-hh/2],[x0,cy+hh/2],[x1,cy+hh/2]];
+  s.h.forEach((e,i)=>{const k=P(t,W.strong+.1+i*.03,.18);vis(e,k>0);e.style.left=pts[i][0]+'px';e.style.top=pts[i][1]+'px';e.style.transform=`scale(${back(k)})`});
+  // text: Strong first (centred in the small box), then Identity
+  const tx=s.ws[0].parentElement;tx.style.transform=`translateX(${(1-k2)*150}px)`;
+  wIn(s.ws[0],t,W.strong,{dy:16});wIn(s.ws[1],t,W.identity2,{dy:16});
+  // cursor drags the right edge while "Identity" lands, then shows its name tag
+  const cin=eo(P(t,W.strong+.05,.4));
+  const cx=x0+26-(1-cin)*260, cyy=cy+hh/2-6+(1-cin)*160;
+  vis(s.cur,t>=W.strong+.05);s.cur.style.left=cx+'px';s.cur.style.top=cyy+'px';
+  pop(s.tag,t,W.create,{s0:.4,blur:6,d:.3});s.tag.style.transformOrigin='0 0';
+  grpOut(s.g,t,W.third-0.04,.12);
+});
+// ===================== SECTION 3 : glass checklist =====================
+scene(W.third-0.04,W.broll[1][0],(s)=>{
+  const items=['Brand Identity','Personal Branding','Content Strategy'];
+  const g=el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+     <div class="grp" style="top:1150px"><div class="w serif" style="font-size:92px">Third,</div></div>
+     ${items.map((x,i)=>`<div class="cl glass" style="top:${1268+i*114}px"><div class="ring"><svg class="ck" width="30" height="30" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="w">${x}</span></div>`).join('')}
+  </div>`);
+  s.th=g.querySelector('.serif');s.p=[...g.querySelectorAll('.cl')];s.g=g;
+},(s,t)=>{
+  const t0=W.third-0.04;
+  wIn(s.th,t,W.third,{d:.3});
+  s.p.forEach((e,i)=>{const k=eo5(P(t,t0+i*.07,.38));e.style.opacity=cl(k*2);e.style.transform=`translateX(${(1-k)*-160}px) scale(${.92+.08*k})`;
+     const r=e.querySelector('.ring'),ck=e.querySelector('.ck'),tx=e.querySelector('span');
+     const done=i<2?1:P(t,W.strategy,.18);
+     r.style.background=`rgba(255,45,122,${done})`;ck.style.opacity=done;ck.style.transform=`scale(${.4+.6*back(done)})`;
+     if(i==2){tx.style.opacity=P(t,W.content,.2);tx.style.filter=`blur(${(1-P(t,W.content,.25))*12}px)`;
+       const a=P(t,W.content-.05,.2);e.style.borderColor=`rgba(255,45,122,${.9*a})`;e.style.boxShadow=`0 0 ${40*a}px rgba(255,45,122,${.55*a}),0 18px 40px rgba(0,0,0,.35)`}
+     else tx.style.opacity=.85;});
+  grpOut(s.g,t,W.broll[1][0],.08);
+});
+// views (on scrolling b-roll)
+scene(W.broll[1][0],W.broll[1][1],(s)=>{
+  const g=el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+     <div class="abs glass" id="vc" style="left:290px;top:1130px;width:500px;height:120px;display:flex;align-items:center;gap:22px;padding:0 34px;border-radius:60px">
+        <svg width="56" height="40" viewBox="0 0 56 40"><path d="M2 20C10 7 19 2 28 2S46 7 54 20C46 33 37 38 28 38S10 33 2 20Z" fill="none" stroke="#fff" stroke-width="4"/><circle cx="28" cy="20" r="8" fill="#ff2d7a"/></svg>
+        <span id="num" style="font-family:Pop;font-weight:700;font-size:60px;color:#fff;letter-spacing:-1px">0</span><span style="font-family:Pop;font-weight:500;font-size:36px;color:rgba(255,255,255,.75);margin-top:10px">views</span>
+        <div class="abs" id="vst" style="left:24px;top:56px;height:8px;border-radius:4px;background:#ff2d7a"></div></div>
+     <div class="grp" style="top:1300px">
+       <div class="sm"><span class="w">we don't </span><span class="w">make </span><span class="w">reels </span><span class="w">just </span><span class="w">for</span></div>
+       <div style="position:relative;display:inline-block">${heroHTML('Views','heroW')}
+          <div id="st" class="abs" style="left:10px;top:82px;height:14px;border-radius:7px;background:#ff2d7a;box-shadow:0 4px 18px rgba(0,0,0,.4)"></div></div></div>
+  </div>`);
+  s.ws=[...g.querySelectorAll('.sm .w')];s.h=g.querySelector('.heroW');s.vc=g.querySelector('#vc');s.num=g.querySelector('#num');s.st=g.querySelector('#st');s.vst=g.querySelector('#vst');
+},(s,t)=>{
+  const o={};[[3,W.just],[4,W.v_for],[2,W.reels],[1,W.make],[0,W.dont]].forEach(([i,t0])=>wIn(s.ws[i],t,t0));
+  if(t>=W.dont)s.ws[0].style.color='#ff6aa8';
+  pop(s.h,t,W.views,{f:'drop-shadow(0 10px 24px rgba(0,0,0,.5))'});
+  pop(s.vc,t,W.views-.06,{s0:.6,blur:10,d:.32});
+  const n=Math.round(1284523*eo(P(t,W.views,1.0)));s.num.textContent=n.toLocaleString('en-US');
+  const k=eo(P(t,W.dont,.16));s.st.style.width=(k*(s.h.offsetWidth-20))+'px';vis(s.st,t>=W.dont);
+  s.vst.style.width=(k*452)+'px';vis(s.vst,t>=W.dont);
+  if(t>=W.dont){s.h.style.opacity=1-.4*k;s.num.style.opacity=1-.5*k}
+});
+// right audience : reticle
+scene(W.broll[1][1],W.t_biz,(s)=>{
+  const g=el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+     <svg id="ret" class="abs" style="left:240px;top:1140px" width="600" height="600" viewBox="-300 -300 600 600">
+       <circle id="r1" r="270" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="4" stroke-dasharray="30 22"/>
+       <circle id="r2" r="205" fill="none" stroke="#ff2d7a" stroke-width="6"/>
+       <g id="tk" stroke="#fff" stroke-width="6" stroke-linecap="round"><line x1="0" y1="-300" x2="0" y2="-240"/><line x1="0" y1="300" x2="0" y2="240"/><line x1="-300" y1="0" x2="-240" y2="0"/><line x1="300" y1="0" x2="240" y2="0"/></g></svg>
+     <div class="grp" style="top:1340px">
+       <div class="sm"><span class="w">targeting </span><span class="w">the</span></div>
+       <div style="white-space:nowrap">${heroHTML('Right','heroW')}<span class="w hero" style="font-size:118px;letter-spacing:-4px">Audience</span></div></div>
+  </div>`);
+  s.ret=g.querySelector('#ret');s.r1=g.querySelector('#r1');s.r2=g.querySelector('#r2');s.tk=g.querySelector('#tk');
+  s.ws=[...g.querySelectorAll('.sm .w')];s.h1=g.querySelector('.heroW');s.h2=g.querySelector('.hero');
+  s.h1.style.fontSize='118px';s.g=g;
+},(s,t)=>{
+  wIn(s.ws[1],t,W.right);wIn(s.ws[0],t,W.target);
+  pop(s.h1,t,W.right,{f:'drop-shadow(0 10px 24px rgba(0,0,0,.5))'});pop(s.h2,t,W.audience,{f:'drop-shadow(0 10px 24px rgba(0,0,0,.5))'});
+  const a=eo(P(t,W.right,.4)),lk=P(t,W.target,.25),lq=back(lk);
+  s.ret.style.opacity=a*(t>W.target+.9?1-P(t,W.target+.9,.2):1);
+  const sc=(1.5-.5*a)*(lk>0?(1.18-.18*lq):1);
+  s.ret.style.transform=`scale(${sc}) rotate(${(t-W.right)*40}deg)`;
+  s.r1.setAttribute('stroke',lk>0?'#ff2d7a':'rgba(255,255,255,.9)');
+  s.r2.style.opacity=lk>0?1:.0;s.tk.style.opacity=.4+.6*lk;
+  grpOut(s.g,t,W.t_biz,.1);
+});
+// TRUST
+scene(W.t_biz,W.broll[2][1],(s)=>{
+  const g=el(`<div class="grp" style="top:1150px">
+     <div class="ibi w">we build</div><br>
+     <div class="w anton" style="font-size:300px;text-shadow:0 0 50px rgba(255,200,61,.55),0 10px 40px rgba(0,0,0,.4)">TRUST</div><br>
+     <div class="w serif" style="font-size:104px;margin-top:-10px">in your business</div></div>`);
+  s.top=g.querySelector('.ibi');s.a=g.querySelector('.anton');s.b=g.querySelector('.serif');
+},(s,t)=>{
+  wIn(s.b,t,W.t_biz,{dy:30});slam(s.a,t,W.trust,{s0:1.8});wIn(s.top,t,W.build);
+});
+// because MARKETING isn't about being seen
+scene(W.broll[2][1],W.end,(s)=>{
+  const g=el(`<div class="grp" style="top:1270px">
+     <div class="ibi w">because</div><br>
+     ${heroHTML('Marketing')}<br>
+     <div class="sm w" style="margin-top:8px">isn't about being </div><div style="position:relative;display:inline-block"><span class="w serif" style="font-size:104px">seen</span>
+       <div id="st" class="abs" style="left:-6px;top:58px;height:10px;border-radius:5px;background:#ff2d7a"></div></div></div>`);
+  s.top=g.querySelector('.ibi');s.h=g.querySelector('.hero');s.b=g.querySelector('.sm');s.seen=g.querySelector('.serif');s.st=g.querySelector('#st');
+  s.sp=mkSplash(540,1440,10,'#fff',13);
+},(s,t)=>{
+  wIn(s.top,t,W.because);pop(s.h,t,W.marketing,{f:'drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.35))'});splash(s.sp,t,W.marketing);
+  wIn(s.b,t,W.isnt);wIn(s.seen,t,W.seen,{dy:24,s:.2});
+  const k=eo(P(t,W.seen_not,.16));vis(s.st,t>=W.seen_not);s.st.style.width=(k*(s.seen.offsetWidth+12))+'px';
+  if(t>=W.seen_not)s.seen.style.opacity=1-.45*k;
+});
+// ===================== END CARD =====================
+scene(W.end,W.dur+1,(s)=>{
+  const c=el(`<div class="full paper"><div class="full grid" id="gr"></div>
+    <div class="grp" style="top:780px"><div class="w" style="font-family:Pop;font-weight:600;font-size:60px;color:#111">it's about being</div></div>
+    <div class="grp" style="top:880px"><div class="pital" style="font-size:168px">${letters('Remembered.','R')}</div>
+      <svg id="ul" width="760" height="60" viewBox="0 0 760 60" style="margin-top:-6px"><path id="ulp" d="M10 38C160 14 380 8 750 26" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/></svg></div>
+  </div>`);
+  s.c=c;s.gr=c.querySelector('#gr');s.a=c.querySelector('.grp .w');s.R=[...c.querySelectorAll('.R')];s.ul=c.querySelector('#ulp');
+  const L=s.ul.getTotalLength();s.L=L;s.ul.style.strokeDasharray=L;
+},(s,t)=>{
+  const u=t-W.end;s.c.style.opacity=cl(u/.06);
+  s.gr.style.transform=`scale(${1.16-0.14*eo(P(u,0,2.2))})`;
+  wIn(s.a,t,W.end+.04,{dy:26});
+  s.R.forEach((e,i)=>wIn(e,t,W.remembered+i*.04,{dy:44,blur:12,d:.3}));
+  s.ul.style.strokeDashoffset=s.L*(1-eio(P(t,W.underline,.45)));
+});
+// ===================== FLASHES =====================
+const flashes=[[W.three,'#fff'],[W.card[2][0],'#fff'],[W.card2_out,'#fff'],[W.end,'#fff']];
+flashes.forEach(([t0,c])=>scene(t0-0.07,t0+0.2,(s)=>{s.f=el(`<div class="full" style="background:${c}"></div>`,FX)},(s,t)=>{
+  const u=t-t0;s.f.style.opacity=u<0?cl((u+.07)/.07):Math.pow(1-cl(u/.2),2)}));
+for(const s of S){s.build(s);s.els=[...R.children,...FX.children].filter(e=>!e._owner);s.els.forEach(e=>e._owner=s)}
+window.READY=true;
+}
+window.renderFrame=async function(t,bg){
+  const img=document.getElementById('bg');
+  if(bg){img.src=bg;await img.decode()}
+  const W=T;
+  const inCard=W.card.some(([a,b])=>t>=a&&t<b);
+  document.getElementById('vig').style.opacity=inCard?0:1;
+  for(const s of S){const on=t>=s.t0-1e-6&&t<s.t1;s.els.forEach(e=>vis(e,on));if(on)s.update(s,t)}
+  // nested display handled per-scene; re-hide splats outside their scene
+  return true;
+}
+</script></body></html>
