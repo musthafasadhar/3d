@@ -120,3 +120,11 @@ Three axes stay under 8:
 2. **4.62 s**, whip into "WHY?" (the 2 ★ hit at 3.68 s is the loudest SFX). Big without hurting?
 3. **10.1 s**, the busiest 2 s (clock counter ticks plus whips). Is each sound distinct, or is it mud?
 4. **15.6 s**, riser into "did you notice?". Does it read as early or late?
+
+## Revision 2
+- All big words are auto-fitted to stay inside the frame, even at the peak camera zoom.
+- Phones and the dashboard are smaller and sit fully inside the frame.
+- Light scenes are gone. Positive scenes (logo, end card) are deep green with a soft white glow at the bottom. The big-number gradient is now green on top, fading to white.
+- Negative moments are graded dark red / black: 2★ review, "did you notice?", waiting/reports/billing tiles, complaints, "judging your system", "weak system".
+- Zoom cuts (scale punch, motion blur, short whoosh) in the first 5 s, at 0.62, 1.28, 1.64, 2.20, 2.55, 4.80 and 5.30 s.
+- The two damaged stretches (about 16.4 s and 33.2 s) are still cut. The audio there is zero bytes in the upload, so the lost words can only come back from a fresh copy of the original file.

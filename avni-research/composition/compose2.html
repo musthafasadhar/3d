@@ -27,7 +27,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .center{left:0;width:1080px;text-align:center}
 .lt{display:inline-block;white-space:pre}
 .gt{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;background-repeat:no-repeat;padding:0 .03em;background-position:100% 0,0 0;background-size:320% 100%,100% 100%}
-.gtG{background-image:linear-gradient(104deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 56%),linear-gradient(180deg,#FFFFFF 0%,#F2FFF8 26%,#A6F7CD 58%,#3FD08F 82%,#1FA972 100%);filter:drop-shadow(0 0 18px rgba(70,240,160,.55)) drop-shadow(0 0 60px rgba(30,200,120,.35)) drop-shadow(0 14px 30px rgba(0,40,25,.35))}
+.gtG{background-image:linear-gradient(104deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 56%),linear-gradient(180deg,#0F8F63 0%,#1FB67C 34%,#5FE3A8 66%,#EFFFF7 100%);filter:drop-shadow(0 0 18px rgba(70,240,160,.55)) drop-shadow(0 0 60px rgba(30,200,120,.35)) drop-shadow(0 14px 30px rgba(0,40,25,.35))}
 .gtO{background-image:linear-gradient(104deg,rgba(255,255,255,0) 44%,rgba(255,250,240,.95) 50%,rgba(255,255,255,0) 56%),linear-gradient(180deg,#FFF6DC 0%,#FFD889 26%,#FFB447 54%,#FF8C26 80%,#FF6A17 100%);filter:brightness(1.1) drop-shadow(0 0 14px rgba(255,165,60,.85)) drop-shadow(0 0 70px rgba(255,120,30,.5))}
 .gtD{background-image:linear-gradient(104deg,rgba(255,255,255,0) 44%,rgba(225,255,240,.9) 50%,rgba(255,255,255,0) 56%),linear-gradient(180deg,#23A57B 0%,#168567 38%,#0F5A47 72%,#0A3A2E 100%);filter:drop-shadow(0 22px 34px rgba(19,60,49,.22))}
 .card{position:absolute;border-radius:34px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.92)}
@@ -52,7 +52,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.3) 100%)}
 #bug{position:absolute;left:56px;top:140px;opacity:0}
 #bug img{height:50px;filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,.4))}
-.label{font-family:'JetBrains Mono';font-weight:700;font-size:22px;letter-spacing:.12em;color:rgba(19,60,49,.55)}
+.label{font-family:'JetBrains Mono';font-weight:700;font-size:22px;letter-spacing:.12em;color:rgba(255,255,255,.5)}
+.negbg{background:radial-gradient(ellipse 85% 60% at 50% 36%,#4A1010 0%,#240A0A 48%,#080404 100%)}
+.grnbg{background:radial-gradient(ellipse 95% 38% at 50% 104%,rgba(255,255,255,.96) 0%,rgba(214,247,230,.6) 26%,rgba(22,133,103,0) 66%),linear-gradient(180deg,#0B4D3B 0%,#12775A 48%,#1E9C74 100%)}
 .rule{position:absolute;height:9px;border-radius:9px;background:#5FF2A6;box-shadow:0 0 18px rgba(95,242,166,.8);transform-origin:0 50%}
 </style></head>
 <body>
@@ -67,15 +69,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <img class="v" id="bg" src="frames/00001.jpg">
   <div id="behind">
     <div id="aDoctor" class="abs anton glowW center" style="top:340px;font-size:300px">DOCTOR</div>
-    <div id="a100" class="abs inter center" style="top:250px;font-size:350px;letter-spacing:-.07em"><span class="gt gtG">100%</span></div>
-    <div id="cWhy" class="abs anton glowR center" style="top:250px;font-size:400px">WHY?</div>
+    <div id="a100" class="abs inter center" style="top:350px;font-size:350px;letter-spacing:-.07em"><span class="gt gtG">100%</span></div>
+    <div id="cWhy" class="abs anton glowR center" style="top:320px;font-size:400px">WHY?</div>
     <div id="eGood" class="abs anton glowG center" style="top:350px;font-size:330px">GOOD.</div>
     <div id="fComp" class="abs anton glowR center" style="top:370px;font-size:205px">COMPLAINTS</div>
-    <div id="fZero" class="abs inter center" style="top:300px;font-size:440px"><span class="gt gtG">0</span></div>
-    <div id="hSys" class="abs anton glowG center" style="top:300px;font-size:300px">SYSTEM.</div>
+    <div id="fZero" class="abs inter center" style="top:380px;font-size:440px"><span class="gt gtG">0</span></div>
+    <div id="hSys" class="abs anton glowG center" style="top:360px;font-size:300px">SYSTEM.</div>
     <div id="iRep" class="abs center" style="top:330px;height:170px"></div>
-    <div id="lOne" class="abs anton glowW center" style="top:270px;font-size:215px;line-height:.9">ONE<br>PLATFORM.</div>
-    <div id="mAvni" class="abs anton glowG center" style="top:300px;font-size:330px">AVNI</div>
+    <div id="lOne" class="abs anton glowW center" style="top:340px;font-size:215px;line-height:.9">ONE<br>PLATFORM.</div>
+    <div id="mAvni" class="abs anton glowG center" style="top:350px;font-size:330px">AVNI</div>
   </div>
   <img class="v" id="fg" src="frames/00001.jpg">
   <div id="camShade"></div>
@@ -127,16 +129,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  <div id="mHint" class="abs serif softW center" style="top:1215px;font-size:72px">comment</div>
 
  <!-- ============ B: REVIEW CARD SCENE ============ -->
- <div id="bScene" class="full hide" style="background:radial-gradient(ellipse 90% 60% at 50% 40%,#FFFFFF 0%,#F5FFFB 50%,#DDF1E6 100%);perspective:1600px">
-   <div id="bWhy" class="abs serif center" style="top:250px;font-size:92px;color:var(--em)">so why is the patient giving you a</div>
-   <div id="bBig" class="abs inter center" style="top:430px;font-size:330px;color:var(--deep)"><span id="b2">2</span><span style="font-size:250px;color:#F5B83D;position:relative;top:-20px;margin-left:8px">★</span></div>
+ <div id="bScene" class="full hide negbg" style="perspective:1600px">
+   <div id="bWhy" class="abs serif center" style="top:250px;font-size:92px;color:#FFC9B8">so why is the patient giving you a</div>
+   <div id="bBig" class="abs inter center" style="top:430px;font-size:330px;color:#fff;text-shadow:0 0 40px rgba(255,70,50,.55)"><span id="b2">2</span><span style="font-size:250px;color:#F5B83D;position:relative;top:-20px;margin-left:8px">★</span></div>
    <div id="bCard" class="abs" style="left:110px;top:880px;width:860px;border-radius:44px;background:#fff;box-shadow:0 40px 90px rgba(19,60,49,.22);padding:44px 48px;font-family:'Inter Tight'">
      <div style="display:flex;align-items:center;gap:22px"><div class="av" style="width:86px;height:86px;font-size:34px;background:#7C5CFF">RK</div>
        <div><div style="font-weight:800;font-size:38px;color:#1d2a25">Patient review</div><div style="font-weight:600;font-size:26px;color:#7a8a83">2 days ago · Hospital visit</div></div></div>
      <div id="bStars" style="display:flex;gap:12px;margin-top:30px"></div>
      <div style="font-weight:600;font-size:36px;line-height:1.35;color:#2b3833;margin-top:24px">“The doctor was good, but…”</div>
    </div>
-   <div id="bRev" class="abs inter center" style="top:1460px;font-size:150px;color:var(--deep)">review?</div>
+   <div id="bRev" class="abs inter center" style="top:1460px;font-size:150px;color:#fff;text-shadow:0 0 30px rgba(255,70,50,.7)">review?</div>
    <div class="abs label center" style="top:1760px">ILLUSTRATIVE</div>
  </div>
 
@@ -146,7 +148,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
    <div class="full" style="background:linear-gradient(180deg,rgba(11,42,34,.55),rgba(11,42,34,.82))"></div>
    <div id="dOpen" class="abs serif softW center" style="top:150px;font-size:82px">open your hospital’s</div>
    <div id="dRev" class="abs anton glowW center" style="top:250px;font-size:170px">REVIEWS</div>
-   <div class="phone" id="dPhone" style="left:260px;top:520px"><div class="notch"></div><div class="scr"><div id="dList" class="abs" style="left:0;top:0;width:524px"></div></div></div>
+   <div class="phone" id="dPhone" style="left:260px;top:500px"><div class="notch"></div><div class="scr"><div id="dList" class="abs" style="left:0;top:0;width:524px"></div></div></div>
    <div id="dRead" class="abs anton glowG center" style="top:1700px;font-size:150px">READ THEM.</div>
  </div>
 
@@ -180,14 +182,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  </div>
 
  <!-- ============ T1: NOTICE (cover cut 1) ============ -->
- <div id="t1Scene" class="full hide" style="background:radial-gradient(ellipse 90% 60% at 50% 45%,#FFFFFF 0%,#F5FFFB 55%,#DDF1E6 100%)">
-   <div id="t1Did" class="abs serif center" style="top:760px;font-size:110px;color:var(--em)">did you</div>
-   <div id="t1Not" class="abs inter center" style="top:880px;font-size:250px;color:var(--deep)">notice?</div>
+ <div id="t1Scene" class="full hide negbg">
+   <div id="t1Did" class="abs serif center" style="top:760px;font-size:110px;color:#FFC9B8">did you</div>
+   <div id="t1Not" class="abs inter center" style="top:880px;font-size:250px;color:#fff;text-shadow:0 0 40px rgba(255,70,50,.6)">notice?</div>
  </div>
 
  <!-- ============ G: THREE TILES ============ -->
- <div id="gScene" class="full hide" style="background:radial-gradient(ellipse 90% 60% at 50% 40%,#FFFFFF 0%,#F5FFFB 50%,#DDF1E6 100%);perspective:1700px">
-   <div id="gIt" class="abs serif center" style="top:200px;font-size:88px;color:var(--em)">it’s all about</div>
+ <div id="gScene" class="full hide negbg" style="perspective:1700px">
+   <div id="gIt" class="abs serif center" style="top:200px;font-size:88px;color:#FFC9B8">it’s all about</div>
    <div id="gBoard" class="full"></div>
    <div class="abs label center" style="top:1790px">WHAT PATIENTS ACTUALLY WRITE ABOUT</div>
  </div>
@@ -203,8 +205,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  <div id="l2Scene" class="full hide" style="background:radial-gradient(ellipse 90% 70% at 50% 40%,#1C5A48 0%,#133C31 55%,#0B2A22 100%);perspective:1800px">
    <div id="l2Smooth" class="abs serif center" style="top:190px;font-size:86px;color:#BFF5DA">running smooth, from</div>
    <div id="l2One" class="abs anton glowG center" style="top:290px;font-size:170px">ONE PLATFORM</div>
-   <div id="l2Dash" class="abs" style="left:40px;top:640px;width:1000px;height:625px;border-radius:28px;overflow:hidden;box-shadow:0 50px 110px rgba(0,0,0,.5),0 0 0 5px rgba(255,255,255,.9);background:#fff"><img src="ui/d_admin.png" style="width:100%;display:block"></div>
-   <div class="phone" id="l2Phone" style="left:610px;top:980px;width:380px;height:780px;border-radius:60px;padding:13px"><div class="notch" style="width:96px;height:26px;margin-left:-48px;top:24px"></div><div class="scr" style="border-radius:48px"><img src="ui/m_patient_home.png" style="width:354px;position:absolute;left:0;top:0"></div></div>
+   <div id="l2Dash" class="abs" style="left:90px;top:610px;width:900px;height:563px;border-radius:28px;overflow:hidden;box-shadow:0 50px 110px rgba(0,0,0,.5),0 0 0 5px rgba(255,255,255,.9);background:#fff"><img src="ui/d_admin.png" style="width:100%;display:block"></div>
+   <div class="phone" id="l2Phone" style="left:600px;top:880px;width:340px;height:700px;border-radius:60px;padding:13px"><div class="notch" style="width:96px;height:26px;margin-left:-48px;top:24px"></div><div class="scr" style="border-radius:48px"><img src="ui/m_patient_home.png" style="width:314px;position:absolute;left:0;top:0"></div></div>
    <div id="l2c0" class="chip" style="font-size:34px;padding:14px 24px 14px 18px"><span class="ic" style="background:#F5B83D;width:38px;height:38px;font-size:22px">⏱</span>Appointments</div>
    <div id="l2c1" class="chip" style="font-size:34px;padding:14px 24px 14px 18px"><span class="ic" style="background:#3E8BFF;width:38px;height:38px;font-size:22px">▤</span>Reports</div>
    <div id="l2c2" class="chip" style="font-size:34px;padding:14px 24px 14px 18px"><span class="ic" style="background:#FF6A3D;width:38px;height:38px;font-size:22px">₹</span>Billing</div>
@@ -213,22 +215,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  </div>
 
  <!-- ============ L3: LOGO ============ -->
- <div id="l3Scene" class="full hide" style="background:radial-gradient(ellipse 80% 55% at 50% 44%,#FFFFFF 0%,#F5FFFB 50%,#DCF1E5 100%)">
-   <div id="l3Ring1" class="abs" style="left:540px;top:800px;width:10px;height:10px;border-radius:50%;border:3px solid rgba(22,133,103,.35)"></div>
-   <div id="l3Ring2" class="abs" style="left:540px;top:800px;width:10px;height:10px;border-radius:50%;border:2px solid rgba(22,133,103,.22)"></div>
-   <div id="l3Build" class="abs serif center" style="top:470px;font-size:80px;color:var(--em)">that’s what we’re building</div>
-   <div id="l3LogoW" class="abs" style="left:120px;top:640px;width:840px;height:342px"><img id="l3Logo" src="brand/avni-logo.svg" style="width:840px"></div>
-   <div id="l3Tag" class="abs serif center" style="top:1030px;font-size:68px;color:var(--deep)">Little care goes a long way.</div>
-   <div id="l3Rule" class="rule" style="left:390px;top:1150px;width:300px;background:#32D58B"></div>
+ <div id="l3Scene" class="full hide grnbg">
+   <div id="l3Ring1" class="abs" style="left:540px;top:800px;width:10px;height:10px;border-radius:50%;border:3px solid rgba(255,255,255,.4)"></div>
+   <div id="l3Ring2" class="abs" style="left:540px;top:800px;width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.25)"></div>
+   <div id="l3Build" class="abs serif center" style="top:470px;font-size:80px;color:#D4F7E6">that’s what we’re building</div>
+   <div id="l3LogoW" class="abs" style="left:120px;top:640px;width:840px;height:342px"><img id="l3Logo" src="brand/avni-logo.svg" style="width:840px;filter:brightness(0) invert(1) drop-shadow(0 10px 30px rgba(0,40,25,.35))"></div>
+   <div id="l3Tag" class="abs serif center" style="top:1030px;font-size:68px;color:#fff">Little care goes a long way.</div>
+   <div id="l3Rule" class="rule" style="left:390px;top:1150px;width:300px;background:#fff"></div>
  </div>
 
  <!-- ============ N: END CARD ============ -->
- <div id="nScene" class="full hide" style="background:radial-gradient(ellipse 80% 55% at 50% 42%,#FFFFFF 0%,#F5FFFB 55%,#DCF1E5 100%)">
-   <img id="nLogo" src="brand/avni-logo.svg" class="abs" style="left:220px;top:520px;width:640px">
-   <div id="nTag" class="abs serif center" style="top:830px;font-size:66px;color:var(--deep)">Little care goes a long way.</div>
-   <div id="nBtn" class="abs" style="left:215px;top:980px;width:650px;height:124px;border-radius:999px;background:var(--deep);color:#fff;font-family:'Inter Tight';font-weight:800;font-size:46px;display:flex;align-items:center;justify-content:center;gap:16px">Comment “AVNI” <span style="font-size:44px">↓</span></div>
-   <div id="nUrl" class="abs center mono" style="top:1160px;font-size:32px;color:var(--em)">avni-health-erp.vercel.app</div>
-   <div id="nBy" class="abs center" style="top:1240px;font-family:'Inter Tight';font-weight:600;font-size:24px;letter-spacing:.22em;color:#6C8478">HOSPITAL ERP · DEVELOPED BY MILLA</div>
+ <div id="nScene" class="full hide grnbg">
+   <img id="nLogo" src="brand/avni-logo.svg" class="abs" style="left:220px;top:520px;width:640px;filter:brightness(0) invert(1) drop-shadow(0 10px 30px rgba(0,40,25,.35))">
+   <div id="nTag" class="abs serif center" style="top:830px;font-size:66px;color:#fff">Little care goes a long way.</div>
+   <div id="nBtn" class="abs" style="left:215px;top:980px;width:650px;height:124px;border-radius:999px;background:#fff;color:#0B4D3B;box-shadow:0 20px 50px rgba(0,40,25,.35);font-family:'Inter Tight';font-weight:800;font-size:46px;display:flex;align-items:center;justify-content:center;gap:16px">Comment “AVNI” <span style="font-size:44px">↓</span></div>
+   <div id="nUrl" class="abs center mono" style="top:1160px;font-size:32px;color:#D4F7E6">avni-health-erp.vercel.app</div>
+   <div id="nBy" class="abs center" style="top:1240px;font-family:'Inter Tight';font-weight:600;font-size:24px;letter-spacing:.22em;color:rgba(255,255,255,.7)">HOSPITAL ERP · DEVELOPED BY MILLA</div>
  </div>
 
  <div id="bug"><img src="brand/avni-logo.svg"></div>
@@ -259,7 +261,7 @@ function textIO(el,t,tin,tout,o={}){
   const dIn=o.dIn||.3, dOut=o.dOut||.2;
   if(t<tin-0.001||t>tout+dOut){el.style.display='none';return 0;} el.style.display='';
   const pi=P(t,tin,dIn,E[o.eIn||'outExpo']), po=P(t,tout,dOut,E.in3);
-  const s=lerp(o.s0??1.3,1,pi)*lerp(1,o.s1??1.1,po);
+  const s=lerp(Math.min(o.s0??1.3,1.12),1,pi)*lerp(1,Math.min(o.s1??1.1,1.06),po);
   const y=lerp(o.y0??30,0,pi)+lerp(0,o.y1??-40,po);
   const bl=lerp(o.b0??20,0,pi)+lerp(0,o.b1??16,po);
   el.style.opacity=Math.min(pi*1.4,1)*(1-po);
@@ -270,14 +272,25 @@ function textIO(el,t,tin,tout,o={}){
 function lettersIn(spans,t,t0,o={}){
   const st=o.stagger??0.035, d=o.d??0.3;
   spans.forEach((s,i)=>{ const p=P(t,t0+i*st,d,E[o.e||'outExpo']);
-    s.style.opacity=clamp(p*1.6); s.style.transform=`translateY(${lerp(o.y0??60,0,p)}px) scale(${lerp(o.s0??1.5,1,p)})`;
+    s.style.opacity=clamp(p*1.6); s.style.transform=`translateY(${lerp(o.y0??60,0,p)}px) scale(${lerp(Math.min(o.s0??1.5,1.2),1,p)})`;
     s.style.filter=p<.98?`blur(${lerp(o.b0??14,0,p)}px)`:'none'; });
 }
 // big word: letters build from blur, then exit blur-up
 function bigWord(id,L,t,tin,tout,o={}){
   if(!win(t,tin-0.01,tout+0.22)){ show(id,0); return; } show(id,1);
   lettersIn(L,t,tin,o); const po=P(t,tout,.2,E.in3);
-  css(id,{opacity:1-po,transform:`scale(${1+po*(o.sOut??.2)}) translateY(${-po*30}px)`,filter:po>0.02?`blur(${po*18}px)`:'none'});
+  css(id,{opacity:1-po,transform:`scale(${1+po*Math.min(o.sOut??.1,.08)}) translateY(${-po*30}px)`,filter:po>0.02?`blur(${po*18}px)`:'none'});
+}
+const FITC=[['aDoctor',0.4,1.2],['a100',0.94,2.9],['cWhy',4.7,5.9],['eGood',9.62,10.3],['fComp',17.1,18.8],['fZero',19.5,20.95],['hSys',26.62,28.4],['lOne',38.3,39.65],['mAvni',46.97,49.2]];
+const FITF=['aTreat','e3Big','e5Big','iRepW','iWeak','kAll','dRev','dRead','l2One','jBreaks','hJudge','fAbout','e5Q','eDoc','fMany','aGive','aAsa','cDo','iGood','iBut','lFrom','mIf','mHint','kInt','gIt','e2Hrs','e3No','l3Build','l3Tag','nTag','l2Smooth','fWord','hMed','iQuiet','nUrl','nBy'];
+let FIT=null;
+function initFit(){ FIT=[];
+  const add=(id,sf)=>{ const el=$(id), base=parseFloat(getComputedStyle(el).fontSize); const c=el.cloneNode(true); c.removeAttribute('id');
+    c.style.position='absolute'; c.style.left='-6000px'; c.style.top='0'; c.style.width='max-content'; c.style.whiteSpace='nowrap'; c.style.transform='none'; c.style.filter='none'; c.style.opacity='1'; c.style.display='block';
+    $('stage').appendChild(c); const w0=c.offsetWidth; c.remove(); FIT.push({el,base,size:Math.min(base,base*940/(w0*sf))}); };
+  FITC.forEach(([id,a,b])=>{ let m=1; for(let t=a;t<=b;t+=0.05) m=Math.max(m,camScale(t)); add(id,m*1.04); });
+  FITF.forEach(id=>add(id,1.02));
+  FIT.forEach(f=>{ f.el.style.fontSize=f.size.toFixed(1)+'px'; });
 }
 const pad=(n,k)=>String(n).padStart(k,'0');
 function seq(name,t,t0,max){ let i=Math.floor((t-t0)*30)+1; i=Math.max(1,Math.min(max,i)); return `br/${name}/${pad(i,4)}.jpg`; }
@@ -296,7 +309,7 @@ const L_doctor=split('aDoctor'), L_treat=split('aTreat'), L_why=split('cWhy'), L
 // presenter good-stars
 (()=>{ const h=$('eStars'); h.classList.add('flexc'); h.style.gap='14px'; for(let i=0;i<5;i++){ const d=document.createElement('div'); d.id='es'+i; d.innerHTML=starSVG('#F5B83D',92); d.style.filter='drop-shadow(0 0 14px rgba(245,184,61,.8))'; h.appendChild(d);} })();
 // reputation stars behind head
-(()=>{ const h=$('iRep'); h.classList.add('flexc'); h.style.gap='18px'; for(let i=0;i<5;i++){ const d=document.createElement('div'); d.id='ir'+i; d.innerHTML=starSVG('#F5B83D',160); d.style.filter='drop-shadow(0 0 22px rgba(245,184,61,.85))'; h.appendChild(d);} })();
+(()=>{ const h=$('iRep'); h.classList.add('flexc'); h.style.gap='18px'; for(let i=0;i<5;i++){ const d=document.createElement('div'); d.id='ir'+i; d.innerHTML=starSVG('#F5B83D',120); d.style.filter='drop-shadow(0 0 22px rgba(245,184,61,.85))'; h.appendChild(d);} })();
 // break stars
 (()=>{ const h=$('jStars'); h.classList.add('flexc'); h.style.gap='16px'; for(let i=0;i<5;i++){ const d=document.createElement('div'); d.id='js'+i; d.innerHTML=starSVG('#F5B83D',150); h.appendChild(d);} })();
 // phone review list
@@ -319,9 +332,9 @@ const TILES=[['01','WAITING','feet',20.98,'#F5B83D'],['02','REPORTS','lab',22.46
    <div style="flex:1;padding:44px 38px;display:flex;flex-direction:column;justify-content:center"><div style="font-family:'JetBrains Mono';font-weight:700;font-size:30px;color:${col};letter-spacing:.1em">${n}</div>
    <div style="font-family:'Anton';font-size:112px;line-height:.95;color:#133C31;margin-top:8px">${w}</div><div style="width:90px;height:10px;border-radius:9px;background:${col};margin-top:18px"></div></div>`;
   b.appendChild(d); }); })();
-const KC=[[160,620],[640,560],[110,1010],[520,1080]]; // chip positions (x,y)
+const KC=[[150,620],[600,560],[110,1010],[440,1090]]; // chip positions (x,y)
 const KT=[33.97,35.29,35.87,36.47];
-const L2C=[[60,560],[700,600],[40,1330],[560,1820-120]];
+const L2C=[[70,520],[660,540],[70,1290],[420,1700]];
 
 function leak(t,t0,dur,s=1){ const p=clamp((t-t0)/dur); if(p<=0||p>=1) return 0; return Math.sin(p*Math.PI)*s; }
 const pending=[];
@@ -333,7 +346,19 @@ const CAM=[[0,2.90],[4.62,5.95],[8.95,10.34],[13.10,14.30],[16.70,20.95],[23.50,
 const FG=[[0,2.9],[4.62,5.95],[8.95,10.34],[16.7,18.75],[23.5,31.95],[38.3,39.6],[44.3,49.21]];
 const WHIPS=[[2.90,1],[4.62,-1],[5.95,1],[8.95,-1],[10.34,1],[11.20,-1],[11.86,1],[13.10,-1],[14.30,1],[16.70,-1],[20.95,1],[23.50,-1],[32.75,1],[39.60,-1],[44.30,1]];
 
+const CAMTRACK=t=>track(t,[[0,1.55],[0.5,1.22,'outExpo'],[0.94,1.24,'lin'],[1.0,1.34,'outExpo'],[2.9,1.4,'lin'],
+     [4.62,1.42],[4.75,1.28,'outExpo'],[5.95,1.33,'lin'],
+     [8.95,1.3],[9.1,1.16,'outExpo'],[10.34,1.2,'lin'],
+     [13.1,1.36],[13.25,1.22,'outExpo'],[14.3,1.25,'lin'],
+     [16.7,1.4],[16.85,1.18,'outExpo'],[18.7,1.22,'lin'],[18.78,1.34,'outExpo'],[20.95,1.4,'lin'],
+     [23.5,1.3],[23.65,1.12,'outExpo'],[25.0,1.15,'lin'],[25.08,1.27,'outExpo'],[26.6,1.31,'lin'],[26.7,1.4,'outExpo'],[28.4,1.34,'lin'],[28.45,1.15,'outExpo'],[30.5,1.2,'lin'],[30.56,1.32,'outExpo'],[31.95,1.48,'lin'],
+     [32.75,1.35],[32.9,1.12,'outExpo'],[38.25,1.2,'lin'],[38.35,1.32,'outExpo'],[39.6,1.38,'lin'],
+     [44.3,1.38],[44.45,1.16,'outExpo'],[46.9,1.22,'lin'],[46.97,1.3,'outExpo'],[49.21,1.36,'lin']]);
+const ZC=[0.62,1.28,1.64,2.20,2.55,4.80,5.30];
+function zcPulse(t){ let k=0; for(const z of ZC){ const d=t-z; if(d>=0&&d<0.32) k=Math.max(k,1-E.out3(d/0.32)); } return k; }
+function camScale(t){ return CAMTRACK(t)*(1+0.15*zcPulse(t)); }
 async function renderFrame(t){
+  if(!FIT) initFit();
   pending.length=0;
   const ts=srcT(t);
   const camOn=CAM.some(([a,b])=>win(t,a,b));
@@ -346,26 +371,22 @@ async function renderFrame(t){
     if(m!==lastMask){ const im=new Image(); im.src=m; pending.push(im.decode().catch(()=>{})); lastMask=m; $('fg').style.maskImage=`url(${m})`; $('fg').style.webkitMaskImage=`url(${m})`; } }
 
   // ---- camera: punch-ins per segment, slow push between ----
-  const camS=track(t,[[0,1.55],[0.5,1.22,'outExpo'],[0.94,1.24,'lin'],[1.0,1.34,'outExpo'],[2.9,1.4,'lin'],
-     [4.62,1.42],[4.75,1.28,'outExpo'],[5.95,1.33,'lin'],
-     [8.95,1.3],[9.1,1.16,'outExpo'],[10.34,1.2,'lin'],
-     [13.1,1.36],[13.25,1.22,'outExpo'],[14.3,1.25,'lin'],
-     [16.7,1.4],[16.85,1.18,'outExpo'],[18.7,1.22,'lin'],[18.78,1.34,'outExpo'],[20.95,1.4,'lin'],
-     [23.5,1.3],[23.65,1.12,'outExpo'],[25.0,1.15,'lin'],[25.08,1.27,'outExpo'],[26.6,1.31,'lin'],[26.7,1.4,'outExpo'],[28.4,1.34,'lin'],[28.45,1.15,'outExpo'],[30.5,1.2,'lin'],[30.56,1.32,'outExpo'],[31.95,1.48,'lin'],
-     [32.75,1.35],[32.9,1.12,'outExpo'],[38.25,1.2,'lin'],[38.35,1.32,'outExpo'],[39.6,1.38,'lin'],
-     [44.3,1.38],[44.45,1.16,'outExpo'],[46.9,1.22,'lin'],[46.97,1.3,'outExpo'],[49.21,1.36,'lin']]);
+  const camS=camScale(t);
   const camY=track(t,[[0,60],[2.9,40],[4.62,40],[8.95,0],[16.7,10],[23.5,0],[32.75,30],[38.3,20],[44.3,0]]);
   let wx=0,wb=0;
   for(const [tc,dir] of WHIPS){ const d=t-tc; if(Math.abs(d)<0.13){ const k=d<0?E.in3(clamp((d+0.13)/0.13)):1-E.out3(clamp(d/0.13)); wx=dir*(d<0?1:-1)*k*280; wb=k*42; } }
   $('cam').style.transform=`translate(${wx}px,${camY}px) scale(${camS})`;
   $('mbg').setAttribute('stdDeviation',`${wb.toFixed(1)} 0`);
-  const camF=[]; if(wb>1) camF.push('url(#mb)');
+  const camF=[]; if(wb>1) camF.push('url(#mb)'); const zb=zcPulse(t); if(zb>0.05) camF.push(`blur(${(zb*6).toFixed(1)}px)`);
   // B&W on "weak system quietly"
-  const bw=win(t,30.5,31.95)?P(t,30.5,.25):0; if(bw>0.01) camF.push(`grayscale(${bw}) contrast(${1+bw*.18})`);
+  const bw=win(t,30.5,31.95)?P(t,30.5,.25):0; if(bw>0.01) camF.push(`grayscale(${bw*.85}) contrast(${1+bw*.18})`);
   $('cam').style.filter=camF.join(' ')||'none';
   // presenter darkening for chips/network legibility
   const dk=Math.max(win(t,13.1,14.3)?P(t,13.15,.3)*.45:0, win(t,32.75,38.3)?track(t,[[32.75,0],[33.9,0],[34.2,.42],[38.0,.5],[38.3,0]]):0, win(t,44.3,49.21)?P(t,46.9,.3)*.25:0);
-  $('camShade').style.background=`rgba(6,26,20,${dk})`;
+  const NEG=[[4.62,5.95,.55],[13.1,14.3,1],[16.7,20.95,1],[23.5,28.4,.9],[30.5,31.95,1]];
+  let ng=0; for(const [a,b,k] of NEG){ if(t>=a-0.1&&t<=b+0.1) ng=Math.max(ng,k*clamp((t-a+0.1)/0.2)*clamp((b+0.1-t)/0.2)); }
+  $('camShade').style.background=ng>0.01?`radial-gradient(ellipse 85% 65% at 50% 42%,rgba(130,10,10,${(.4*ng).toFixed(3)}) 0%,rgba(18,0,0,${(.72*ng).toFixed(3)}) 100%)`:`rgba(6,26,20,${dk})`;
+  if(ng>0.01) camF.push(`saturate(${1-.5*ng}) contrast(${1+.12*ng}) brightness(${1-.12*ng})`); $('cam').style.filter=camF.join(' ')||'none';
 
   // ================= A: HOOK 0–2.9 =================
   textIO('aAsa',t,0.04,0.92,{s0:1.2,b0:12,dIn:.22,dOut:.14});
@@ -374,7 +395,7 @@ async function renderFrame(t){
     const p=P(t,0.94,.35,E.outExpo), po=P(t,2.72,.18,E.in3);
     const n=Math.round(lerp(0,100,E.out3(clamp((t-0.94)/0.5))));
     $('a100').firstElementChild.textContent=n+'%';
-    css('a100',{opacity:clamp(p*1.4)*(1-po),transform:`scale(${lerp(1.6,1,p)*(1+po*.25)}) translateY(${lerp(40,0,p)}px)`,filter:(p<.97||po>0)?`blur(${(1-p)*24+po*20}px)`:'none'});
+    css('a100',{opacity:clamp(p*1.4)*(1-po),transform:`scale(${lerp(1.2,1,p)*(1+po*.06)}) translateY(${lerp(40,0,p)}px)`,filter:(p<.97||po>0)?`blur(${(1-p)*24+po*20}px)`:'none'});
   } else show('a100',0);
   textIO('aGive',t,0.96,1.6,{s0:1.15,b0:10,dIn:.22,dOut:.12});
   bigWord('aTreat',L_treat,t,1.64,2.74,{stagger:.03,d:.3,y0:80,s0:1.3,b0:16});
@@ -408,7 +429,7 @@ async function renderFrame(t){
     const scroll=track(t,[[6.6,0],[7.9,-470,'io3'],[8.1,-470],[8.95,-520,'lin']]);
     $('dList').style.transform=`translateY(${scroll}px)`;
     const zoom=P(t,8.05,.6,E.out4);
-    css('dPhone',{transform:`translateY(${lerp(900,0,pp)}px) rotateX(${lerp(40,8,pp)-zoom*8}deg) rotateY(${lerp(-25,-8,pp)+zoom*8}deg) rotateZ(${lerp(8,2,pp)-zoom*2}deg) scale(${1+zoom*.22})`});
+    css('dPhone',{transform:`translateY(${lerp(900,0,pp)}px) rotateX(${lerp(40,6,pp)-zoom*6}deg) rotateY(${lerp(-25,-6,pp)+zoom*6}deg) rotateZ(${lerp(8,1.5,pp)-zoom*1.5}deg) scale(${.86+zoom*.05})`});
     // highlight 2nd review on "read"
     for(let i=0;i<5;i++){ const r=$('rv'+i); const hi=(i===1)?P(t,8.08,.3):0; r.style.boxShadow=hi>0?`0 0 0 ${hi*5}px #FF6A3D, 0 10px 30px rgba(255,106,61,${hi*.35})`:''; r.style.opacity= t>8.08&&i!==1? lerp(1,.45,P(t,8.08,.3)) : 1; }
     if(win(t,8.1,8.96)){ show('dRead',1); lettersIn(L_read,t,8.12,{stagger:.03,d:.28,y0:60,s0:1.4,b0:14}); } else show('dRead',0);
@@ -468,7 +489,7 @@ async function renderFrame(t){
   bigWord('fComp',L_comp,t,17.1,18.7,{stagger:.03,d:.28,y0:60,s0:1.4,b0:16});
   textIO('fAbout',t,18.78,20.85,{s0:1.12,b0:10,dIn:.25,dOut:.14});
   if(win(t,19.5,20.95)){ show('fZero',1); const p=P(t,19.55,.4,E.outBack), po=P(t,20.8,.15,E.in3);
-    css('fZero',{opacity:clamp(p*2)*(1-po),transform:`scale(${lerp(2.2,1,p)})`,filter:p<.9?`blur(${(1-p)*22}px)`:'none'}); } else show('fZero',0);
+    css('fZero',{opacity:clamp(p*2)*(1-po),transform:`scale(${lerp(1.3,1,p)})`,filter:p<.9?`blur(${(1-p)*22}px)`:'none'}); } else show('fZero',0);
   textIO('fWord',t,19.62,20.85,{s0:1.2,b0:14,dIn:.25,dOut:.14});
 
   // ================= G: tiles 20.95–23.5 =================
@@ -487,7 +508,7 @@ async function renderFrame(t){
   bigWord('hSys',L_sys,t,26.62,28.3,{stagger:.05,d:.32,y0:-60,s0:1.7,b0:20,sOut:.3});
   if(win(t,27.6,28.38)){ show('hMed',1); const p=P(t,27.62,.25,E.outExpo), po=P(t,28.24,.14,E.in3);
     css('hMed',{opacity:clamp(p*1.5)*(1-po),transform:`translateY(${lerp(30,0,p)}px)`,filter:p<.95?`blur(${(1-p)*12}px)`:'none'});
-    $('hStrike').style.width=(P(t,27.95,.22,E.out3)*370)+'px'; } else show('hMed',0);
+    $('hStrike').style.width=(P(t,27.95,.22,E.out3)*($('hMedW').offsetWidth+16))+'px'; } else show('hMed',0);
 
   // ================= I: reputation → weak system =================
   if(win(t,28.45,30.5)){ show('iRep',1); for(let i=0;i<5;i++){ const p=P(t,28.6+i*.1,.3,E.outBack); css('ir'+i,{opacity:clamp(p*2),transform:`scale(${lerp(.2,1,p)}) translateY(${lerp(80,0,p)}px)`}); }
@@ -530,7 +551,7 @@ async function renderFrame(t){
 
   // ================= L1: ONE PLATFORM behind head 38.3–39.6 =================
   if(win(t,38.3,39.62)){ show('lOne',1); const p=P(t,38.38,.4,E.outExpo), po=P(t,39.45,.15,E.in3);
-    css('lOne',{opacity:clamp(p*1.4)*(1-po),transform:`scale(${lerp(1.5,1,p)*(1+po*.2)}) translateY(${lerp(-60,0,p)}px)`,filter:(p<.97||po>0)?`blur(${(1-p)*22+po*16}px)`:'none'}); } else show('lOne',0);
+    css('lOne',{opacity:clamp(p*1.4)*(1-po),transform:`scale(${lerp(1.2,1,p)*(1+po*.06)}) translateY(${lerp(-60,0,p)}px)`,filter:(p<.97||po>0)?`blur(${(1-p)*22+po*16}px)`:'none'}); } else show('lOne',0);
   textIO('lFrom',t,38.32,39.5,{s0:1.12,b0:10,dIn:.25,dOut:.12});
 
   // ================= L2: platform UI 39.6–42.55 =================
@@ -540,7 +561,7 @@ async function renderFrame(t){
     lettersIn(L_l2,t,39.8,{stagger:.03,d:.3,y0:50,s0:1.3,b0:14}); $('l2One').style.opacity=1-P(t,42.4,.14,E.in3);
     const d=P(t,39.65,.8,E.out4), drift=(t-39.6)/3;
     css('l2Dash',{transform:`translateY(${lerp(500,0,d)}px) rotateX(${lerp(40,14,d)-drift*4}deg) rotateY(${lerp(-18,-8,d)+drift*6}deg) rotateZ(${lerp(6,2,d)}deg) scale(${.92+drift*.04})`});
-    const ph=P(t,40.1,.6,E.outBack); css('l2Phone',{transform:`translateY(${lerp(700,0,ph)-drift*30}px) rotateZ(${lerp(14,5,ph)}deg)`});
+    const ph=P(t,40.1,.6,E.outBack); css('l2Phone',{transform:`translateY(${lerp(700,0,ph)-drift*20}px) rotateZ(${lerp(12,4,ph)}deg)`});
     [0,1,2,3].forEach(i=>{ const id='l2c'+i, t0=40.07+i*.28; if(t<t0){show(id,0);return;} show(id,1);
       const p=P(t,t0,.4,E.outBack); const [x,y]=L2C[i]; css(id,{opacity:clamp(p*2),transform:`translate(${x}px,${y+lerp(60,0,p)-drift*20}px) scale(${lerp(.5,1,p)}) rotate(${[-3,3,2,-2][i]}deg)`}); });
   } else show('l2Scene',0);
@@ -596,7 +617,7 @@ async function renderFrame(t){
   if(lk>0.01){ const x=Math.sin(t*2.1)*180, y=Math.cos(t*1.7)*140;
     $('leak').style.background=`radial-gradient(circle at ${30+x/10}% ${35+y/10}%,rgba(255,170,90,.95),rgba(255,120,60,0) 45%),radial-gradient(circle at ${75-x/12}% ${70-y/12}%,rgba(120,255,190,.85),rgba(60,220,140,0) 42%),radial-gradient(circle at 60% 20%,rgba(255,236,170,.8),rgba(255,236,170,0) 40%)`;
     $('leak').style.opacity=lk.toFixed(3); } else $('leak').style.opacity=0;
-  const light=win(t,2.9,4.62)||win(t,16.2,16.7)||win(t,20.95,23.5)||win(t,42.55,44.3)||t>=49.21;
+  const light=false;
   $('vig').style.opacity=light?.3:1;
   $('grain').src=`grain/g${Math.floor(t*30)%8}.png`;
   $('grain').style.opacity=light?.05:.085;
