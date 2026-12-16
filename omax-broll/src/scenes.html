@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Omax Media — B-roll scenes</title>
+<style>
+@font-face{font-family:'IS';src:url(fonts/InstrumentSerif-Italic.woff2) format('woff2');font-style:italic;font-weight:400}
+@font-face{font-family:'ISR';src:url(fonts/InstrumentSerif-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'JB';src:url(fonts/JetBrainsMono.woff2) format('woff2');font-weight:100 800}
+:root{
+  --ink:#0E0D0B; --ink2:#181613; --ink3:#23201C;
+  --cream:#F3ECE1; --cream2:#E7DED0;
+  --mute:rgba(243,236,225,.56); --line:rgba(243,236,225,.14);
+  --acc:#FF5A1F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{font-family:'Inter Display','Inter',sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
+.abs{position:absolute}
+.full{position:absolute;inset:0}
+.mono{font-family:'JB',monospace;font-size:26px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.sans{font-family:'Inter Display','Inter',sans-serif;font-weight:600;letter-spacing:-.04em;line-height:.98}
+.serif{font-family:'IS',serif;font-style:italic;font-weight:400;letter-spacing:-.025em;line-height:.9}
+.mask{overflow:hidden;padding:0 .12em .2em .02em;margin:0 -.12em -.2em -.02em}
+.ln{display:block;will-change:transform}
+.acc{color:var(--acc)}
+.mute{color:var(--mute)}
+.rule{height:2px;background:var(--line)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--acc);vertical-align:middle}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;border:1.5px solid var(--line);border-radius:999px;background:rgba(14,13,11,.55);backdrop-filter:blur(14px)}
+.glass{background:rgba(14,13,11,.62);backdrop-filter:blur(22px);border:1.5px solid rgba(243,236,225,.12);border-radius:36px}
+#bgwrap{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.vign{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
+.img{background-size:cover;background-position:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bgwrap" style="display:none"><img id="bg" alt=""></div>
+  <div id="root" class="full"></div>
+</div>
+<script>
+/* ---------- tiny deterministic animation kit ---------- */
+const Q = new URLSearchParams(location.search);
+const PHONE = Q.get('phone') || '+91 XXXXX XXXXX';
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,s,d)=>C((t-s)/d);
+const L=(a,b,x)=>a+(b-a)*x;
+const E={
+  out:x=>1-Math.pow(1-x,3),
+  quint:x=>1-Math.pow(1-x,5),
+  expo:x=>x>=1?1:1-Math.pow(2,-10*x),
+  inq:x=>x*x*x,
+  inout:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+  back:x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},
+};
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const inr=n=>{n=Math.round(n);const s=String(n);if(s.length<=3)return s;const last=s.slice(-3);let rest=s.slice(0,-3);const parts=[];while(rest.length>2){parts.unshift(rest.slice(-2));rest=rest.slice(0,-2)}if(rest)parts.unshift(rest);return parts.join(',')+','+last};
+const noise=(i,t)=>{const v=Math.sin(i*12.9898+t*7.13)*43758.5453;return v-Math.floor(v)};
+/* line(s) helper: masked reveal lines */
+const line=(html,cls,start,style='')=>`<div class="mask"><div class="ln ${cls}" data-a="up ${start}" style="${style}">${html}</div></div>`;
+
+const DEF={up:.85,fade:.6,pop:.55,sx:.8,sy:.8,blur:.8,left:.7};
+function animate(t){
+  for(const el of $$('[data-a]')){
+    const [ty,s,d]=el.dataset.a.split(' ');
+    const p=P(t,+s,+(d||DEF[ty]));
+    if(ty==='up'){const e=E.expo(p);el.style.transform=`translateY(${(1-e)*112}%)`;}
+    else if(ty==='fade'){const e=E.out(p);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*26}px)`;}
+    else if(ty==='pop'){const e=E.back(p);el.style.opacity=C(p*2.2);el.style.transform=`scale(${L(.82,1,e)})`;}
+    else if(ty==='sx'){el.style.transform=`scaleX(${E.inout(p)})`;}
+    else if(ty==='sy'){el.style.transform=`scaleY(${E.inout(p)})`;}
+    else if(ty==='blur'){const e=E.out(p);el.style.opacity=e;el.style.filter=`blur(${(1-e)*18}px)`;el.style.transform=`scale(${L(1.06,1,e)})`;}
+    else if(ty==='left'){const e=E.expo(p);el.style.opacity=C(p*3);el.style.transform=`translateX(${(1-e)*-60}px)`;}
+  }
+}
+
+/* shared label row: "● LABEL ............ 03" */
+const labelRow=(label,num,top,start=0)=>`
+  <div class="abs" style="left:80px;right:80px;top:${top}px">
+    <div class="mono" data-a="fade ${start}" style="display:flex;justify-content:space-between;align-items:center">
+      <span><span class="dot" style="margin-right:16px"></span>${label}</span><span class="mute">${num}</span>
+    </div>
+    <div class="rule" data-a="sx ${start+.1} 1" style="margin-top:22px;transform-origin:left"></div>
+  </div>`;
+
+/* ---------- SCENES ---------- */
+const S={};
+
+/* B01 — Hook: opening a new café? (stock) */
+S.B01={dur:3.0,name:'hook_new_cafe',bg:{zoom:[1.0,1.07],filter:'contrast(1.06) saturate(.95) brightness(.98) sepia(.08)'},
+build:()=>`
+  <div class="full" style="background:linear-gradient(180deg,rgba(14,13,11,.88) 0%,rgba(14,13,11,.55) 34%,rgba(14,13,11,0) 58%)"></div>
+  <div class="vign"></div>
+  ${labelRow('New café / restaurant','01',270,.05)}
+  <div class="abs" style="left:80px;top:370px">
+    ${line('Opening a','sans',.15,'font-size:124px')}
+    ${line('new café<span class="acc">?</span>','serif',.28,'font-size:236px;margin-top:-6px')}
+    <div id="ul" class="abs" style="left:6px;top:372px;height:8px;width:700px;background:var(--acc);transform-origin:left;transform:scaleX(0)"></div>
+  </div>
+  <div class="abs mono" data-a="fade 1.0" style="left:80px;top:860px;font-size:24px;color:var(--mute)">Watch this till the end.</div>`,
+render:t=>{$('#ul').style.transform=`scaleX(${E.inout(P(t,.75,.7))})`}};
+
+/* B02 — Watch till the end (progress bar) */
+S.B02={dur:2.6,name:'watch_till_end',
+build:()=>{
+  let ticks='';for(let i=0;i<=10;i++)ticks+=`<div class="abs" style="left:${i*92}px;top:${i%5?10:0}px;width:2px;height:${i%5?16:36}px;background:var(--line)"></div>`;
+  return `
+  ${labelRow('Before you scroll','02',270,0)}
+  <div class="abs" style="left:80px;top:560px">
+    ${line('Watch till','sans',.05,'font-size:150px')}
+    ${line('the end<span class="acc">.</span>','serif',.18,'font-size:270px;margin-top:-4px')}
+  </div>
+  <div class="abs" style="left:80px;top:1130px;width:920px">
+    <div class="abs" style="top:-70px;left:0;right:0;height:40px">${ticks}</div>
+    <div class="abs" style="left:0;top:0;width:920px;height:10px;border-radius:10px;background:rgba(243,236,225,.12)"></div>
+    <div id="fill" class="abs" style="left:0;top:0;width:920px;height:10px;border-radius:10px;background:var(--acc);transform-origin:left;transform:scaleX(0)"></div>
+    <div id="head" class="abs" style="top:-17px;left:-22px;width:44px;height:44px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 10px rgba(255,90,31,.25)"></div>
+    <div class="abs mono" style="top:58px;left:0;font-size:30px"><span id="tc">00:00</span></div>
+    <div class="abs mono mute" style="top:58px;right:0;font-size:30px">01:00</div>
+  </div>
+  <div class="abs mono mute" data-a="fade .9" style="left:80px;top:1290px;font-size:24px">The tip is at the end. Don't skip.</div>`},
+render:t=>{const p=E.inout(P(t,.35,1.9));$('#fill').style.transform=`scaleX(${p})`;$('#head').style.left=(p*920-22)+'px';const s=Math.round(p*60);$('#tc').textContent=`00:${String(s).padStart(2,'0')}`.replace('00:60','01:00')}};
+
+/* B03 — Lakhs of investment (receipt printing) */
+const RECEIPT=[['Rent & advance',450000],['Interiors',800000],['Kitchen & equipment',650000],['Furniture & lighting',300000],['Licences & launch',300000]];
+S.B03={dur:3.6,name:'lakhs_investment',
+build:()=>`
+  ${labelRow('The investment','03',270,0)}
+  <div class="abs" style="left:80px;top:360px">
+    ${line('Lakhs in,','sans',.05,'font-size:112px')}
+    ${line('before day one.','serif',.16,'font-size:150px;margin-top:-2px')}
+  </div>
+  <div class="abs" style="left:110px;top:745px;width:860px;height:34px;border-radius:18px;background:#000;box-shadow:inset 0 3px 0 rgba(255,255,255,.08)"></div>
+  <div class="abs" style="left:150px;top:762px;width:780px;height:1150px;overflow:hidden">
+    <div id="paper" class="abs" style="left:0;top:0;width:780px;height:1010px;background:var(--cream);color:#1a1714;padding:56px 60px;
+      -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 22px) no-repeat, radial-gradient(circle at 50% 100%,transparent 11px,#000 12px) bottom/32px 22px repeat-x">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="mono" style="font-size:24px;letter-spacing:.18em;color:#1a1714">Café setup</div>
+        <div style="display:flex;align-items:center;gap:10px" class="mono"><svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 29C11 29 21 17 21 11A10 10 0 1 0 1 11C1 17 11 29 11 29Z" fill="#FF5A1F"/><circle cx="11" cy="11" r="4" fill="#F3ECE1"/></svg><span style="font-size:22px">Location locked</span></div>
+      </div>
+      <div style="border-top:2px dashed rgba(26,23,20,.35);margin:34px 0 18px"></div>
+      ${RECEIPT.map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:22px 0;font-size:40px;font-weight:500;letter-spacing:-.02em"><span>${k}</span><span style="font-family:Inter;font-weight:500;font-variant-numeric:tabular-nums">₹${inr(v)}</span></div>`).join('')}
+      <div style="border-top:2px dashed rgba(26,23,20,.35);margin:20px 0 26px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span class="mono" style="font-size:26px;color:#1a1714">Total</span>
+        <span id="total" style="font-family:Inter;font-weight:700;font-size:96px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#1a1714">₹0</span>
+      </div>
+      <div style="display:flex;gap:5px;margin-top:40px;height:70px;opacity:.85">${Array.from({length:52},(_,i)=>`<div style="width:${[3,6,2,4,8,3,2,5][i%8]}px;background:#1a1714"></div>`).join('')}</div>
+    </div>
+  </div>`,
+render:t=>{
+  const p=P(t,.35,1.7);let e=E.out(p);e=L(e,Math.floor(e*28)/28,.55);
+  $('#paper').style.transform=`translateY(${(e-1)*1010}px)`;
+  const v=E.quint(P(t,1.55,1.4))*2500000;$('#total').textContent='₹'+inr(v);
+}};
+
+/* B04 — Post a few photos (phone profile grid) */
+const GRID=['latte','pour','machine','interior','cup','latte2','busy','barista','pour'];
+S.B04={dur:3.5,name:'post_photos',
+build:()=>`
+  ${labelRow('Day one on social media','04',270,0)}
+  <div class="abs" style="left:80px;top:360px">
+    ${line('Then you post','sans',.05,'font-size:104px')}
+    ${line('a few photos.','serif',.16,'font-size:168px;margin-top:-2px')}
+  </div>
+  <div id="phone" class="abs" style="left:150px;top:760px;width:780px;height:1500px;border-radius:96px;background:#050505;padding:20px;box-shadow:0 40px 120px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.12)">
+    <div style="position:relative;width:100%;height:100%;border-radius:78px;background:#0f0f0f;overflow:hidden">
+      <div class="abs" style="left:50%;top:22px;width:200px;height:56px;margin-left:-100px;border-radius:40px;background:#000"></div>
+      <div class="abs mono" style="left:52px;top:34px;font-size:22px;letter-spacing:.04em">9:41</div>
+      <div class="abs" style="left:44px;top:126px;right:44px;display:flex;align-items:center;gap:36px">
+        <div class="img" style="width:150px;height:150px;border-radius:50%;background-image:url(img/barista.jpg);box-shadow:0 0 0 4px #0f0f0f,0 0 0 7px rgba(243,236,225,.25)"></div>
+        <div style="flex:1;display:flex;justify-content:space-around;text-align:center">
+          <div><div style="font-size:40px;font-weight:700" id="pc">0</div><div style="font-size:24px;color:var(--mute)">posts</div></div>
+          <div><div style="font-size:40px;font-weight:700">212</div><div style="font-size:24px;color:var(--mute)">followers</div></div>
+          <div><div style="font-size:40px;font-weight:700">180</div><div style="font-size:24px;color:var(--mute)">following</div></div>
+        </div>
+      </div>
+      <div class="abs" style="left:44px;top:310px;font-size:30px;font-weight:600;letter-spacing:-.01em">your.cafe</div>
+      <div class="abs" style="left:44px;top:352px;font-size:26px;color:var(--mute)">Coffee · Snacks · Good vibes</div>
+      <div class="abs" style="left:44px;right:44px;top:416px;height:68px;border-radius:16px;background:#262626;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600">Edit profile</div>
+      <div class="abs" style="left:0;right:0;top:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
+        ${GRID.map((g,i)=>`<div class="tile img" style="aspect-ratio:1;background-image:url(img/${g}.jpg);filter:saturate(.85)"></div>`).join('')}
+      </div>
+    </div>
+  </div>`,
+render:t=>{
+  const ph=E.expo(P(t,.1,1));$('#phone').style.transform=`translateY(${(1-ph)*500}px)`;
+  let n=0;$$('.tile').forEach((el,i)=>{const p=P(t,.75+i*.15,.45);const e=E.back(p);el.style.opacity=C(p*2.5);el.style.transform=`scale(${L(.7,1,e)})`;if(p>0)n++});
+  $('#pc').textContent=n;
+}};
+
+/* B05 — Scrolled past (stock: woman on phone) */
+S.B05={dur:3.4,name:'scrolled_past',bg:{zoom:[1.04,1.1],filter:'contrast(1.05) saturate(.8) brightness(.62)'},
+build:()=>`
+  <div class="full" style="background:linear-gradient(180deg,rgba(14,13,11,.85) 0%,rgba(14,13,11,.2) 40%,rgba(14,13,11,.2) 60%,rgba(14,13,11,.8) 100%)"></div>
+  <div class="vign"></div>
+  ${labelRow('What actually happens','05',270,0)}
+  <div id="card" class="abs" style="left:170px;top:520px;width:740px;border-radius:34px;background:#fff;color:#111;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.55)">
+    <div style="display:flex;align-items:center;gap:18px;padding:24px 28px">
+      <div class="img" style="width:64px;height:64px;border-radius:50%;background-image:url(img/barista.jpg)"></div>
+      <div><div style="font-size:28px;font-weight:600;letter-spacing:-.01em">your.cafe</div><div style="font-size:22px;color:#777">Hyderabad · just now</div></div>
+    </div>
+    <div class="img" style="width:740px;height:740px;background-image:url(img/latte.jpg)"></div>
+    <div style="padding:24px 28px 30px">
+      <div style="display:flex;gap:26px;align-items:center">
+        <svg width="44" height="40" viewBox="0 0 24 22"><path d="M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="none" stroke="#111" stroke-width="2"/></svg>
+        <svg width="42" height="42" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.1A8 8 0 1 1 21 12z" fill="none" stroke="#111" stroke-width="2"/></svg>
+      </div>
+      <div style="font-size:28px;font-weight:600;margin-top:16px">14 likes</div>
+      <div style="font-size:27px;margin-top:6px"><b>your.cafe</b> Grand opening today. Visit us!</div>
+    </div>
+  </div>
+  <div class="abs" style="left:80px;top:1080px">
+    ${line('Scrolled','sans',1.75,'font-size:150px')}
+    ${line('past<span class="acc">.</span>','serif',1.86,'font-size:250px;margin-top:-6px')}
+  </div>
+  <div class="abs" style="left:80px;top:1480px;display:flex;gap:16px" data-a="fade 2.3">
+    <div class="chip mono" style="font-size:24px">37 views</div><div class="chip mono" style="font-size:24px">0.4s watched</div>
+  </div>`,
+render:t=>{
+  const a=E.expo(P(t,0,.8)), s=E.inq(P(t,1.25,.38));
+  const el=$('#card');el.style.opacity=C(P(t,0,.3));
+  el.style.transform=`translateY(${(1-a)*260 - s*1500}px) rotate(${-s*5}deg)`;
+  el.style.filter=`blur(${s*10}px)`;
+}};
+
+/* B06 — Customers won't come (stock: quiet restaurant) */
+S.B06={dur:3.2,name:'empty_tables',bg:{zoom:[1.08,1.0],filter:'contrast(1.06) saturate(.35) brightness(.6) hue-rotate(-8deg)'},
+build:()=>{
+  const pts=[[0,70],[120,62],[240,78],[360,96],[480,118],[600,140],[720,190],[820,232]];
+  const d='M'+pts.map(p=>p.join(' ')).join(' L');
+  return `
+  <div class="full" style="background:linear-gradient(180deg,rgba(14,13,11,.9) 0%,rgba(14,13,11,.35) 42%,rgba(14,13,11,.5) 100%)"></div>
+  ${labelRow('Customers','06',270,0)}
+  <div class="abs" style="left:80px;top:360px">
+    ${line('No reach,','sans',.05,'font-size:124px')}
+    ${line('no walk-ins.','serif',.16,'font-size:190px;margin-top:-2px')}
+  </div>
+  <div class="abs glass" data-a="fade .55" style="left:80px;top:1060px;width:920px;height:420px;padding:40px 50px">
+    <div style="display:flex;justify-content:space-between" class="mono"><span>Walk-ins / week</span><span class="acc" id="pct">−0%</span></div>
+    <svg class="abs" style="left:50px;top:110px" width="820" height="270" viewBox="0 0 820 270" overflow="visible">
+      ${[0,90,180,270].map(y=>`<line x1="0" x2="820" y1="${y}" y2="${y}" stroke="rgba(243,236,225,.1)" stroke-width="2"/>`).join('')}
+      <defs><clipPath id="cp"><rect id="cr" x="0" y="-20" width="0" height="320"/></clipPath>
+      <linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".28"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></linearGradient></defs>
+      <g clip-path="url(#cp)"><path d="${d} L820 270 L0 270Z" fill="url(#fg)"/><path id="ln6" d="${d}" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>
+      <circle id="dot6" r="12" fill="#F3ECE1" stroke="#FF5A1F" stroke-width="6" cx="0" cy="70"/>
+    </svg>
+  </div>`},
+render:t=>{
+  const p=E.inout(P(t,.8,1.8));$('#cr').setAttribute('width',p*840);
+  const path=$('#ln6'),len=path.getTotalLength(),pt=path.getPointAtLength(len*p);
+  $('#dot6').setAttribute('cx',pt.x);$('#dot6').setAttribute('cy',pt.y);$('#dot6').style.opacity=C(P(t,.8,.2));
+  $('#pct').textContent='−'+Math.round(p*68)+'%';
+}};
+
+/* B07 — Show yourself (stock: person + viewfinder) */
+S.B07={dur:3.2,name:'show_yourself',bg:{zoom:[1.12,1.04],filter:'contrast(1.06) saturate(.95) brightness(.78) sepia(.05)'},
+build:()=>{
+  const br=(x,y,r)=>`<div class="abs" style="left:${x}px;top:${y}px;width:90px;height:90px;border:5px solid var(--cream);border-width:${r}"></div>`;
+  let meters='';for(let i=0;i<2;i++)meters+=`<div class="abs" style="left:${i*20}px;bottom:0;width:12px;height:300px;background:rgba(243,236,225,.15)"><div class="mtr abs" style="left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#F3ECE1 0 70%,#FF5A1F 70%)"></div></div>`;
+  return `
+  <div class="full" style="background:linear-gradient(180deg,rgba(14,13,11,.55) 0%,rgba(14,13,11,0) 30%,rgba(14,13,11,0) 55%,rgba(14,13,11,.88) 100%)"></div>
+  <div class="vign"></div>
+  <div id="vf" class="full">
+    ${br(70,240,'5px 0 0 5px')}${br(920,240,'5px 5px 0 0')}${br(70,1590,'0 0 5px 5px')}${br(920,1590,'0 5px 5px 0')}
+    <div class="abs mono" style="left:110px;top:290px;font-size:28px;display:flex;align-items:center;gap:16px"><span id="rec" class="dot" style="width:20px;height:20px"></span>REC <span id="tc7" style="margin-left:14px">00:00:00:00</span></div>
+    <div class="abs mono" style="right:110px;top:290px;font-size:28px">4K · 30P</div>
+    <div class="abs" style="left:110px;top:900px;height:300px">${meters}</div>
+    <div id="focus" class="abs" style="left:330px;top:400px;width:420px;height:450px;border:3px solid var(--acc)">
+      <div class="abs mono" style="left:-3px;top:-46px;font-size:20px;background:var(--acc);color:#0E0D0B;padding:6px 10px">Face · AF</div>
+    </div>
+  </div>
+  <div class="abs" style="left:80px;top:1230px">
+    ${line('Show','sans',.35,'font-size:150px')}
+    ${line('yourself<span class="acc">.</span>','serif',.48,'font-size:250px;margin-top:-6px')}
+  </div>`},
+render:t=>{
+  $('#vf').style.opacity=C(P(t,0,.25));
+  $('#rec').style.opacity=(Math.floor(t*2)%2)?.25:1;
+  const f=Math.floor(t*30),fr=f%30,sec=12+Math.floor(f/30);$('#tc7').textContent=`00:00:${String(sec).padStart(2,'0')}:${String(fr).padStart(2,'0')}`;
+  const fe=P(t,.15,.5),fs=L(1.35,1,E.back(fe));const fo=$('#focus');fo.style.transform=`scale(${fs})`;fo.style.opacity=fe>0?(t<.75?(Math.floor(t*12)%2?1:.4):1):0;
+  $$('.mtr').forEach((m,i)=>m.style.height=(40+60*noise(i+1,Math.floor(t*15)))+'%');
+}};
+
+/* B08 — Your story: started / run / going */
+const STORY=[['01','How you','started it.','machine'],['02','How you','run it, daily.','barista'],['03','Where you’re','taking it.','busy']];
+S.B08={dur:4.2,name:'your_story',
+build:()=>`
+  ${labelRow('What people actually watch','07',270,0)}
+  <div class="abs" style="left:80px;top:360px">
+    ${line('Your','sans',.05,'font-size:124px')}
+    ${line('story<span class="acc">.</span>','serif',.16,'font-size:230px;margin-top:-6px')}
+  </div>
+  <div id="spine" class="abs" style="left:229px;top:880px;width:3px;height:900px;background:var(--line);transform-origin:top;transform:scaleY(0)"></div>
+  ${STORY.map(([n,a,b,img],i)=>`
+  <div class="abs row" style="left:80px;top:${820+i*330}px;width:920px;height:300px;display:flex;align-items:center;gap:56px">
+    <div class="img thumb" style="width:300px;height:300px;border-radius:28px;background-image:url(img/${img}.jpg);flex:none;box-shadow:0 0 0 2px rgba(243,236,225,.1)"></div>
+    <div>
+      <div class="mono acc" style="font-size:26px">${n}</div>
+      <div class="sans" style="font-size:72px;margin-top:14px">${a}</div>
+      <div class="serif" style="font-size:96px;margin-top:2px">${b}</div>
+    </div>
+  </div>`).join('')}`,
+render:t=>{
+  $('#spine').style.transform=`scaleY(${E.inout(P(t,.6,2.4))})`;
+  $$('.row').forEach((r,i)=>{const p=P(t,.55+i*.72,.8),e=E.expo(p);r.style.opacity=C(p*2.5);r.style.transform=`translateX(${(1-e)*80}px)`;
+    const th=r.querySelector('.thumb');th.style.backgroundSize=`${L(118,100,E.out(P(t,.55+i*.72,2.2)))}%`;});
+}};
+
+/* B09 — Sea of sameness */
+S.B09={dur:3.6,name:'sea_of_sameness',
+build:()=>{
+  const imgs=['latte','pour','cup','latte2','machine','interior','latte','cup'];let tiles='';
+  for(let r=0;r<14;r++)for(let c=0;c<4;c++)tiles+=`<div class="img" style="position:absolute;left:${c*262}px;top:${r*262}px;width:250px;height:250px;border-radius:14px;background-image:url(img/${imgs[(r*3+c*5)%imgs.length]}.jpg)"></div>`;
+  return `
+  <div id="wall" class="abs" style="left:23px;top:0;width:1040px;height:3700px;filter:grayscale(.9) brightness(.55)">${tiles}</div>
+  <div id="dim" class="full" style="background:rgba(14,13,11,.25)"></div>
+  <div class="full" style="background:linear-gradient(180deg,rgba(14,13,11,.95) 0%,rgba(14,13,11,.6) 26%,rgba(14,13,11,0) 40%,rgba(14,13,11,0) 70%,rgba(14,13,11,.9) 88%)"></div>
+  ${labelRow('Everyone does this','08',270,0)}
+  <div class="abs" style="left:80px;top:360px">
+    ${line('Everyone posts','sans',.05,'font-size:104px')}
+    ${line('the same photos.','serif',.16,'font-size:150px;margin-top:-2px')}
+  </div>
+  <div id="hero" class="abs img" style="left:285px;top:760px;width:510px;height:640px;border-radius:30px;background-image:url(img/people.jpg);box-shadow:0 0 0 6px #FF5A1F,0 50px 140px rgba(0,0,0,.7);opacity:0">
+    <div class="abs mono" style="left:24px;top:24px;font-size:20px;background:rgba(14,13,11,.7);padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:10px"><span class="dot" style="width:12px;height:12px"></span>Real people</div>
+  </div>
+  <div class="abs" style="left:80px;top:1500px">
+    ${line('Be the face,','sans',2.0,'font-size:92px')}
+    ${line('not the feed<span class="acc">.</span>','serif',2.12,'font-size:132px;margin-top:-2px')}
+  </div>`},
+render:t=>{
+  $('#wall').style.transform=`translateY(${-t*260}px)`;
+  const p=P(t,1.15,.75),e=E.back(p);const h=$('#hero');h.style.opacity=C(p*3);h.style.transform=`scale(${L(.45,1,e)})`;
+  h.style.backgroundSize=`${L(100,112,P(t,1.15,2.4))}%`;
+  $('#dim').style.background=`rgba(14,13,11,${L(.25,.6,E.out(p))})`;
+}};
+
+/* B10 — Needs time & a team */
+const TEAM=[['Scriptwriter',20000],['Videographer',30000],['Video editor',25000],['Social media manager',25000]];
+S.B10={dur:3.8,name:'time_and_team',
+build:()=>`
+  ${labelRow('Doing it yourself','09',270,0)}
+  <div class="abs" style="left:80px;top:360px">
+    ${line('Good reels need','sans',.05,'font-size:96px')}
+    ${line('time &amp; a team.','serif',.16,'font-size:156px;margin-top:-2px')}
+  </div>
+  <svg class="abs" data-a="pop .35" style="right:80px;top:365px" width="150" height="150" viewBox="0 0 150 150">
+    <circle cx="75" cy="75" r="68" fill="none" stroke="rgba(243,236,225,.3)" stroke-width="4"/>
+    ${Array.from({length:12},(_,i)=>`<line x1="75" y1="14" x2="75" y2="${i%3?22:28}" stroke="#F3ECE1" stroke-width="4" transform="rotate(${i*30} 75 75)"/>`).join('')}
+    <line id="hh" x1="75" y1="75" x2="75" y2="44" stroke="#F3ECE1" stroke-width="7" stroke-linecap="round"/>
+    <line id="mh" x1="75" y1="75" x2="75" y2="26" stroke="#FF5A1F" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="75" cy="75" r="7" fill="#F3ECE1"/>
+  </svg>
+  ${TEAM.map(([r,c],i)=>`
+  <div class="abs" data-a="left ${.55+i*.22}" style="left:80px;top:${750+i*168}px;width:920px;height:144px;border-radius:28px;background:var(--ink2);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 44px">
+    <div style="display:flex;align-items:center;gap:30px"><span class="mono mute" style="font-size:24px">0${i+1}</span><span class="sans" style="font-size:52px;letter-spacing:-.03em">${r}</span></div>
+    <span style="font-family:Inter;font-weight:500;font-size:40px;color:var(--mute);font-variant-numeric:tabular-nums">₹${inr(c)}<span style="font-size:26px">/mo</span></span>
+  </div>`).join('')}
+  <div class="abs" style="left:80px;top:1440px;width:920px" data-a="fade 1.6">
+    <div style="height:2px;background:var(--cream);opacity:.5"></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:30px">
+      <span class="mono">Every month</span>
+      <span id="tt" style="font-family:Inter;font-weight:700;font-size:104px;letter-spacing:-.045em;font-variant-numeric:tabular-nums"><span class="acc">₹</span>0</span>
+    </div>
+  </div>`,
+render:t=>{
+  const a=t*900;$('#mh').setAttribute('transform',`rotate(${a} 75 75)`);$('#hh').setAttribute('transform',`rotate(${a/12} 75 75)`);
+  $('#tt').innerHTML='<span class="acc">₹</span>'+inr(E.quint(P(t,1.7,1.3))*100000);
+}};
+
+/* B11 — Omax Media: script to post */
+const STEPS=['Script','Shoot','Edit','Post'];
+S.B11={dur:4.2,name:'omax_script_to_post',
+build:()=>`
+  <div class="abs mono mute" data-a="fade 0" style="left:0;right:0;top:300px;text-align:center">That's why we started</div>
+  <div class="abs" style="left:0;right:0;top:470px;text-align:center">
+    <div class="mask" style="display:inline-block"><div class="ln sans" data-a="up .15" style="font-size:250px;font-weight:800;letter-spacing:-.065em">OMAX<span class="acc">.</span></div></div>
+    <div class="mask"><div class="ln serif" data-a="up .32" style="font-size:190px;margin-top:-30px">Media</div></div>
+  </div>
+  <div class="abs" data-a="fade .7" style="left:0;right:0;top:960px;text-align:center;font-size:44px;color:var(--mute);letter-spacing:-.01em">A content agency for cafés &amp; restaurants</div>
+  <div class="abs" style="left:140px;top:1172px;width:800px;height:4px;background:var(--line)"></div>
+  <div id="pl" class="abs" style="left:140px;top:1172px;width:800px;height:4px;background:var(--acc);transform-origin:left;transform:scaleX(0)"></div>
+  ${STEPS.map((s,i)=>`
+  <div class="abs" style="left:${140+i*266.67-60}px;top:1114px;width:120px;text-align:center">
+    <div class="node" style="width:120px;height:120px;border-radius:50%;background:var(--ink);border:4px solid var(--line);display:flex;align-items:center;justify-content:center">
+      <svg width="54" height="54" viewBox="0 0 24 24"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0E0D0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24" stroke-dashoffset="24"/></svg>
+    </div>
+    <div class="mono" style="margin-top:28px;font-size:26px;margin-left:-40px;margin-right:-40px">${s}</div>
+  </div>`).join('')}
+  <div class="abs" style="left:0;right:0;top:1430px;text-align:center">
+    ${line('You just show up','sans',2.75,'font-size:80px')}
+    ${line('on camera<span class="acc">.</span>','serif',2.85,'font-size:120px;margin-top:-2px')}
+  </div>`,
+render:t=>{
+  const p=E.inout(P(t,1.0,1.8));$('#pl').style.transform=`scaleX(${p})`;
+  $$('.node').forEach((n,i)=>{const on=P(t,1.0+ (i/3)*1.8*0.92,.3);n.style.background=on>0?`rgba(255,90,31,${on})`:'var(--ink)';n.style.borderColor=on>0?'#FF5A1F':'rgba(243,236,225,.14)';n.style.transform=`scale(${1+Math.sin(on*Math.PI)*.12})`;n.querySelector('.ck').setAttribute('stroke-dashoffset',24*(1-E.out(P(t,1.05+(i/3)*1.8*.92,.35))));});
+}};
+
+/* B12 — Growth (stock: busy restaurant) */
+S.B12={dur:3.4,name:'real_growth',bg:{zoom:[1.0,1.08],filter:'contrast(1.08) saturate(1.05) brightness(.7) sepia(.12)'},
+build:()=>{
+  const d='M0 250 C 160 245, 260 232, 360 205 S 560 150, 650 95 S 780 20, 820 6';
+  return `
+  <div class="full" style="background:linear-gradient(180deg,rgba(14,13,11,.88) 0%,rgba(14,13,11,.4) 38%,rgba(14,13,11,.25) 60%,rgba(14,13,11,.75) 100%)"></div>
+  <div class="vign"></div>
+  ${labelRow('With Omax Media','10',270,0)}
+  <div class="abs" style="left:80px;top:360px">
+    ${line('Real growth.','sans',.05,'font-size:124px')}
+    ${line('No lakhs spent.','serif',.16,'font-size:164px;margin-top:-2px')}
+  </div>
+  <div class="abs glass" data-a="fade .45" style="left:80px;top:1000px;width:920px;height:470px;padding:40px 50px">
+    <div style="display:flex;justify-content:space-between" class="mono"><span>Reach</span><span class="acc">↑ Growing</span></div>
+    <svg class="abs" style="left:50px;top:130px" width="820" height="270" viewBox="0 0 820 270" overflow="visible">
+      ${[0,90,180,270].map(y=>`<line x1="0" x2="820" y1="${y}" y2="${y}" stroke="rgba(243,236,225,.1)" stroke-width="2"/>`).join('')}
+      <defs><clipPath id="cp12"><rect id="cr12" x="-20" y="-40" width="0" height="340"/></clipPath>
+      <linearGradient id="fg12" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".35"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></linearGradient></defs>
+      <g clip-path="url(#cp12)"><path d="${d} L820 270 L0 270Z" fill="url(#fg12)"/><path id="ln12" d="${d}" fill="none" stroke="#FF5A1F" stroke-width="7" stroke-linecap="round"/></g>
+      <circle id="dot12" r="13" fill="#F3ECE1" stroke="#FF5A1F" stroke-width="6" cx="0" cy="250"/>
+    </svg>
+  </div>
+  <div class="abs" style="left:80px;top:1510px;display:flex;gap:16px">
+    ${['Views','Followers','Walk-ins'].map((x,i)=>`<div class="chip mono" data-a="pop ${1.9+i*.18}" style="font-size:24px">${x} <span class="acc">↑</span></div>`).join('')}
+  </div>`},
+render:t=>{
+  const p=E.inout(P(t,.7,1.9));$('#cr12').setAttribute('width',p*860+20);
+  const path=$('#ln12'),len=path.getTotalLength(),pt=path.getPointAtLength(len*p);
+  $('#dot12').setAttribute('cx',pt.x);$('#dot12').setAttribute('cy',pt.y);$('#dot12').style.opacity=C(P(t,.7,.2));
+}};
+
+/* B13 — CTA: comment "Interested" + call */
+S.B13={dur:4.6,name:'cta_comment_interested',
+build:()=>`
+  <div class="full" style="background:var(--cream)"></div>
+  <div class="abs mono" data-a="fade 0" style="left:80px;right:80px;top:270px;display:flex;justify-content:space-between;color:#0E0D0B"><span><span class="dot" style="margin-right:16px"></span>Grow your brand</span><span style="opacity:.5">11</span></div>
+  <div class="abs" data-a="sx .1 1" style="left:80px;right:80px;top:330px;height:2px;background:rgba(14,13,11,.15);transform-origin:left"></div>
+  <div class="abs" style="left:80px;top:380px;color:#0E0D0B">
+    ${line('Comment','sans',.05,'font-size:124px')}
+    ${line('“Interested”','serif',.16,'font-size:190px;margin-top:-4px')}
+  </div>
+  <div id="cbox" class="abs" style="left:80px;top:820px;width:920px;border-radius:36px;background:#fff;box-shadow:0 30px 80px rgba(14,13,11,.12);padding:34px 36px;color:#111">
+    <div class="mono" style="font-size:20px;color:#999;margin-bottom:26px">Comments</div>
+    <div id="posted" style="display:flex;gap:22px;align-items:flex-start;height:0;opacity:0;overflow:hidden">
+      <div class="img" style="width:72px;height:72px;border-radius:50%;background-image:url(img/people.jpg);flex:none"></div>
+      <div><div style="font-size:26px;color:#777"><b style="color:#111">you</b> · now</div><div style="font-size:40px;font-weight:600;margin-top:4px;letter-spacing:-.02em">Interested</div></div>
+    </div>
+    <div id="reply" style="display:flex;gap:22px;align-items:flex-start;margin-left:94px;height:0;opacity:0;overflow:hidden">
+      <div style="width:60px;height:60px;border-radius:50%;background:#0E0D0B;color:#FF5A1F;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;letter-spacing:-.05em">O</div>
+      <div><div style="font-size:24px;color:#777"><b style="color:#111">omax.media</b> · now</div><div style="font-size:32px;margin-top:4px;letter-spacing:-.01em">Our team will reach out to you directly.</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;margin-top:10px">
+      <div style="flex:1;height:96px;border-radius:48px;background:#F2F2F2;display:flex;align-items:center;padding:0 34px;font-size:38px;letter-spacing:-.01em">
+        <span id="typed"></span><span id="caret" style="display:inline-block;width:3px;height:46px;background:#FF5A1F;margin-left:4px"></span><span id="ph" style="color:#aaa">Add a comment…</span>
+      </div>
+      <div id="send" style="width:96px;height:96px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center">
+        <svg width="42" height="42" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="#fff"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="abs" data-a="fade 3.2" style="left:80px;top:1420px;width:920px;height:150px;border-radius:999px;background:#0E0D0B;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 56px">
+    <div><div class="mono" style="font-size:20px;color:rgba(243,236,225,.55)">Or call / WhatsApp</div><div style="font-family:Inter;font-weight:600;font-size:52px;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums">${PHONE}</div></div>
+    <div style="width:100px;height:100px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center">
+      <svg width="44" height="44" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="#0E0D0B"/></svg>
+    </div>
+  </div>`,
+render:t=>{
+  const word='Interested';const n=Math.floor(C((t-.8)/0.9)*word.length);
+  const sent=t>=2.05;
+  $('#typed').textContent=sent?'':word.slice(0,n);
+  $('#ph').style.display=(n===0||sent)?'inline':'none';
+  $('#caret').style.opacity=(t<.8||sent)?((Math.floor(t*3)%2)?0:1):1;
+  const press=P(t,1.85,.2);const sb=$('#send');sb.style.background=n>=word.length||sent?'#FF5A1F':'#ddd';sb.style.transform=`scale(${1-Math.sin(press*Math.PI)*.12})`;
+  const po=E.expo(P(t,2.05,.6));const pe=$('#posted');pe.style.height=(po*110)+'px';pe.style.opacity=po;pe.style.marginBottom=(po*22)+'px';
+  const ro=E.expo(P(t,2.6,.6));const re=$('#reply');re.style.height=(ro*120)+'px';re.style.opacity=ro;re.style.marginBottom=(ro*26)+'px';
+}};
+
+/* ---------- runtime ---------- */
+const ID=Q.get('scene')||'B01';
+const SC=S[ID];
+window.SCENES=Object.fromEntries(Object.entries(S).map(([k,v])=>[k,{dur:v.dur,name:v.name,bg:!!v.bg}]));
+$('#root').innerHTML=SC.build();
+if(SC.bg){$('#bgwrap').style.display='block';$('#bg').style.filter=SC.bg.filter||'';}
+window.setBg=async(src)=>{const img=$('#bg');if(img.getAttribute('src')===src)return;img.src=src;await img.decode().catch(()=>{});};
+window.renderAt=(t)=>{
+  if(SC.bg){const z=SC.bg.zoom||[1,1];$('#bg').style.transform=`scale(${L(z[0],z[1],E.inout(C(t/SC.dur)))})`;}
+  animate(t);SC.render&&SC.render(t);
+};
+window.ready=(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode().catch(()=>{})));
+  const urls=[...document.querySelectorAll('.img')].map(e=>getComputedStyle(e).backgroundImage.match(/url\("?(.*?)"?\)/)?.[1]).filter(Boolean);
+  await Promise.all([...new Set(urls)].map(u=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=u})));
+  renderAt(0);return true})();
+</script>
+</body>
+</html>
