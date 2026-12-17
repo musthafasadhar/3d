@@ -137,3 +137,12 @@ The zoom cuts in the first 5 s are removed. The opening is now:
 - crossfades between scenes instead of whip pans.
 
 The opening impact and the zoom-cut whooshes are removed from the sound as well. Everything after 6 s is unchanged.
+
+## Revision 4: missing words at 16 s restored
+The recovered clip (`avni-research/footage/recovered_16s_clip.mp4`) is the original recording of the damaged part. It lines up with the first upload to within a sample, with a correlation of 0.9998 and the same level.
+
+- The lost 1.098 s of speech ("…anedi kooda ardham kaavatledu…") is put back into the voice with 10 ms crossfades. The sentence now runs straight through.
+- The billing scene (invoice and "BILLING?") holds for the extra 1.1 s with a slow drift, then continues into "did you notice?".
+- Everything after 16.4 s is the same video, moved 1.1 s later. Sound cues after 15.5 s moved by the same amount. The music keeps playing without a gap, and its dip and outro lift moved with the scenes.
+- Total length is now 51.97 s, loudness is still −14 LUFS, and true peak is −1.7 dBTP.
+- The second damaged spot (about 33.2 s, 0.2 s) is still cut and is covered by the "BREAKS IT." card.

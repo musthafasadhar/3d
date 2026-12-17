@@ -627,6 +627,8 @@ async function renderFrame(t){
   return true;
 }
 window.renderFrame=renderFrame;
+// restored 1.098 s of speech at ~16.4 s: the billing scene holds (slow drift) while the missing words play
+window.warpT=T=>T<=15.6?T:(T<17.15?15.6+(T-15.6)*(0.45/1.55):T-1.098);
 window.ready=document.fonts.ready.then(()=>true);
 </script>
 </body></html>
