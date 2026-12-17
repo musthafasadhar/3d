@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../fonts/Anton-Regular.ttf)}
+@font-face{font-family:IT;src:url("../fonts/InterTight[wght].ttf");font-weight:100 900}
+@font-face{font-family:IT;src:url("../fonts/InterTight-Italic[wght].ttf");font-weight:100 900;font-style:italic}
+@font-face{font-family:Script;src:url(../fonts/Yellowtail-Regular.ttf)}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+*{box-sizing:border-box}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.hide{display:none!important}
+body.bgpass .fg{visibility:hidden}
+body.fgpass .bg{visibility:hidden}
+
+/* ---------- captions (talking head) ---------- */
+#cap{left:0;width:1080px;top:0;height:1920px;perspective:1100px}
+.cap{position:absolute;left:90px;width:900px;text-align:center;top:1200px}
+.scrim{position:absolute;left:-60px;top:-150px;width:1020px;height:560px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(10,8,6,.42) 0%,rgba(10,8,6,.22) 45%,rgba(10,8,6,0) 75%);pointer-events:none}
+.t1{font-family:IT;font-weight:700;font-size:62px;letter-spacing:-1.4px;color:#fff;line-height:1.05;
+  text-shadow:0 2px 3px rgba(0,0,0,.35),0 4px 22px rgba(0,0,0,.55)}
+.t1 span{display:inline-block;white-space:pre}
+.key{font-family:IT;font-style:italic;font-weight:800;font-size:132px;letter-spacing:-4.5px;line-height:.98;
+  color:#d9ffb8;margin-top:-6px;white-space:nowrap;
+  text-shadow:0 0 6px rgba(190,255,140,.95),0 0 22px rgba(110,255,90,.85),0 0 54px rgba(60,240,80,.55),0 10px 40px rgba(0,30,0,.55)}
+.key.script{font-family:Script;font-style:normal;font-weight:400;font-size:150px;letter-spacing:0;color:#fff;
+  text-shadow:0 0 18px rgba(255,180,90,.65),0 0 46px rgba(255,120,40,.45),0 8px 30px rgba(0,0,0,.5)}
+.key.solo{font-size:118px}
+
+/* ---------- dark cinematic cards ---------- */
+.dark{background:radial-gradient(ellipse 85% 60% at 50% 46%,#2e2a28 0%,#1b1918 48%,#0b0a0a 100%)}
+.bokeh{position:absolute;border-radius:50%;filter:blur(2px)}
+.anton{font-family:Anton;color:#fff;text-transform:uppercase;letter-spacing:1px;line-height:.92;white-space:nowrap;
+  text-shadow:0 0 10px rgba(255,255,255,.55),0 0 34px rgba(255,255,255,.28),0 0 90px rgba(255,255,255,.14)}
+.anton.green{color:#e6ffd2;text-shadow:0 0 8px rgba(200,255,150,.9),0 0 30px rgba(110,255,90,.75),0 0 80px rgba(60,240,80,.5)}
+.small{font-family:IT;font-weight:600;color:rgba(255,255,255,.92);font-size:52px;letter-spacing:-1px;
+  text-shadow:0 0 16px rgba(255,255,255,.35)}
+.grain{position:absolute;inset:0;opacity:.0}
+
+/* ---------- white UI scenes ---------- */
+.white{background-color:#f4f5f2;
+  background-image:radial-gradient(circle,#cfd3cd 2.2px,transparent 2.6px);background-size:34px 34px;background-position:0 0}
+.white::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(244,245,242,0) 40%,rgba(226,229,224,.9) 100%)}
+.ui-card{position:absolute;background:#fff;border-radius:40px;box-shadow:0 2px 0 rgba(0,0,0,.03),0 30px 70px rgba(30,40,30,.16),0 8px 20px rgba(30,40,30,.08)}
+.pill{position:absolute;border-radius:999px;font-family:IT;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.chip{background:#fff;color:#1d211c;font-size:44px;height:96px;padding:0 40px;letter-spacing:-.8px;
+  box-shadow:0 18px 40px rgba(30,40,30,.14),0 3px 8px rgba(30,40,30,.08)}
+.chip i{display:inline-block;width:22px;height:22px;border-radius:50%;background:#43e660;margin-right:18px;
+  box-shadow:0 0 14px rgba(67,230,96,.9)}
+.darkpill{background:#2a2e35;color:#fff;box-shadow:0 30px 60px rgba(20,25,30,.28)}
+.label{font-family:IT;font-weight:600;color:#7b8178;font-size:36px;letter-spacing:-.4px}
+.vshadow{position:absolute;border-radius:60px;box-shadow:0 40px 90px rgba(20,30,20,.30),0 10px 26px rgba(20,30,20,.18)}
+</style></head>
+<body>
+<!-- BG layer: white dot-grid stage behind the video window -->
+<div id="whiteBG" class="L bg white"></div>
+<div id="vshadow" class="vshadow bg"></div>
+
+<!-- FG layer -->
+<div id="fg" class="L fg">
+  <div id="cap" class="abs"></div>
+
+  <!-- morph scene UI elements (over white stage, below/around video window) -->
+  <div id="m1" class="L"></div>
+  <div id="m2" class="L"></div>
+  <div id="m3" class="L"></div>
+  <div id="cta" class="L"></div>
+
+  <!-- dark cards -->
+  <div id="d1" class="L dark"></div>
+  <div id="d2" class="L dark"></div>
+  <div id="d3" class="L dark"></div>
+</div>
+
+<script>
+// ================= helpers =================
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOutCubic=x=>1-Math.pow(1-x,3);
+const eOutExpo=x=>x>=1?1:1-Math.pow(2,-10*x);
+const eInOutCubic=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eOutBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eInCubic=x=>x*x*x;
+function el(tag,cls,parent,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;parent.appendChild(e);return e}
+function show(e,on){e.style.display=on?'':'none'}
+// enter/exit envelope with blur
+function fadeBlur(e,t,t0,t1,{inD=.22,outD=.14,y=24,blur=14,scale0=1,ease=eOutCubic}={}){
+  const a=ease(prog(t,t0,t0+inD)), b=1-prog(t,t1-outD,t1);
+  const o=Math.min(a,b);
+  e.style.opacity=o;
+  const bl=(1-a)*blur+(1-b)*blur*.8;
+  e.style.filter=bl>0.05?`blur(${bl.toFixed(2)}px)`:'none';
+  const sc=lerp(scale0,1,a);
+  e.style.transform=`translateY(${((1-a)*y-(1-b)*8).toFixed(2)}px) scale(${sc.toFixed(4)})`;
+  return o;
+}
+const W=1080,H=1920;
+const CFG=window.CFG||{phone:''};
+
+// ================= timeline =================
+// A-roll captions: [t0,t1,small,key,keyT,style]
+const CAPS=[
+ [0.03,0.92,"At our media","agency",0.40,"glow"],
+ [0.94,1.90,"what we do for","your business",1.08,"glow"],
+ [3.06,4.28,"I'll break it down in","this reel",3.30,"script"],
+ [4.63,5.62,"we research what your","business needs",4.98,"glow"],
+ [9.62,10.84,"and it's all done","by us",10.26,"glow"],
+ [10.88,11.86,"","Not only that",10.90,"solo"],
+ [15.20,16.64,"we make the content","even better",15.70,"glow"],
+ [16.68,17.72,"so every single","month",17.36,"script"],
+ [20.28,21.72,"if your business needs","marketing",20.90,"glow"],
+];
+// morph windows: video rect animation (handled here, consumed by compositor)
+const FULL={x:0,y:0,w:W,h:H,r:0};
+const MORPHS=[
+ {t0:1.92,t1:3.04,win:{x:150,y:170,w:780,h:900,r:64},inD:.30,outD:.28},
+ {t0:5.64,t1:7.32,win:{x:375,y:250,w:330,h:330,r:165},inD:.32,outD:0},
+ {t0:11.88,t1:15.18,win:{x:170,y:130,w:740,h:620,r:60},inD:.32,outD:.30},
+ {t0:21.74,t1:99,win:{x:190,y:150,w:700,h:860,r:64},inD:.34,outD:0},
+];
+const DARK=[ // full-screen cards (video hidden)
+ {id:'d1',t0:4.30,t1:4.63},
+ {id:'d2',t0:7.32,t1:9.60},
+ {id:'d3',t0:17.74,t1:20.26},
+];
+// A-roll zoom keys: [t, Z, mode] mode: 'snap' (fast punch), 'ease' (smooth)
+const ZK=[[0,1.46,'set'],[0.02,1.12,'ease',.55],[0.94,1.30,'snap'],[3.04,1.16,'set'],[3.46,1.36,'snap'],
+ [4.63,1.14,'set'],[4.98,1.30,'snap'],[9.60,1.18,'set'],[10.24,1.38,'snap'],[10.86,1.12,'set'],[11.30,1.28,'snap'],
+ [15.18,1.14,'set'],[15.70,1.34,'snap'],[16.66,1.12,'set'],[17.24,1.30,'snap'],[20.26,1.14,'set'],[20.90,1.36,'snap'],[21.74,1.10,'set']];
+const END=24.70;
+
+function zoomAt(t){
+  let z=1.12,last=0;
+  for(let i=0;i<ZK.length;i++){
+    const [tk,zk,mode,dur]=ZK[i]; if(t<tk) break;
+    const prev=z;
+    if(mode==='set'){z=zk;}
+    else{const d=mode==='snap'?0.16:(dur||.4); const p=prog(t,tk,tk+d); z=lerp(prev,zk,mode==='snap'?eOutExpo(p):eOutCubic(p));}
+    last=tk;
+  }
+  return z*(1+0.018*(t-last)); // slow continuous push for life
+}
+function rectLerp(a,b,p){return{x:lerp(a.x,b.x,p),y:lerp(a.y,b.y,p),w:lerp(a.w,b.w,p),h:lerp(a.h,b.h,p),r:lerp(a.r,b.r,p)}}
+
+// ================= build DOM =================
+const cap=document.getElementById('cap');
+const capEls=CAPS.map(c=>{
+  const box=el('div','cap',cap);
+  el('div','scrim',box);
+  const s=el('div','t1',box);
+  c[2].split(' ').forEach((w,i,arr)=>{el('span','',s,w+(i<arr.length-1?' ':''))});
+  if(!c[2]) s.style.display='none';
+  const k=el('div','key '+(c[5]==='script'?'script':c[5]==='solo'?'solo':''),box,c[3]);
+  return {box,s,k,words:[...s.children]};
+});
+
+// ---- M1: services chips under the window
+const m1=document.getElementById('m1');
+const m1lab=el('div','abs label',m1,'what we do for your business');
+m1lab.style.cssText+='left:0;width:1080px;text-align:center;top:1125px;font-size:40px';
+const M1CH=[['Research',150,1210],['Content',560,1210],['Editing',140,1340],['Shooting',470,1340],['Posting',330,1470]];
+const m1chips=M1CH.map(([txt,x,y])=>{const p=el('div','pill chip',m1,`<i></i>${txt}`);p.style.left=x+'px';p.style.top=y+'px';return p});
+
+// ---- M2: research
+const m2=document.getElementById('m2');
+const sbar=el('div','ui-card',m2);sbar.style.cssText+='left:90px;top:700px;width:900px;height:150px;border-radius:75px;display:flex;align-items:center;padding:0 50px';
+sbar.innerHTML=`<svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#1d211c" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><div id="stxt" style="font-family:IT;font-weight:600;font-size:52px;letter-spacing:-1px;color:#1d211c;margin-left:30px;white-space:pre"></div><div id="scur" style="width:4px;height:60px;background:#43e660;margin-left:4px;border-radius:2px"></div>`;
+const m2pill=el('div','pill darkpill',m2);m2pill.style.cssText+='left:140px;top:930px;width:800px;height:230px;border-radius:70px;justify-content:flex-start;padding-left:40px';
+m2pill.innerHTML=`<div style="position:relative;width:160px;height:160px">
+ <svg width="160" height="160" viewBox="0 0 160 160" style="position:absolute;left:0;top:0;overflow:visible">
+  <circle cx="80" cy="80" r="62" stroke="#3b4048" stroke-width="22" fill="none"/>
+  <circle id="ring2" cx="80" cy="80" r="62" stroke="url(#gr2)" stroke-width="22" fill="none" stroke-linecap="round" transform="rotate(-90 80 80)" stroke-dasharray="389.6" stroke-dashoffset="389.6" style="filter:drop-shadow(0 0 12px rgba(80,255,110,.8))"/>
+  <defs><linearGradient id="gr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9dff6a"/><stop offset="1" stop-color="#2fe06a"/></linearGradient></defs>
+ </svg><div id="pct2" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700">0%</div></div>
+ <div style="margin-left:44px"><div id="rs1" style="font-size:66px;font-weight:800;letter-spacing:-2px">Researching</div><div id="rs2" style="font-size:36px;font-weight:500;color:#aab1ba;letter-spacing:-.5px">your business</div></div>`;
+const M2T=[['Audience',120,1250],['Competitors',480,1250],['Trends',330,1380]];
+const m2tags=M2T.map(([txt,x,y])=>{const p=el('div','pill chip',m2,`<i></i>${txt}`);p.style.left=x+'px';p.style.top=y+'px';return p});
+const m2cap=el('div','abs',m2);m2cap.style.cssText+='left:0;width:1080px;top:1560px;text-align:center';
+m2cap.innerHTML=`<div class="label" style="font-size:40px">then we plan content</div><div style="font-family:IT;font-style:italic;font-weight:800;font-size:96px;letter-spacing:-3px;color:#1d211c">that fits <span style="color:#22c55e;text-shadow:0 0 26px rgba(60,230,100,.45)">your brand</span></div>`;
+
+// ---- M3: analytics
+const m3=document.getElementById('m3');
+const panel=el('div','ui-card',m3);panel.style.cssText+='left:110px;top:800px;width:860px;height:430px;padding:40px 50px';
+panel.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:IT;font-weight:700;font-size:44px;letter-spacing:-1px;color:#1d211c">Reels performance</div>
+ <div id="mchip" style="font-family:IT;font-weight:700;font-size:30px;color:#1f9d4c;background:#e6f9ec;border-radius:999px;padding:10px 24px">This month</div></div>
+ <div id="bars" style="position:absolute;left:50px;right:50px;bottom:40px;height:250px;display:flex;align-items:flex-end;justify-content:space-between"></div>
+ <svg id="trend" width="760" height="250" style="position:absolute;left:50px;bottom:40px;overflow:visible"><path id="tpath" d="" stroke="#1d211c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const bars=panel.querySelector('#bars');const BH=[.34,.48,.40,.62,.70,.92];
+const barEls=BH.map((h,i)=>{const b=el('div','',bars);b.style.cssText=`width:96px;border-radius:22px;background:${i==BH.length-1?'linear-gradient(#7dff8a,#22c55e)':'#e4e8e1'};height:0px`;if(i==BH.length-1)b.style.boxShadow='0 0 30px rgba(60,230,100,.55)';return b});
+const m3pill=el('div','pill darkpill',m3);m3pill.style.cssText+='left:150px;top:1270px;width:780px;height:190px;border-radius:60px;justify-content:flex-start;padding-left:34px';
+m3pill.innerHTML=`<div style="position:relative;width:128px;height:128px"><svg width="128" height="128" viewBox="0 0 160 160" style="position:absolute;inset:0;overflow:visible">
+ <circle cx="80" cy="80" r="62" stroke="#3b4048" stroke-width="24" fill="none"/>
+ <circle id="ring3" cx="80" cy="80" r="62" stroke="#43e660" stroke-width="24" fill="none" stroke-linecap="round" transform="rotate(-90 80 80)" stroke-dasharray="389.6" stroke-dashoffset="389.6" style="filter:drop-shadow(0 0 14px rgba(80,255,110,.85))"/></svg>
+ <div id="chk3" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;color:#43e660">✓</div></div>
+ <div style="margin-left:36px"><div id="a1" style="font-size:58px;font-weight:800;letter-spacing:-2px">Analysed</div><div id="a2" style="font-size:34px;font-weight:500;color:#aab1ba">every month, every reel</div></div>`;
+const nxt=el('div','pill chip',m3,'Next month <span style="margin-left:16px;color:#22c55e;font-weight:800">→ better content</span>');
+nxt.style.left='150px';nxt.style.top='1490px';nxt.style.width='780px';
+
+// ---- CTA
+const cta=document.getElementById('cta');
+const ctaT=el('div','abs',cta);ctaT.style.cssText+='left:0;width:1080px;top:1060px;text-align:center';
+ctaT.innerHTML=`<div class="label" style="font-size:44px;color:#5d6459">Need marketing for</div><div style="font-family:IT;font-style:italic;font-weight:800;font-size:112px;letter-spacing:-4px;color:#1d211c;line-height:1">your business?</div>`;
+const ctaPill=el('div','pill darkpill',cta);ctaPill.style.cssText+='left:170px;top:1310px;width:740px;height:170px;border-radius:85px';
+ctaPill.innerHTML=`<div id="pring" style="position:absolute;left:34px;top:25px;width:120px;height:120px;border-radius:50%;background:#43e660;display:flex;align-items:center;justify-content:center;box-shadow:0 0 34px rgba(67,230,96,.85)">
+<svg width="60" height="60" viewBox="0 0 24 24" fill="#0f1a12"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z"/></svg></div>
+<div id="pulse" style="position:absolute;left:34px;top:25px;width:120px;height:120px;border-radius:50%;border:5px solid #43e660"></div>
+<div style="margin-left:150px;font-size:76px;font-weight:800;letter-spacing:-2px">CALL NOW</div>`;
+const ctaNum=el('div','abs',cta);ctaNum.style.cssText+='left:0;width:1080px;top:1505px;text-align:center;font-family:IT;font-weight:700;font-size:64px;letter-spacing:-1px;color:#1d211c';
+ctaNum.textContent=CFG.phone||'';
+const chev=el('div','abs',cta);chev.style.cssText+='left:490px;top:1520px;width:100px;height:160px';
+chev.innerHTML=[0,1,2].map(i=>`<svg class="cv" width="100" height="60" viewBox="0 0 100 60" style="position:absolute;left:0;top:${i*48}px"><path d="M14 12 L50 44 L86 12" stroke="#22c55e" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join('');
+if(CFG.phone){chev.style.top='1610px'}
+
+// ---- dark cards
+function bokehSet(parent,list){return list.map(([x,y,r,c,a])=>{const b=el('div','bokeh',parent);b.style.cssText+=`left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px;background:radial-gradient(circle at 40% 40%,${c} 0%,${c.replace(/[\d.]+\)$/,'0)')} 70%);opacity:${a}`;b._p=[x,y,r];return b})}
+const d1=document.getElementById('d1');
+const d1b=bokehSet(d1,[[160,420,260,'rgba(90,255,110,1)',.22],[940,1500,300,'rgba(255,120,50,1)',.18],[880,380,120,'rgba(255,255,255,1)',.06]]);
+const d1n=el('div','abs anton',d1,'01');d1n.style.cssText+='left:0;width:1080px;text-align:center;top:470px;font-size:640px;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.16);text-shadow:none';
+const d1w=el('div','abs anton',d1,'FIRST');d1w.style.cssText+='left:0;width:1080px;text-align:center;top:790px;font-size:330px';
+const d1s=el('div','abs small',d1,'step');d1s.style.cssText+='left:0;width:1080px;text-align:center;top:700px;font-size:54px;letter-spacing:8px;text-transform:uppercase;color:rgba(200,255,170,.95)';
+
+const d2=document.getElementById('d2');
+const d2b=bokehSet(d2,[[900,380,300,'rgba(90,255,110,1)',.20],[120,1450,340,'rgba(255,120,50,1)',.16],[860,1640,160,'rgba(90,255,110,1)',.12],[180,300,110,'rgba(255,255,255,1)',.05]]);
+const d2h=el('div','abs small',d2,'we handle your');d2h.style.cssText+='left:0;width:1080px;text-align:center;top:520px';
+const D2W=[['CONTENT',7.35],['EDITING',8.06],['SHOOTING',8.60],['POSTING',9.28]];
+const d2w=D2W.map(([w])=>{const e=el('div','abs anton',d2,w);e.style.cssText+='left:0;width:1080px;text-align:center;font-size:230px;top:0;transform-origin:50% 60%';return e});
+const d2ul=el('div','abs',d2);d2ul.style.cssText+='height:12px;border-radius:6px;background:linear-gradient(90deg,#9dff6a,#2fe06a);box-shadow:0 0 22px rgba(80,255,110,.9)';
+const d2flash=el('div','abs',d2);d2flash.style.cssText+='inset:0;background:#fff;opacity:0';
+
+const d3=document.getElementById('d3');
+const d3b=bokehSet(d3,[[150,500,320,'rgba(90,255,110,1)',.18],[960,1380,340,'rgba(255,120,50,1)',.17],[900,420,130,'rgba(255,255,255,1)',.05]]);
+const d3h=el('div','abs small',d3,'not just');d3h.style.cssText+='left:0;width:1080px;text-align:center;top:560px';
+const d3c=el('div','abs anton',d3,'CONTENT');d3c.style.cssText+='left:0;width:1080px;text-align:center;top:640px;font-size:250px';
+const d3x=el('div','abs',d3);d3x.style.cssText+='left:150px;top:765px;height:16px;border-radius:8px;background:#ff5a3c;box-shadow:0 0 24px rgba(255,90,60,.9);width:0';
+const d3s=el('div','abs anton green',d3,'STRATEGY');d3s.style.cssText+='left:0;width:1080px;text-align:center;top:930px;font-size:250px;transform-origin:50% 50%';
+const d3i=el('div','pill chip',d3,'<span style="color:#22c55e;margin-right:14px;font-weight:800">↑</span>improves too');d3i.style.cssText+='left:290px;top:1230px;width:500px;background:#fff';
+
+// ================= render =================
+function render(t){
+  const out={t,video:null,bg:false,leak:0};
+  // ---- which mode
+  let dark=DARK.find(d=>t>=d.t0&&t<d.t1);
+  let morph=MORPHS.find(m=>t>=m.t0&&t<m.t1);
+  ['d1','d2','d3'].forEach(id=>show(document.getElementById(id),dark&&dark.id===id));
+  show(document.getElementById('whiteBG'),!!morph&&!dark);
+  show(document.getElementById('vshadow'),!!morph&&!dark);
+  // video geometry
+  let Z=zoomAt(t);
+  if(!dark){
+    let rect=FULL,p=0;
+    if(morph){
+      const pin=eInOutCubic(prog(t,morph.t0,morph.t0+morph.inD));
+      const pout=morph.outD>0?eInOutCubic(prog(t,morph.t1-morph.outD,morph.t1)):0;
+      p=pin*(1-pout);
+      rect=rectLerp(FULL,morph.win,p);
+      out.bg=p>0.001;
+      const vs=document.getElementById('vshadow');
+      vs.style.left=rect.x+'px';vs.style.top=rect.y+'px';vs.style.width=rect.w+'px';vs.style.height=rect.h+'px';vs.style.borderRadius=rect.r+'px';vs.style.opacity=p;
+    }
+    // inside window: show face; zoom eases toward window zoom
+    const zWin=morph?(morph.win.w<400?0.62:0.86):Z;
+    out.video={x:rect.x,y:rect.y,w:rect.w,h:rect.h,r:rect.r,Z:lerp(Z,zWin,p),focusY:lerp(0.43,0.47,p),morph:p};
+  }
+  // ---- captions
+  capEls.forEach((c,i)=>{
+    const [t0,t1,sm,key,kT,style]=CAPS[i];
+    const on=t>=t0-0.01&&t<t1+0.01&&!(morph&&prog(t,morph.t0,morph.t0+.12)>0&&t<morph.t1)&&!dark;
+    show(c.box,on); if(!on) return;
+    // whole-box exit
+    const ex=1-prog(t,t1-.12,t1);
+    c.box.style.opacity=ex; c.box.style.filter=ex<1?`blur(${((1-ex)*10).toFixed(1)}px)`:'none';
+    // small words stagger blur-in
+    c.words.forEach((w,j)=>{const ws=t0+j*0.07; const a=eOutCubic(prog(t,ws,ws+.22));
+      w.style.opacity=a; w.style.filter=a<1?`blur(${((1-a)*10).toFixed(1)}px)`:'none'; w.style.transform=`translateY(${((1-a)*18).toFixed(1)}px)`});
+    // key: pop with 3D tilt + blur
+    const a=prog(t,kT,kT+.26), ea=eOutBack(a), eb=eOutCubic(a);
+    c.k.style.opacity=clamp(a*2.2);
+    const sc=lerp(1.35,1,ea); const rx=lerp(-55,0,eb);
+    c.k.style.transform=`perspective(900px) rotateX(${rx.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+    c.k.style.filter=eb<1?`blur(${((1-eb)*16).toFixed(1)}px)`:'none';
+    // gentle glow breathing after landing
+    if(a>=1 && style!=='script'){const g=0.85+0.15*Math.sin((t-kT)*6); c.k.style.opacity=g+0.15;}
+  });
+
+  // ---- M1 services
+  {const on=t>=1.92&&t<3.04; show(m1,on);
+   if(on){fadeBlur(m1lab,t,2.05,3.0,{inD:.2,outD:.15});
+     m1chips.forEach((p,i)=>{const s=2.10+i*0.085; const a=prog(t,s,s+.28); const e=eOutBack(a); const ex=1-prog(t,2.86,3.0);
+       p.style.opacity=Math.min(clamp(a*2.5),ex); p.style.transform=`perspective(1000px) translateY(${((1-e)*90).toFixed(1)}px) rotateX(${((1-eOutCubic(a))*-70).toFixed(1)}deg) scale(${lerp(.7,1,e).toFixed(3)})`;
+       p.style.filter=a<1?`blur(${((1-eOutCubic(a))*10).toFixed(1)}px)`:'none';});}}
+  // ---- M2 research
+  {const on=t>=5.64&&t<7.32; show(m2,on);
+   if(on){fadeBlur(sbar,t,5.78,99,{inD:.28,y:60,scale0:.9});
+     const txt='your business'; const n=Math.floor(clamp((t-5.95)/0.45)*txt.length); document.getElementById('stxt').textContent=txt.slice(0,n);
+     document.getElementById('scur').style.opacity=(Math.floor(t*4)%2)?1:.15;
+     fadeBlur(m2pill,t,6.0,99,{inD:.3,y:80,scale0:.88});
+     const rp=eInOutCubic(prog(t,6.05,6.46)); document.getElementById('ring2').setAttribute('stroke-dashoffset',(389.6*(1-rp)).toFixed(1));
+     document.getElementById('pct2').textContent=Math.round(rp*100)+'%';
+     document.getElementById('rs1').textContent=rp>=1?'Research done':'Researching';
+     m2tags.forEach((p,i)=>{const s=6.50+i*0.12; const a=prog(t,s,s+.3); const e=eOutBack(a);
+       p.style.opacity=clamp(a*2.5); p.style.transform=`perspective(1000px) translateY(${((1-e)*70).toFixed(1)}px) rotateX(${((1-eOutCubic(a))*-70).toFixed(1)}deg) scale(${lerp(.7,1,e).toFixed(3)})`;
+       p.style.filter=a<1?`blur(${((1-eOutCubic(a))*10).toFixed(1)}px)`:'none'});
+     fadeBlur(m2cap,t,6.86,99,{inD:.3,y:40,blur:16});
+   }}
+  // ---- M3 analytics
+  {const on=t>=11.88&&t<15.18; show(m3,on);
+   if(on){const ex=15.0;
+     fadeBlur(panel,t,12.10,15.14,{inD:.32,y:90,scale0:.9,outD:.14});
+     barEls.forEach((b,i)=>{const s=12.66+i*0.09; const a=eOutBack(prog(t,s,s+.35)); b.style.height=(Math.max(0,a)*BH[i]*230).toFixed(1)+'px'});
+     // trend line through bar tops
+     const tp=eInOutCubic(prog(t,13.2,13.8)); const pts=BH.map((h,i)=>[48+i*(760-96)/5,250-h*230-30]);
+     let d='';const seg=tp*(pts.length-1);for(let i=0;i<pts.length;i++){if(i>seg+1e-6){const k=Math.floor(seg),f=seg-k;if(k<pts.length-1){const x=lerp(pts[k][0],pts[k+1][0],f),y=lerp(pts[k][1],pts[k+1][1],f);d+=` L${x.toFixed(1)},${y.toFixed(1)}`}break}d+=(i?' L':'M')+pts[i][0].toFixed(1)+','+pts[i][1].toFixed(1)}
+     document.getElementById('tpath').setAttribute('d',tp>0?d:'');
+     fadeBlur(m3pill,t,13.84,15.14,{inD:.3,y:70,scale0:.88,outD:.14});
+     const rp=eInOutCubic(prog(t,13.95,14.40)); document.getElementById('ring3').setAttribute('stroke-dashoffset',(389.6*(1-rp)).toFixed(1));
+     const ck=document.getElementById('chk3'); ck.style.opacity=prog(t,14.35,14.45); ck.style.transform=`scale(${lerp(.4,1,eOutBack(prog(t,14.35,14.6)))})`;
+     document.getElementById('a1').textContent=rp>=1?'Analysed':'Analysing…';
+     fadeBlur(nxt,t,14.46,15.14,{inD:.3,y:60,scale0:.9,outD:.14});
+     document.getElementById('mchip').textContent=t>=14.46?'Next month ↑':'This month';
+   }}
+  // ---- CTA
+  {const on=t>=21.74; show(cta,on);
+   if(on){fadeBlur(ctaT,t,21.95,99,{inD:.32,y:50,blur:16});
+     fadeBlur(ctaPill,t,22.30,99,{inD:.34,y:90,scale0:.85,ease:eOutBack});
+     const ph=((t-22.3)%1.1)/1.1; const pu=document.getElementById('pulse'); pu.style.transform=`scale(${1+ph*0.9})`; pu.style.opacity=t>22.4?(1-ph)*.9:0;
+     document.getElementById('pring').style.transform=`rotate(${Math.sin(t*14)*(t%1.1<.35?9:0)}deg)`;
+     fadeBlur(ctaNum,t,22.80,99,{inD:.3,y:30});
+     [...chev.children].forEach((c,i)=>{const ph=((t-22.8)*1.6-i*0.22); const v=ph<0?0:(Math.sin(ph*Math.PI*2-Math.PI/2)*.5+.5); c.style.opacity=t<22.8?0:(.25+.75*v)});
+   }}
+  // ---- dark cards
+  const breathe=(bs,t)=>bs.forEach((b,i)=>{const [x,y,r]=b._p;b.style.transform=`translate(${Math.sin(t*0.9+i)*24}px,${Math.cos(t*0.7+i*2)*30}px) scale(${1+0.05*Math.sin(t*1.3+i)})`});
+  if(dark&&dark.id==='d1'){breathe(d1b,t);
+    const a=prog(t,4.30,4.44); const e=eOutExpo(a);
+    d1w.style.transform=`perspective(1200px) rotateX(${lerp(70,0,e)}deg) scale(${lerp(1.6,1,e)})`; d1w.style.filter=`blur(${((1-e)*18).toFixed(1)}px)`; d1w.style.opacity=clamp(a*3);
+    d1n.style.transform=`scale(${lerp(.85,1.06,prog(t,4.3,4.63))})`; d1n.style.opacity=.9*eOutCubic(prog(t,4.32,4.5));
+    fadeBlur(d1s,t,4.36,99,{inD:.18,y:20});
+  }
+  if(dark&&dark.id==='d2'){breathe(d2b,t);
+    fadeBlur(d2h,t,7.32,99,{inD:.25,y:20});
+    let cur=-1; D2W.forEach(([w,ts],i)=>{if(t>=ts)cur=i});
+    const baseY=650, step=215;
+    d2w.forEach((e,i)=>{const ts=D2W[i][1]; if(t<ts){e.style.opacity=0;return}
+      const a=prog(t,ts,ts+.20), ea=eOutExpo(a);
+      // position: stack grows downward; when more than 3 words, shift whole stack up
+      const nShown=cur+1; const shift=Math.max(0,nShown-3)*step;
+      const prevShift=Math.max(0,cur-3)*step; const sp=eOutExpo(prog(t,D2W[cur][1],D2W[cur][1]+.22));
+      const sh=lerp(prevShift,shift,sp);
+      const y=baseY+i*step-sh;
+      const isCur=i===cur;
+      e.style.top=y+'px';
+      e.style.opacity=(isCur?1:0.30)*clamp(a*3);
+      e.style.transform=`perspective(1200px) translateY(${((1-ea)*120).toFixed(1)}px) rotateX(${lerp(-75,0,ea).toFixed(1)}deg) scale(${lerp(1.25,1,ea).toFixed(3)})`;
+      e.style.filter=ea<1?`blur(${((1-ea)*16).toFixed(1)}px)`:'none';
+      if(isCur){ // underline
+        const w=e.scrollWidth? e.firstChild: null;
+      }
+    });
+    // header moves with stack
+    const shiftH=Math.max(0,cur-2)*step; const spH=eOutExpo(prog(t,D2W[Math.max(cur,0)][1],D2W[Math.max(cur,0)][1]+.22));
+    d2h.style.top=(520-lerp(Math.max(0,cur-3)*step,shiftH,spH))+'px';
+    d2h.style.opacity=cur>=3?clamp(1-spH):1;
+    // underline under current word
+    if(cur>=0){const e=d2w[cur]; const r=e.getBoundingClientRect(); const range=document.createRange(); range.selectNodeContents(e); const tr=range.getBoundingClientRect();
+      const up=eOutExpo(prog(t,D2W[cur][1]+.08,D2W[cur][1]+.40)); const top=parseFloat(e.style.top)+230+6;
+      d2ul.style.top=top+'px'; d2ul.style.left=(540-tr.width/2)+'px'; d2ul.style.width=(tr.width*up)+'px'; d2ul.style.opacity=up>0?1:0}
+    d2flash.style.opacity=t>=8.60?0.85*(1-eOutCubic(prog(t,8.60,8.78))):0;
+  }
+  if(dark&&dark.id==='d3'){breathe(d3b,t);
+    fadeBlur(d3h,t,17.76,99,{inD:.22,y:20});
+    {const a=prog(t,17.85,18.07),ea=eOutExpo(a); d3c.style.opacity=clamp(a*3)*(t>18.62?lerp(1,.42,prog(t,18.62,18.8)):1);
+     d3c.style.transform=`perspective(1200px) rotateX(${lerp(-70,0,ea)}deg) scale(${lerp(1.3,1,ea)})`; d3c.style.filter=ea<1?`blur(${((1-ea)*16).toFixed(1)}px)`:'none';}
+    {const range=document.createRange(); range.selectNodeContents(d3c); const tr=range.getBoundingClientRect(); const sp=eOutExpo(prog(t,18.60,18.82));
+     d3x.style.left=(540-tr.width/2-20)+'px'; d3x.style.width=((tr.width+40)*sp)+'px';}
+    {const a=prog(t,19.04,19.28),ea=eOutExpo(a); d3s.style.opacity=clamp(a*3);
+     d3s.style.transform=`perspective(1200px) rotateX(${lerp(75,0,ea)}deg) scale(${lerp(1.5,1,ea)})`; d3s.style.filter=ea<1?`blur(${((1-ea)*18).toFixed(1)}px)`:'none';}
+    {const a=prog(t,19.74,20.0),e=eOutBack(a); d3i.style.opacity=clamp(a*2.5); d3i.style.transform=`translateY(${((1-e)*60).toFixed(1)}px) scale(${lerp(.7,1,e).toFixed(3)})`;}
+  }
+  // leaks (screen-blend burns, applied by compositor): peaks at scene changes
+  const LK=[[0.0,0,.34,.55],[4.30,.12,.22,1],[7.32,.12,.26,1],[9.60,.12,.26,.9],[17.74,.12,.26,1],[20.26,.12,.26,.9]];
+  let lk=0,lkOff=0; LK.forEach(([tp,ri,ro,amp],i)=>{let v=0; if(t<tp) v=t>=tp-ri?eInCubic(prog(t,tp-ri,tp)):0; else v=1-eOutCubic(prog(t,tp,tp+ro)); if(ri===0&&t<tp)v=0; if(v*amp>lk){lk=v*amp;lkOff=i}});
+  out.leak=lk; out.leakIdx=lkOff;
+  out.flash=0;
+  out.anyFG=true;
+  return out;
+}
+window.render=render; window.END=END;
+</script></body></html>
