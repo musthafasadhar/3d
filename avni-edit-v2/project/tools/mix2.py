@@ -42,9 +42,9 @@ def place(bus, clip, t, gain_db=0.0, fade_out=None, max_len=None, fade_in=0.0):
 voice_chain = ("highpass=f=75,afftdn=nr=8:nf=-30:tn=1,"
                "equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3800:t=q:w=1.0:g=2.5,equalizer=f=10000:t=q:w=0.8:g=1.5,"
                "acompressor=threshold=-20dB:ratio=3:attack=6:release=120:makeup=2,alimiter=limit=0.89")
-voice = load(S + "/audio/voice_repaired.wav", af=voice_chain)
+voice = load(S + "/audio/vf_h.wav", af=voice_chain)
 vbus = buf(); place(vbus, voice, 0.0)
-e = int(56.05 * SR); vbus[e - int(0.08 * SR):e] *= np.linspace(1, 0, int(0.08 * SR))[:, None]; vbus[e:] = 0
+e = int(56.36 * SR); vbus[e - int(0.08 * SR):e] *= np.linspace(1, 0, int(0.08 * SR))[:, None]; vbus[e:] = 0
 
 # ---------------- music ----------------
 mbus = buf()

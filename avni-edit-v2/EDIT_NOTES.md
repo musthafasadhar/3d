@@ -113,3 +113,10 @@ Check these moments on headphones and once on a phone speaker:
 3. 8.6–9.3 s: the five clock ticks on the day dots.
 4. 28.6–28.8 s: the riser, flash and bass drop. Is the drop on the frame?
 5. 48.8–49.8 s: the AVANI keystrokes and the send.
+
+## 6. Fix: last word (audio only)
+The raw clip stops halfway through the last word, at "…download chesukon". The "-ndi" was
+taken from the speaker's own "review ki randi" (9.62–9.92 s), level-matched and joined at
+55.99 s (`tools/fixend.py`). The voice now ends at 56.36 s. The video stream was copied
+without re-encoding, and nothing before 55.9 s changed. Whisper now reads the line as
+"E-ARP ని డాఉన్లోడేస్కండి".
