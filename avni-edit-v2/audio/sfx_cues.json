@@ -1,0 +1,625 @@
+[
+ {
+  "t": 0.0,
+  "sfx": 2902,
+  "gain_db": -9,
+  "align": "start",
+  "note": "open: cinematic impact under flash + punch-in"
+ },
+ {
+  "t": 0.12,
+  "sfx": 1464,
+  "gain_db": -15,
+  "align": "peak",
+  "note": "punch settle"
+ },
+ {
+  "t": 0.3,
+  "sfx": 3005,
+  "gain_db": -20,
+  "align": "start",
+  "note": "YOUR PATIENT letters land"
+ },
+ {
+  "t": 2.1,
+  "sfx": 1490,
+  "gain_db": -11,
+  "align": "peak",
+  "note": "whip to waiting-room b-roll"
+ },
+ {
+  "t": 2.47,
+  "sfx": 1031,
+  "gain_db": -16,
+  "align": "start",
+  "note": "HOSPITAL glitch"
+ },
+ {
+  "t": 3.85,
+  "sfx": 1492,
+  "gain_db": -11,
+  "align": "peak",
+  "note": "whip back to camera"
+ },
+ {
+  "t": 4.14,
+  "sfx": 2299,
+  "gain_db": -12,
+  "align": "arrive",
+  "note": "NO MISTAKE hit"
+ },
+ {
+  "t": 5.4,
+  "sfx": 784,
+  "gain_db": -13,
+  "align": "end",
+  "note": "reverse swell into the flash"
+ },
+ {
+  "t": 5.62,
+  "sfx": 2303,
+  "gain_db": -8,
+  "align": "arrive",
+  "note": "WHY? sub hit, music out"
+ },
+ {
+  "t": 6.385,
+  "sfx": 1461,
+  "gain_db": -14,
+  "align": "peak",
+  "note": "colour back"
+ },
+ {
+  "t": 7.56,
+  "sfx": 2568,
+  "gain_db": -17,
+  "align": "start",
+  "note": "SIMPLE"
+ },
+ {
+  "t": 8.1,
+  "sfx": 1468,
+  "gain_db": -11,
+  "align": "peak",
+  "note": "whip to white 5-days scene"
+ },
+ {
+  "t": 8.62,
+  "sfx": 1061,
+  "gain_db": -15,
+  "align": "arrive",
+  "note": "day dot 1"
+ },
+ {
+  "t": 8.79,
+  "sfx": 1061,
+  "gain_db": -16,
+  "align": "arrive",
+  "note": "day dot 2"
+ },
+ {
+  "t": 8.96,
+  "sfx": 1061,
+  "gain_db": -15,
+  "align": "arrive",
+  "note": "day dot 3"
+ },
+ {
+  "t": 9.13,
+  "sfx": 1061,
+  "gain_db": -16,
+  "align": "arrive",
+  "note": "day dot 4"
+ },
+ {
+  "t": 9.3,
+  "sfx": 1061,
+  "gain_db": -15,
+  "align": "arrive",
+  "note": "day dot 5"
+ },
+ {
+  "t": 9.1,
+  "sfx": 2998,
+  "gain_db": -19,
+  "align": "start",
+  "note": "pen on calendar"
+ },
+ {
+  "t": 10.2,
+  "sfx": 3115,
+  "gain_db": -11,
+  "align": "peak",
+  "note": "whip back"
+ },
+ {
+  "t": 10.3,
+  "sfx": 2299,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "DAY 5"
+ },
+ {
+  "t": 10.93,
+  "sfx": 1022,
+  "gain_db": -15,
+  "align": "start",
+  "note": "FORGOT glitch"
+ },
+ {
+  "t": 11.54,
+  "sfx": 1471,
+  "gain_db": -11,
+  "align": "peak",
+  "note": "whip to phone b-roll"
+ },
+ {
+  "t": 11.95,
+  "sfx": 2621,
+  "gain_db": -18,
+  "align": "start",
+  "note": "ghost call card rises"
+ },
+ {
+  "t": 13.27,
+  "sfx": 2952,
+  "gain_db": -13,
+  "align": "start",
+  "note": "NO CALL glitch break + flash"
+ },
+ {
+  "t": 14.24,
+  "sfx": 2908,
+  "gain_db": -10,
+  "align": "arrive",
+  "note": "DAY 10 slam"
+ },
+ {
+  "t": 14.55,
+  "sfx": 1063,
+  "gain_db": -20,
+  "align": "start",
+  "note": "clock run under the number"
+ },
+ {
+  "t": 15.1,
+  "sfx": 174,
+  "gain_db": -12,
+  "align": "peak",
+  "note": "whip to fever card"
+ },
+ {
+  "t": 15.15,
+  "sfx": 490,
+  "gain_db": -11,
+  "align": "arrive",
+  "note": "heartbeat on FEVER"
+ },
+ {
+  "t": 15.95,
+  "sfx": 1469,
+  "gain_db": -13,
+  "align": "peak",
+  "note": "whip to thermometer"
+ },
+ {
+  "t": 16.3,
+  "sfx": 3120,
+  "gain_db": -15,
+  "align": "start",
+  "note": "into the map"
+ },
+ {
+  "t": 16.42,
+  "sfx": 2577,
+  "gain_db": -19,
+  "align": "start",
+  "note": "home pin"
+ },
+ {
+  "t": 16.6,
+  "sfx": 2637,
+  "gain_db": -16,
+  "align": "start",
+  "note": "route draws"
+ },
+ {
+  "t": 17.02,
+  "sfx": 2577,
+  "gain_db": -18,
+  "align": "start",
+  "note": "hospital pin"
+ },
+ {
+  "t": 17.88,
+  "sfx": 2299,
+  "gain_db": -15,
+  "align": "arrive",
+  "note": "FAR"
+ },
+ {
+  "t": 18.38,
+  "sfx": 166,
+  "gain_db": -16,
+  "align": "peak",
+  "note": "short route to clinic"
+ },
+ {
+  "t": 18.57,
+  "sfx": 3124,
+  "gain_db": -18,
+  "align": "start",
+  "note": "clinic pin"
+ },
+ {
+  "t": 18.78,
+  "sfx": 2380,
+  "gain_db": -17,
+  "align": "start",
+  "note": "clinic card"
+ },
+ {
+  "t": 19.62,
+  "sfx": 2626,
+  "gain_db": -15,
+  "align": "start",
+  "note": "circle wipe back to camera"
+ },
+ {
+  "t": 20.4,
+  "sfx": 2919,
+  "gain_db": -12,
+  "align": "arrive",
+  "note": "drop to B&W, NEVER"
+ },
+ {
+  "t": 21.35,
+  "sfx": 490,
+  "gain_db": -16,
+  "align": "arrive",
+  "note": "heartbeat"
+ },
+ {
+  "t": 22.2,
+  "sfx": 490,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "heartbeat"
+ },
+ {
+  "t": 23.8,
+  "sfx": 490,
+  "gain_db": -15,
+  "align": "arrive",
+  "note": "heartbeat"
+ },
+ {
+  "t": 25.1,
+  "sfx": 490,
+  "gain_db": -16,
+  "align": "arrive",
+  "note": "heartbeat"
+ },
+ {
+  "t": 26.8,
+  "sfx": 490,
+  "gain_db": -15,
+  "align": "arrive",
+  "note": "heartbeat"
+ },
+ {
+  "t": 23.8,
+  "sfx": 2150,
+  "gain_db": -16,
+  "align": "arrive",
+  "note": "THEY LEFT"
+ },
+ {
+  "t": 26.82,
+  "sfx": 1021,
+  "gain_db": -15,
+  "align": "start",
+  "note": "NO ONE glitch"
+ },
+ {
+  "t": 28.66,
+  "sfx": 790,
+  "gain_db": -12,
+  "align": "end",
+  "note": "riser into the turn"
+ },
+ {
+  "t": 28.62,
+  "sfx": 1143,
+  "gain_db": -9,
+  "align": "arrive",
+  "note": "flash + colour + music drop"
+ },
+ {
+  "t": 30.18,
+  "sfx": 2299,
+  "gain_db": -12,
+  "align": "arrive",
+  "note": "WINS"
+ },
+ {
+  "t": 30.2,
+  "sfx": 3116,
+  "gain_db": -20,
+  "align": "start",
+  "note": "WINS shimmer"
+ },
+ {
+  "t": 31.155,
+  "sfx": 3161,
+  "gain_db": -13,
+  "align": "peak",
+  "note": "cut"
+ },
+ {
+  "t": 31.4,
+  "sfx": 2618,
+  "gain_db": -14,
+  "align": "start",
+  "note": "cut-out pops forward"
+ },
+ {
+  "t": 32.16,
+  "sfx": 2655,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "KEEPS THEM"
+ },
+ {
+  "t": 33.82,
+  "sfx": 2639,
+  "gain_db": -13,
+  "align": "peak",
+  "note": "back from cut-out"
+ },
+ {
+  "t": 34.12,
+  "sfx": 2669,
+  "gain_db": -16,
+  "align": "start",
+  "note": "INTERESTING PART swell"
+ },
+ {
+  "t": 35.4,
+  "sfx": 1481,
+  "gain_db": -10,
+  "align": "peak",
+  "note": "whip into the 3D card wall"
+ },
+ {
+  "t": 35.45,
+  "sfx": 2578,
+  "gain_db": -17,
+  "align": "start",
+  "note": "board opens"
+ },
+ {
+  "t": 35.75,
+  "sfx": 2568,
+  "gain_db": -19,
+  "align": "start",
+  "note": "row 1"
+ },
+ {
+  "t": 35.88,
+  "sfx": 2568,
+  "gain_db": -20,
+  "align": "start",
+  "note": "row 2"
+ },
+ {
+  "t": 36.01,
+  "sfx": 2568,
+  "gain_db": -19,
+  "align": "start",
+  "note": "row 3"
+ },
+ {
+  "t": 36.14,
+  "sfx": 2568,
+  "gain_db": -20,
+  "align": "start",
+  "note": "row 4"
+ },
+ {
+  "t": 36.27,
+  "sfx": 2568,
+  "gain_db": -19,
+  "align": "start",
+  "note": "row 5"
+ },
+ {
+  "t": 36.4,
+  "sfx": 2520,
+  "gain_db": -18,
+  "align": "start",
+  "note": "DUE"
+ },
+ {
+  "t": 38.02,
+  "sfx": 2946,
+  "gain_db": -15,
+  "align": "start",
+  "note": "MISSED shake"
+ },
+ {
+  "t": 39.06,
+  "sfx": 168,
+  "gain_db": -12,
+  "align": "peak",
+  "note": "to admin view"
+ },
+ {
+  "t": 39.42,
+  "sfx": 2299,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "CLEARLY"
+ },
+ {
+  "t": 39.62,
+  "sfx": 2357,
+  "gain_db": -20,
+  "align": "start",
+  "note": "chip"
+ },
+ {
+  "t": 40.7,
+  "sfx": 1464,
+  "gain_db": -12,
+  "align": "peak",
+  "note": "back to camera"
+ },
+ {
+  "t": 42.5,
+  "sfx": 645,
+  "gain_db": -15,
+  "align": "end",
+  "note": "synth riser into the logo"
+ },
+ {
+  "t": 42.52,
+  "sfx": 2900,
+  "gain_db": -8,
+  "align": "arrive",
+  "note": "LOGO impact"
+ },
+ {
+  "t": 42.56,
+  "sfx": 2626,
+  "gain_db": -17,
+  "align": "start",
+  "note": "logo strokes draw"
+ },
+ {
+  "t": 43.0,
+  "sfx": 3123,
+  "gain_db": -18,
+  "align": "start",
+  "note": "logo fills"
+ },
+ {
+  "t": 44.17,
+  "sfx": 1490,
+  "gain_db": -12,
+  "align": "peak",
+  "note": "back to camera, new setup"
+ },
+ {
+  "t": 44.32,
+  "sfx": 2299,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "OUR"
+ },
+ {
+  "t": 45.88,
+  "sfx": 2636,
+  "gain_db": -14,
+  "align": "peak",
+  "note": "OUR -> YOUR swap"
+ },
+ {
+  "t": 45.92,
+  "sfx": 2655,
+  "gain_db": -16,
+  "align": "arrive",
+  "note": "YOUR"
+ },
+ {
+  "t": 47.48,
+  "sfx": 2573,
+  "gain_db": -18,
+  "align": "start",
+  "note": "comment bar slides in"
+ },
+ {
+  "t": 48.78,
+  "sfx": 2541,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "key A"
+ },
+ {
+  "t": 48.89,
+  "sfx": 2541,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "key V"
+ },
+ {
+  "t": 49.0,
+  "sfx": 2541,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "key A"
+ },
+ {
+  "t": 49.11,
+  "sfx": 2541,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "key N"
+ },
+ {
+  "t": 49.22,
+  "sfx": 2541,
+  "gain_db": -14,
+  "align": "arrive",
+  "note": "key I"
+ },
+ {
+  "t": 48.74,
+  "sfx": 2655,
+  "gain_db": -16,
+  "align": "arrive",
+  "note": "AVANI word lands"
+ },
+ {
+  "t": 49.75,
+  "sfx": 2354,
+  "gain_db": -15,
+  "align": "start",
+  "note": "send"
+ },
+ {
+  "t": 50.45,
+  "sfx": 1492,
+  "gain_db": -12,
+  "align": "peak",
+  "note": "whip, new setup"
+ },
+ {
+  "t": 51.62,
+  "sfx": 2303,
+  "gain_db": -11,
+  "align": "arrive",
+  "note": "NEXT LEVEL"
+ },
+ {
+  "t": 53.3,
+  "sfx": 2622,
+  "gain_db": -14,
+  "align": "start",
+  "note": "frame shrinks to card"
+ },
+ {
+  "t": 53.86,
+  "sfx": 3116,
+  "gain_db": -18,
+  "align": "start",
+  "note": "end logo"
+ },
+ {
+  "t": 54.32,
+  "sfx": 3124,
+  "gain_db": -16,
+  "align": "start",
+  "note": "button"
+ }
+]

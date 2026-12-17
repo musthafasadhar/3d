@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/local.css">
+<style>
+:root{--deep:#133C31;--deep2:#0B2A22;--em:#168567;--green:#33A86E;--mint:#F5FFFB;--mint2:#E3F3EA;--leaf:#32D58B;--coral:#FF5A45;--ink:#0E2E26}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#0B2A22}
+#world{position:absolute;inset:0;will-change:transform}
+.abs{position:absolute}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.hide{display:none}
+.center{left:0;width:1080px;text-align:center}
+.serif{font-family:'Gelasio',Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-0.01em;white-space:nowrap}
+.anton{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;line-height:.9;letter-spacing:.005em;white-space:nowrap}
+.inter{font-family:'Inter Tight',Arial,sans-serif;font-weight:900;letter-spacing:-0.055em;line-height:.86;white-space:nowrap}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:700}
+.lt{display:inline-block;white-space:pre}
+.flexrow{justify-content:center;gap:22px}
+/* glow looks (pinA), brand-tinted */
+.gW{color:#fff;text-shadow:0 0 14px rgba(170,255,215,.55),0 0 46px rgba(60,225,150,.4),0 10px 30px rgba(0,0,0,.35)}
+.gG{color:#EFFFF6;text-shadow:0 0 12px rgba(90,255,175,.95),0 0 40px rgba(40,230,140,.75),0 0 100px rgba(30,200,120,.45)}
+.gR{color:#FFF1EA;text-shadow:0 0 12px rgba(255,105,70,.95),0 0 40px rgba(255,80,50,.75),0 0 100px rgba(255,60,40,.42)}
+.sW{color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.25)}
+.dk{color:var(--deep)}
+.gt{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;background-repeat:no-repeat;padding:0 .04em}
+.gtD{background-image:linear-gradient(104deg,rgba(255,255,255,0) 44%,rgba(225,255,240,.95) 50%,rgba(255,255,255,0) 56%),linear-gradient(180deg,#26B183 0%,#168567 40%,#0F5A47 72%,#0A3A2E 100%);background-size:320% 100%,100% 100%;background-position:100% 0,0 0;filter:drop-shadow(0 22px 34px rgba(19,60,49,.22))}
+.gtR{background-image:linear-gradient(104deg,rgba(255,255,255,0) 44%,rgba(255,240,235,.95) 50%,rgba(255,255,255,0) 56%),linear-gradient(180deg,#FF8A6A 0%,#FF5A45 45%,#D9362A 100%);background-size:320% 100%,100% 100%;background-position:100% 0,0 0;filter:drop-shadow(0 18px 30px rgba(200,50,30,.25))}
+/* cam */
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 640px;will-change:transform}
+#cam img.v{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#camBack{position:absolute;inset:-300px;background:radial-gradient(ellipse 70% 55% at 50% 38%,#FFFFFF 0%,#F5FFFB 45%,#DDF1E6 100%)}
+#fg{mask-mode:luminance;-webkit-mask-mode:luminance;mask-size:1080px 1920px;-webkit-mask-size:1080px 1920px;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
+#behind{position:absolute;inset:0;perspective:1400px}
+#camShade{position:absolute;inset:0;pointer-events:none}
+/* cards */
+.card{position:absolute;border-radius:40px;overflow:hidden;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.42),0 0 0 7px rgba(255,255,255,.95)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;display:flex;align-items:center;gap:16px;padding:18px 32px 18px 24px;border-radius:999px;background:rgba(255,255,255,.97);color:var(--deep);font-family:'Inter Tight';font-weight:800;font-size:40px;letter-spacing:-.02em;box-shadow:0 16px 44px rgba(0,0,0,.22);white-space:nowrap}
+.chip .dot{width:22px;height:22px;border-radius:50%;background:var(--green);box-shadow:0 0 0 7px rgba(51,168,110,.2)}
+.chip.red .dot{background:var(--coral);box-shadow:0 0 0 7px rgba(255,90,69,.2)}
+/* white scenes */
+.wbg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 40%,#FFFFFF 0%,#F5FFFB 48%,#DCEFE4 100%)}
+.wgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(19,60,49,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(19,60,49,.05) 2px,transparent 2px);background-size:90px 90px;background-position:45px 0}
+/* follow-up board */
+#board{position:absolute;left:70px;top:520px;width:940px;border-radius:44px;background:#fff;box-shadow:0 60px 140px rgba(11,42,34,.35),0 0 0 2px rgba(19,60,49,.06);padding:44px 44px 30px;font-family:'Inter Tight';color:var(--deep);transform-origin:50% 30%}
+#board .hd{display:flex;align-items:center;gap:20px}
+#board .hd .ttl{font-size:58px;font-weight:800;letter-spacing:-.035em}
+#board .hd .dt{margin-left:auto;font-size:30px;font-weight:700;color:#5F7369;letter-spacing:.06em;text-transform:uppercase}
+#board .tabs{display:flex;gap:18px;margin:30px 0 22px}
+#board .tab{padding:14px 28px;border-radius:999px;font-size:32px;font-weight:800;background:#EEF6F1;color:#3E5A50;display:flex;gap:14px;align-items:center}
+#board .tab b{font-family:'JetBrains Mono';font-size:30px}
+#board .tab.on{background:var(--deep);color:#fff}
+#board .tab.miss.on{background:var(--coral);color:#fff}
+.row{display:flex;align-items:center;gap:24px;height:132px;border-top:2px solid #EDF3EF;position:relative}
+.row .av{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;color:#fff;flex:none}
+.row .nm{font-size:40px;font-weight:800;letter-spacing:-.025em}
+.row .rs{font-size:27px;font-weight:600;color:#6B7F76;margin-top:4px}
+.row .st{margin-left:auto;padding:12px 24px;border-radius:999px;font-size:26px;font-weight:800;letter-spacing:.1em}
+.st.due{background:#E3F6EC;color:#137A55}
+.st.miss{background:#FFE7E2;color:#D2382A}
+.row .hl{position:absolute;left:-44px;right:-44px;top:0;bottom:0;pointer-events:none;opacity:0}
+.illus{font-family:'JetBrains Mono';font-size:22px;letter-spacing:.18em;color:rgba(19,60,49,.45)}
+/* comment */
+#cmt{position:absolute;left:70px;top:1490px;width:940px;height:132px;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 26px 70px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 26px;gap:24px;font-family:'Inter Tight'}
+#cmt .av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#32D58B,#168567);flex:none}
+#cmt .tx{font-size:50px;font-weight:700;color:#93A39C;letter-spacing:-.02em;flex:1;white-space:nowrap}
+#cmt .tx.on{color:var(--deep);font-weight:800;letter-spacing:.02em}
+#cmt .send{width:84px;height:84px;border-radius:50%;background:#D7E4DD;display:flex;align-items:center;justify-content:center;flex:none}
+.caret{display:inline-block;width:5px;height:54px;background:var(--em);vertical-align:-8px;margin-left:4px}
+/* fx */
+#grain{position:absolute;inset:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
+#leak{position:absolute;inset:-200px;mix-blend-mode:screen;pointer-events:none;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.3) 100%)}
+#wipe{position:absolute;inset:0;pointer-events:none}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <filter id="mb" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter>
+ <filter id="mbv" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur id="mbgv" stdDeviation="0 0"/></filter>
+ <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0BA77E"/><stop offset="1" stop-color="#00574D"/></linearGradient></defs>
+</svg>
+<div id="stage"><div id="world">
+
+ <!-- ============ PRESENTER ============ -->
+ <div id="cam">
+  <div id="camBack" class="hide"></div>
+  <img class="v" id="bg" src="frames/00001.jpg">
+  <div id="behind">
+    <div id="ecgWrap" class="full hide"><img id="ecgImg" class="full" style="object-fit:cover"><div class="full" style="background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(0,0,0,0),rgba(0,0,0,.55))"></div></div>
+    <div id="docCard" class="card hide" style="left:560px;top:300px;width:470px;height:600px"><img id="docImg"></div>
+    <svg id="tick" class="abs hide" style="left:0;top:0" width="1080" height="1920"><path id="tickP" d="M 330 420 L 480 560 L 780 240" fill="none" stroke="#7CF5B6" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 18px rgba(80,255,170,.95)) drop-shadow(0 0 60px rgba(40,220,140,.6))"/></svg>
+  </div>
+  <div id="fgWrap" class="full"><img class="v" id="fg" src="frames/00001.jpg"></div>
+  <div id="camShade"></div>
+ </div>
+
+ <!-- ============ FULL B-ROLL ============ -->
+ <div id="brFull" class="full hide">
+   <img id="brBlur" class="full" style="object-fit:cover;filter:blur(40px) brightness(.62) saturate(1.1);transform:scale(1.15)">
+   <img id="brImg" class="full" style="object-fit:cover">
+   <div id="brCard" class="card hide" style="left:60px;top:250px;width:960px;height:1180px"><img id="brCardImg"></div>
+   <div id="brShade" class="full"></div>
+ </div>
+
+ <!-- ============ PHONE (no call) ============ -->
+ <div id="callCard" data-d="flex" class="hide abs" style="left:110px;top:520px;width:860px;height:200px;border-radius:44px;border:4px dashed rgba(255,255,255,.75);background:rgba(255,255,255,.12);backdrop-filter:blur(12px);align-items:center;gap:30px;padding:0 40px;font-family:'Inter Tight';color:#fff">
+   <div style="width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center"><svg width="56" height="56" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+   <div><div style="font-size:30px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8">Incoming call</div><div style="font-size:54px;font-weight:800;letter-spacing:-.03em">Hospital · Day 5 review</div></div>
+ </div>
+
+ <!-- ============ WHITE SCENES ============ -->
+ <div id="wScene" class="full hide"><div class="wbg"></div><div class="wgrid" id="wgrid"></div>
+   <!-- 5 days -->
+   <div id="dCome" class="abs inter dk center" style="top:250px;font-size:200px">come back</div>
+   <div id="dIn" class="abs serif center" style="top:470px;font-size:96px;color:var(--em)">after</div>
+   <div id="dFive" class="abs inter center" style="top:560px;font-size:330px"><span class="gt gtD">5 days</span></div>
+   <div id="dCal" class="card hide" style="left:150px;top:960px;width:780px;height:520px"><img id="dCalImg"></div>
+   <div id="dDots" data-d="flex" class="abs center flexrow" style="top:1560px"></div>
+   <!-- day 10 -->
+   <div id="tDay" class="abs serif center" style="top:520px;font-size:110px;color:var(--em)">on day</div>
+   <div id="tNum" class="abs inter center" style="top:640px;font-size:640px;letter-spacing:-.07em"><span class="gt gtR" id="tNumS">10</span></div>
+   <!-- map -->
+   <svg id="map" class="abs hide" style="left:0;top:0" width="1080" height="1920">
+     <g id="roads" stroke="#C9E2D5" stroke-width="16" fill="none" stroke-linecap="round">
+       <path d="M -40 1420 C 260 1360, 520 1500, 1120 1300"/><path d="M 120 -20 C 180 500, 60 900, 220 1960"/><path d="M -40 760 C 300 700, 700 820, 1120 640"/><path d="M 640 -20 C 700 600, 560 1200, 760 1960"/><path d="M -40 1100 C 400 1080, 700 980, 1120 1040"/>
+     </g>
+     <path id="route" d="M 250 1360 C 330 1150, 560 1230, 600 1060 S 760 860, 840 790" fill="none" stroke="none"/>
+     <g id="routeDots"></g>
+     <path id="route2" d="M 250 1360 C 260 1300, 330 1260, 400 1215" fill="none" stroke="#32D58B" stroke-width="14" stroke-linecap="round" style="filter:drop-shadow(0 0 10px rgba(50,213,139,.8))"/>
+   </svg>
+   <div id="pinHome" class="chip" style="left:120px;top:1400px"><span class="dot"></span>Patient’s home</div>
+   <div id="pinHosp" class="chip red" style="left:420px;top:680px"><span class="dot"></span>Your hospital · <span class="mono" id="kmT" style="font-size:38px">18 km</span></div>
+   <div id="pinClin" class="chip" style="left:380px;top:1150px"><span class="dot"></span>Clinic · <span class="mono" style="font-size:38px">400 m</span></div>
+   <div id="clinCard" class="card hide" style="left:470px;top:1280px;width:520px;height:340px"><img id="clinImg"></div>
+   <div id="mFar" class="abs anton center" style="top:300px;font-size:250px;color:var(--deep)">TOO FAR.</div>
+   <div id="mYour" class="abs serif center" style="top:190px;font-size:84px;color:var(--em)">your hospital is</div>
+   <!-- logo -->
+   <div id="lgWrap" class="abs center" style="top:640px">
+     <svg id="lgMark" width="420" height="360" viewBox="-6 -2 136 116" style="overflow:visible">
+       <g id="lgStroke" fill="none" stroke="#0BA77E" stroke-width="2.2" stroke-linejoin="round">
+        <path id="lp1" d="M62 62C9-10-20 47 24 77C-3 130 40 135 62 94C89 137 129 125 104 77C150 28 102-9 62 62Z"/>
+        <circle id="lp2" cx="63" cy="16" r="8"/>
+        <path id="lp3" d="M31 14Q50 15 63 39Q78 15 96 14Q78 23 63 49Q47 24 31 14Z"/>
+       </g>
+       <g id="lgFill" fill="url(#lg)" opacity="0"><path fill-rule="evenodd" d="M62 62C9-10-20 47 24 77C-3 130 40 135 62 94C89 137 129 125 104 77C150 28 102-9 62 62ZM51 70C22 22 10 49 41 72C52 85 20 105 37 106C49 107 57 87 62 81C69 86 79 110 91 106C105 101 77 85 84 72C116 40 98 26 73 64L65 75Z"/><circle cx="63" cy="16" r="8"/><path d="M31 14Q50 15 63 39Q78 15 96 14Q78 23 63 49Q47 24 31 14Z"/><path fill="#fff" d="M58 65h9v9h9v9h-9v9h-9v-9h-9v-9h9z"/></g>
+     </svg>
+     <div id="lgWord" class="inter" style="font-size:230px;color:#005C50;letter-spacing:-.06em;margin-top:10px">Avni</div>
+     <div id="lgSub" style="font-family:'Inter Tight';font-weight:700;font-size:44px;letter-spacing:.42em;color:#128973;margin-top:22px;padding-left:.42em">HEALTH ERP</div>
+     <div id="lgTag" class="serif" style="font-size:66px;color:var(--em);margin-top:70px">Little care goes a long way.</div>
+   </div>
+ </div>
+
+ <!-- ============ UI SCENE (follow-ups) ============ -->
+ <div id="uiScene" class="full hide" style="perspective:1700px">
+   <div class="wbg"></div>
+   <div id="wall" class="full" style="transform-style:preserve-3d">
+     <div class="card" id="w0" style="left:-120px;top:180px;width:760px;height:475px;box-shadow:0 30px 70px rgba(11,42,34,.25),0 0 0 4px #fff"><img src="ui/d_Hospital_admin.png" style="object-position:0 0"></div>
+     <div class="card" id="w1" style="left:620px;top:120px;width:380px;height:820px;box-shadow:0 30px 70px rgba(11,42,34,.25),0 0 0 4px #fff"><img src="ui/m_home.png" style="object-position:0 0"></div>
+     <div class="card" id="w2" style="left:-60px;top:1400px;width:420px;height:900px;box-shadow:0 30px 70px rgba(11,42,34,.25),0 0 0 4px #fff"><img src="ui/m_My_reports.png" style="object-position:0 0"></div>
+     <div class="card" id="w3" style="left:420px;top:1480px;width:760px;height:475px;box-shadow:0 30px 70px rgba(11,42,34,.25),0 0 0 4px #fff"><img src="ui/hero__.png" style="object-position:0 0"></div>
+   </div>
+   <div id="uiDim" class="full" style="background:rgba(245,255,251,.55)"></div>
+   <div id="board">
+     <div class="hd"><svg width="64" height="56" viewBox="-6 -2 136 116"><g fill="url(#lg)"><path fill-rule="evenodd" d="M62 62C9-10-20 47 24 77C-3 130 40 135 62 94C89 137 129 125 104 77C150 28 102-9 62 62ZM51 70C22 22 10 49 41 72C52 85 20 105 37 106C49 107 57 87 62 81C69 86 79 110 91 106C105 101 77 85 84 72C116 40 98 26 73 64L65 75Z"/><circle cx="63" cy="16" r="8"/><path d="M31 14Q50 15 63 39Q78 15 96 14Q78 23 63 49Q47 24 31 14Z"/></g></svg><div class="ttl">Follow-ups</div><div class="dt">Today</div></div>
+     <div class="tabs"><div class="tab on" id="tabDue">Due <b id="dueN">0</b></div><div class="tab miss" id="tabMiss">Missed <b id="missN">0</b></div></div>
+     <div id="rows"></div>
+     <div class="illus" style="margin-top:18px;text-align:right">ILLUSTRATIVE · SAMPLE DATA</div>
+   </div>
+   <!-- admin push -->
+   <div id="adm" class="card hide" style="left:40px;top:520px;width:1000px;height:625px;box-shadow:0 60px 140px rgba(11,42,34,.38),0 0 0 6px #fff"><img src="ui/d_Hospital_admin.png" style="object-position:0 0"></div>
+   <div id="admChip" class="chip" style="left:170px;top:1230px"><span class="dot"></span>Your whole hospital. One clear view.</div>
+ </div>
+
+ <!-- ============ END CARD ============ -->
+ <div id="endScene" class="full hide"><div class="wbg"></div><div class="wgrid"></div>
+   <div id="endCard" class="card"><img id="endImg" style="object-position:50% 22%"></div>
+   <div id="endLogo" class="abs center" style="top:1290px;display:flex;justify-content:center;align-items:center;gap:26px">
+     <svg width="150" height="128" viewBox="-6 -2 136 116"><g fill="url(#lg)"><path fill-rule="evenodd" d="M62 62C9-10-20 47 24 77C-3 130 40 135 62 94C89 137 129 125 104 77C150 28 102-9 62 62ZM51 70C22 22 10 49 41 72C52 85 20 105 37 106C49 107 57 87 62 81C69 86 79 110 91 106C105 101 77 85 84 72C116 40 98 26 73 64L65 75Z"/><circle cx="63" cy="16" r="8"/><path d="M31 14Q50 15 63 39Q78 15 96 14Q78 23 63 49Q47 24 31 14Z"/></g><path fill="#fff" d="M58 65h9v9h9v9h-9v9h-9v-9h-9v-9h9z"/></svg>
+     <div style="text-align:left"><div class="inter" style="font-size:132px;color:#005C50;letter-spacing:-.06em">Avni</div><div style="font-family:'Inter Tight';font-weight:700;font-size:30px;letter-spacing:.42em;color:#128973;margin-top:8px">HEALTH ERP</div></div>
+   </div>
+   <div id="endBtn" class="abs" style="left:190px;top:1560px;width:700px;height:120px;border-radius:999px;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;gap:20px;font-family:'Inter Tight';font-weight:800;font-size:46px;letter-spacing:-.01em;box-shadow:0 24px 60px rgba(19,60,49,.35)">Comment <span style="color:#7CF5B6">“AVANI”</span> below</div>
+   <div id="endUrl" class="abs center mono" style="top:1715px;font-size:28px;color:rgba(19,60,49,.6);letter-spacing:.06em">avni-health-erp.vercel.app</div>
+ </div>
+
+ <!-- ============ FRONT CAPTIONS ============ -->
+ <div id="front" class="full" style="pointer-events:none"></div>
+ <div id="cmtWrap" class="hide"><div id="cmt"><div class="av"></div><div class="tx" id="cmtTx">Add a comment…</div><div class="send" id="cmtSend"><svg width="44" height="44" viewBox="0 0 24 24"><path fill="#fff" d="M3 20.5 21 12 3 3.5l2.6 7L15 12l-9.4 1.5z"/></svg></div></div></div>
+
+</div>
+ <!-- ============ FX ============ -->
+ <svg id="wipe" class="hide" width="1080" height="1920"></svg>
+ <div id="vig"></div>
+ <div id="leak"></div>
+ <img id="grain" src="grain/g0.png">
+ <div id="flash"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const E={lin:x=>x,in3:x=>x*x*x,out3:x=>1-Math.pow(1-x,3),out4:x=>1-Math.pow(1-x,4),io3:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+ outExpo:x=>x>=1?1:1-Math.pow(2,-10*x),inExpo:x=>x<=0?0:Math.pow(2,10*x-10),ioExpo:x=>x<=0?0:x>=1?1:x<.5?Math.pow(2,20*x-10)/2:(2-Math.pow(2,-20*x+10))/2,
+ outBack:x=>{const c1=1.55,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},outBackS:x=>{const c1=1.1,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}};
+const P=(t,t0,d,e=E.out3)=>e(clamp((t-t0)/d));
+const win=(t,a,b)=>t>=a&&t<b;
+function show(el,on){ el=(typeof el==='string'?$(el):el); el.style.display=on?(el.dataset.d||''):'none'; if(on) el.classList.remove('hide'); }
+function css(el,o){ el=typeof el==='string'?$(el):el; for(const k in o) el.style[k]=o[k]; }
+function track(t,keys){ if(t<=keys[0][0]) return keys[0][1]; for(let i=1;i<keys.length;i++){ const [t1,v1,e]=keys[i],[t0,v0]=keys[i-1]; if(t<=t1){ const p=(E[e||'io3'])((t-t0)/(t1-t0)); return lerp(v0,v1,p);} } return keys[keys.length-1][1]; }
+function split(el){ const txt=el.textContent; el.innerHTML=''; [...txt].forEach(ch=>{const s=document.createElement('span'); s.className='lt'; s.textContent=ch; el.appendChild(s);}); return [...el.children]; }
+function fit(el,maxW){ let fs=parseFloat(el.style.fontSize); el.style.display=''; const w=()=>{ const r=document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+  let k=0; while(w()>maxW && k<60){ fs*=0.97; el.style.fontSize=fs+'px'; k++; } }
+
+// ---------------- caption system ----------------
+// layer: 'front' (screen space) | 'behind' (inside cam, behind subject) | scene element id
+// kind: 'L' letters out of blur (pinA) | 'S' serif fade/blur | 'B' blur-from-scale (pinB) | 'T' typewriter words
+const CAPS=[
+ // HOOK
+ {id:'c_pat',bot:560,layer:'behind',cls:'anton gW',txt:'YOUR PATIENT',top:200,fs:250,tin:0.04,tout:1.95,kind:'L',st:.028,y0:-60},
+ {id:'c_treat',layer:'front',cls:'serif sW',txt:'treated by you,',top:1170,fs:92,tin:0.74,tout:1.42,kind:'S'},
+ {id:'c_went',layer:'front',cls:'serif sW',txt:'went to',top:1170,fs:96,tin:1.42,tout:2.02,kind:'S'},
+ {id:'c_another',layer:'br',cls:'serif sW',txt:'another',top:1150,fs:110,tin:2.16,tout:3.74,kind:'S'},
+ {id:'c_hosp',layer:'br',cls:'anton gR',txt:'HOSPITAL.',top:1270,fs:280,tin:2.42,tout:3.74,kind:'L',st:.035,glitch:1},
+ {id:'c_no',layer:'front',cls:'serif sW',txt:'in your treatment, there’s',top:1130,fs:80,tin:3.92,tout:5.3,kind:'S'},
+ {id:'c_mist',layer:'front',cls:'anton gG',txt:'NO MISTAKE.',top:1235,fs:250,tin:4.12,tout:5.3,kind:'L',st:.03},
+ {id:'c_but',layer:'front',cls:'serif sW',txt:'but',top:1120,fs:120,tin:5.42,tout:6.3,kind:'S'},
+ {id:'c_why',bot:700,layer:'behind',cls:'anton gW',txt:'WHY?',top:60,fs:560,tin:5.62,tout:6.3,kind:'B'},
+ // 5 days
+ {id:'c_doc',layer:'front',cls:'serif sW',txt:'the doctor said,',top:1180,fs:96,tin:6.45,tout:8.02,kind:'S'},
+ {id:'c_simple',layer:'front',cls:'anton gW',txt:'“SIMPLE.”',top:1290,fs:200,tin:7.55,tout:8.02,kind:'L',st:.03},
+ // forgot
+ {id:'c_day5',bot:650,layer:'behind',cls:'anton gW',txt:'DAY 5',top:150,fs:420,tin:10.3,tout:11.5,kind:'L',st:.05,y0:-80},
+ {id:'c_thep',layer:'front',cls:'serif sW',txt:'the patient',top:1170,fs:96,tin:10.24,tout:11.5,kind:'S'},
+ {id:'c_forgot',layer:'front',cls:'anton gR',txt:'FORGOT.',top:1280,fs:270,tin:10.9,tout:11.5,kind:'L',st:.035,glitch:1},
+ // no call
+ {id:'c_from',layer:'front',cls:'serif sW',txt:'and from the hospital…',top:1150,fs:88,tin:11.62,tout:14.1,kind:'S'},
+ {id:'c_nocall',layer:'front',cls:'anton gR',txt:'NO CALL.',top:1260,fs:300,tin:13.3,tout:14.1,kind:'L',st:.035,glitch:1},
+ // fever
+ {id:'c_fever',layer:'br',cls:'anton gR',txt:'FEVER',top:1180,fs:300,tin:15.12,tout:16.25,kind:'L',st:.035},
+ {id:'c_again',layer:'br',cls:'serif sW',txt:'again.',top:1500,fs:110,tin:15.55,tout:16.25,kind:'S'},
+ // B&W
+ {id:'c_never',bot:650,layer:'behind',cls:'anton gW',txt:'NEVER',top:150,fs:430,tin:20.45,tout:23.6,kind:'L',st:.045,y0:-90},
+ {id:'c_since',layer:'front',cls:'serif sW',txt:'from that day, they',top:1150,fs:88,tin:20.42,tout:23.6,kind:'S'},
+ {id:'c_came',layer:'front',cls:'anton gW',txt:'CAME BACK.',top:1260,fs:250,tin:22.2,tout:23.6,kind:'L',st:.03},
+ {id:'c_left',bot:600,layer:'behind',cls:'anton gW',txt:'THEY LEFT',top:170,fs:330,tin:23.78,tout:26.15,kind:'L',st:.035,y0:-80},
+ {id:'c_notbc',layer:'front',cls:'serif sW',txt:'not because of',top:1150,fs:92,tin:24.9,tout:26.15,kind:'S'},
+ {id:'c_bad',layer:'front',cls:'anton gW',txt:'BAD TREATMENT',top:1260,fs:220,tin:25.1,tout:26.15,kind:'L',st:.025},
+ {id:'c_butbc',layer:'front',cls:'serif sW',txt:'but because',top:1130,fs:92,tin:26.26,tout:28.55,kind:'S'},
+ {id:'c_noone',layer:'front',cls:'anton gR',txt:'NO ONE',top:1240,fs:250,tin:26.8,tout:28.55,kind:'L',st:.04,glitch:1},
+ {id:'c_fol',layer:'front',cls:'anton gR',txt:'FOLLOWED UP.',top:1460,fs:200,tin:27.3,tout:28.55,kind:'L',st:.028},
+ // the line
+ {id:'c_treat2',bot:600,layer:'behind',cls:'anton gW',txt:'TREATMENT',top:190,fs:300,tin:28.84,tout:31.3,kind:'L',st:.03,y0:-70},
+ {id:'c_wins',layer:'front',cls:'anton gG',txt:'WINS',top:1210,fs:340,tin:30.18,tout:31.3,kind:'L',st:.05},
+ {id:'c_wins2',layer:'front',cls:'serif sW',txt:'the patient.',top:1540,fs:96,tin:30.55,tout:31.3,kind:'S'},
+ {id:'c_fu',bot:660,layer:'behind',cls:'inter dk',txt:'follow-up',top:250,fs:250,tin:31.42,tout:33.72,kind:'B'},
+ {id:'c_keeps',layer:'front',cls:'anton gG',txt:'KEEPS THEM.',top:1290,fs:250,tin:32.15,tout:33.72,kind:'L',st:.03},
+ // interesting
+ {id:'c_here',layer:'front',cls:'serif sW',txt:'here’s the',top:1150,fs:96,tin:33.86,tout:35.32,kind:'S'},
+ {id:'c_int',layer:'front',cls:'anton gG',txt:'INTERESTING PART',top:1260,fs:200,tin:34.12,tout:35.32,kind:'L',st:.022},
+ // ui
+ {id:'c_who',layer:'ui',cls:'serif',txt:'who has a follow-up',top:150,fs:84,tin:35.5,tout:39.0,kind:'S',color:'#168567'},
+ {id:'c_due',layer:'ui',cls:'anton',txt:'DUE',top:250,fs:230,tin:36.4,tout:37.95,kind:'L',st:.05,color:'#133C31'},
+ {id:'c_miss',layer:'ui',cls:'anton',txt:'MISSED',top:250,fs:230,tin:38.0,tout:39.0,kind:'L',st:.04,color:'#FF5A45'},
+ {id:'c_knows',layer:'ui',cls:'anton',txt:'CLEARLY.',top:250,fs:230,tin:39.4,tout:40.62,kind:'L',st:.035,color:'#133C31'},
+ {id:'c_yourh',layer:'ui',cls:'serif',txt:'your hospital sees it',top:150,fs:84,tin:39.1,tout:40.62,kind:'S',color:'#168567'},
+ // building
+ {id:'c_thats',layer:'front',cls:'serif sW',txt:'that’s what',top:1150,fs:96,tin:40.76,tout:42.4,kind:'S'},
+ {id:'c_build',layer:'front',cls:'anton gG',txt:'WE’RE BUILDING.',top:1260,fs:220,tin:41.3,tout:42.4,kind:'L',st:.025},
+ // ours -> yours
+ {id:'c_our',bot:800,layer:'behind',cls:'anton gW',txt:'OUR',top:250,fs:400,tin:44.3,tout:45.86,kind:'L',st:.06,y0:-80},
+ {id:'c_your',bot:800,layer:'behind',cls:'anton gG',txt:'YOUR',top:250,fs:400,tin:45.9,tout:47.35,kind:'L',st:.05,y0:-80},
+ {id:'c_sw',layer:'front',cls:'serif sW',txt:'healthcare software',top:1450,fs:92,tin:44.6,tout:47.35,kind:'S'},
+ // comment
+ {id:'c_cmt',layer:'front',cls:'serif sW',txt:'comment',top:1000,fs:110,tin:47.45,tout:50.35,kind:'S'},
+ {id:'c_avani',layer:'front',cls:'anton gG',txt:'“AVANI”',top:1190,fs:270,tin:48.72,tout:50.35,kind:'L',st:.05},
+ // next level
+ {id:'c_take',layer:'front',cls:'serif sW',txt:'take your hospital to the',top:1150,fs:84,tin:50.6,tout:53.25,kind:'S'},
+ {id:'c_next',bot:700,layer:'behind',cls:'anton gW',txt:'NEXT',top:150,fs:430,tin:51.6,tout:53.25,kind:'L',st:.05,y0:-90},
+ {id:'c_level',layer:'front',cls:'anton gG',txt:'NEXT LEVEL.',top:1260,fs:270,tin:51.9,tout:53.25,kind:'L',st:.035},
+];
+const capHost={front:$('front'),behind:$('behind')};
+(()=>{ const brCaps=document.createElement('div'); brCaps.id='brCaps'; brCaps.className='full'; $('brFull').appendChild(brCaps); capHost.br=brCaps;
+  const uiCaps=document.createElement('div'); uiCaps.id='uiCaps'; uiCaps.className='full'; $('uiScene').appendChild(uiCaps); capHost.ui=uiCaps; })();
+CAPS.forEach(c=>{ const d=document.createElement('div'); d.id=c.id; d.className='abs center '+c.cls; d.style.top=c.top+'px'; d.style.fontSize=c.fs+'px'; if(c.color) d.style.color=c.color;
+  if(c.gt){ const s=document.createElement('span'); s.className='gt '+c.gt; s.textContent=c.txt; d.appendChild(s);} else d.textContent=c.txt;
+  capHost[c.layer].appendChild(d); d.style.display='none'; c.el=d; });
+
+function capRender(t){
+  for(const c of CAPS){ const el=c.el; const vis=t>=c.tin-0.001&&t<c.tout+0.3; if(!vis){ if(el.style.display!=='none') el.style.display='none'; continue; }
+    el.style.display=''; const po=P(t,c.tout,c.dOut||.2,E.in3);
+    if(c.kind==='L'){ const st=c.st||.03, d=c.d||.34;
+      c.spans.forEach((s,i)=>{ const p=P(t,c.tin+i*st,d,E.outExpo); const y=(1-p)*(c.y0??70), sc=lerp(1.35,1,p), b=(1-p)*18;
+        s.style.opacity=clamp(p*1.6).toFixed(3); s.style.transform=`translateY(${y.toFixed(1)}px) scale(${sc.toFixed(3)})`; s.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:''; });
+      el.style.opacity=(1-po).toFixed(3); el.style.transform=`scale(${1+po*.08}) translateY(${-po*30}px)`; el.style.filter=po>0.01?`blur(${(po*16).toFixed(1)}px)`:'';
+      if(c.glitch){ const g=(t>c.tin+.04&&t<c.tin+.13)||(t>c.tin+.3&&t<c.tin+.35); el.style.textShadow=g?'-9px 0 0 rgba(0,255,230,.65),9px 0 0 rgba(255,0,70,.75),0 0 40px rgba(255,80,50,.7)':''; }
+    } else if(c.kind==='S'){ const p=P(t,c.tin,.36,E.outExpo); el.style.opacity=(clamp(p*1.4)*(1-po)).toFixed(3);
+      el.style.transform=`translateY(${((1-p)*26-po*20).toFixed(1)}px)`; const b=(1-p)*12+po*12; el.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:'';
+    } else if(c.kind==='B'){ const p=P(t,c.tin,.42,E.outExpo); el.style.opacity=(clamp(p*1.5)*(1-po)).toFixed(3);
+      el.style.transform=`scale(${(lerp(1.7,1,p)*(1+po*.25)).toFixed(3)})`; const b=(1-p)*34+po*20; el.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:''; }
+  }
+}
+
+// ---------------- data / builds ----------------
+const BRN={wait:72,doc:72,cal:96,phone:102,fever:53,therm:36,clinic:72,ecg:120,mon:60,book:89,iv:60};
+function seq(name,t,t0,rate=1){ let i=Math.floor((t-t0)*30*rate)+1; i=Math.max(1,Math.min(BRN[name],i)); return `br/${name}/${String(i).padStart(4,'0')}.jpg`; }
+// day dots
+(()=>{ const h=$('dDots'); for(let i=1;i<=5;i++){ const d=document.createElement('div'); d.id='dd'+i; d.style.cssText=`width:120px;height:120px;border-radius:30px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-weight:700;font-size:54px;background:#fff;color:#9BB0A6;box-shadow:0 14px 34px rgba(19,60,49,.14)`; d.textContent=i; h.appendChild(d);} })();
+// route dots
+const route=$('route'), RL=route.getTotalLength(); const RD=[];
+(()=>{ const g=$('routeDots'); for(let s=0;s<=RL;s+=34){ const p=route.getPointAtLength(s); const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx',p.x); c.setAttribute('cy',p.y); c.setAttribute('r',9); c.setAttribute('fill','#133C31'); c.style.opacity=0; g.appendChild(c); RD.push(c);} })();
+const r2=$('route2'), R2L=r2.getTotalLength();
+// board rows
+const ROWS=[['SK','Sara Kumar','Fever review · Day 5','DUE','#33A86E'],['RT','Ravi Teja','Post-op check','DUE','#168567'],['AR','Anjali Rao','BP follow-up','DUE','#26B183'],
+            ['KM','Kiran M.','Day 5 review · 3 days late','MISSED','#E2553F'],['MS','Meena S.','Lab report review','MISSED','#F07A4E']];
+(()=>{ const h=$('rows'); ROWS.forEach((r,i)=>{ const d=document.createElement('div'); d.className='row'; d.id='row'+i;
+  d.innerHTML=`<div class="hl" id="hl${i}"></div><div class="av" style="background:${r[4]}">${r[0]}</div><div><div class="nm">${r[1]}</div><div class="rs">${r[2]}</div></div><div class="st ${r[3]==='DUE'?'due':'miss'}">${r[3]}</div>`; h.appendChild(d); }); })();
+// logo stroke lengths
+const LP=['lp1','lp2','lp3'].map(id=>{ const e=$(id); const L=e.getTotalLength(); e.style.strokeDasharray=L; e.style.strokeDashoffset=L; return [e,L]; });
+const lgWordSp=split($('lgWord'));
+
+function leak(t,t0,dur,strength=1){ const p=clamp((t-t0)/dur); if(p<=0||p>=1) return 0; return Math.sin(p*Math.PI)*strength; }
+
+// ---------------- timeline windows ----------------
+const CUTS=[0,6.385,11.77,14.23,18.245,20.335,23.65,26.68,28.775,31.155,33.645,42.51,44.17,50.45];
+const CAM=[[0,2.10],[3.85,8.10],[10.20,11.54],[19.62,35.40],[40.70,42.52],[44.17,53.30]];
+const camOnAt=t=>CAM.some(([a,b])=>t>=a&&t<b);
+// whip transitions [time, dir(+1 = content moves left), strength]
+const WHIPS=[[2.10,1],[3.85,-1],[8.10,1],[10.20,-1],[11.54,1],[15.10,1],[15.95,-1],[35.40,1],[39.06,-1],[40.70,1],[44.17,-1],[50.45,1]];
+
+const pending=[];
+function setSrc(img,src){ if(img.getAttribute('src')!==src){ img.setAttribute('src',src); pending.push(img.decode().catch(()=>{})); } }
+let lastMask='';
+async function renderFrame(t){
+  pending.length=0;
+  const fi=Math.min(1684,Math.max(1,Math.round(t*30)+1)), fs=String(fi).padStart(5,'0');
+  const camOn=camOnAt(t);
+  show('cam',camOn);
+  const cutout=win(t,31.40,33.82);
+  if(camOn){ if(!cutout) setSrc($('bg'),`frames/${fs}.jpg`); setSrc($('fg'),`frames/${fs}.jpg`);
+    const m=`mattes/${fs}.png`; if(m!==lastMask){ const im=new Image(); im.src=m; pending.push(im.decode().catch(()=>{})); lastMask=m; $('fg').style.maskImage=`url(${m})`; $('fg').style.webkitMaskImage=`url(${m})`; } }
+  show('bg',camOn&&!cutout); show('camBack',cutout);
+  $('fgWrap').style.filter=cutout?'drop-shadow(0 40px 50px rgba(11,42,34,.35))':''; $('fgWrap').style.maskImage=cutout?'linear-gradient(180deg,#000 74%,transparent 82%)':''; $('fgWrap').style.webkitMaskImage=$('fgWrap').style.maskImage;
+
+  // ---- camera: punch-ins alternate on every raw jump cut, slow push between ----
+  let ci=0; for(let i=0;i<CUTS.length;i++) if(t>=CUTS[i]) ci=i;
+  const segT=t-CUTS[ci], segLen=(CUTS[ci+1]||57.8)-CUTS[ci];
+  const base=[1.12,1.0,1.1,1.0,1.08,1.06,1.14,1.04,1.0,1.08,1.0,1.06,1.0,1.04][ci];
+  let camS=base+0.045*clamp(segT/segLen);
+  let camY=0;
+  // hook open punch
+  camS*= lerp(1.22,1,P(t,0,.5,E.outExpo));
+  if(win(t,5.40,6.385)){ camS=lerp(1.35,1.45,clamp((t-5.4)/1)); camY=60; }
+  if(cutout){ camS=lerp(0.86,0.9,clamp((t-31.4)/2.4)); camY=170; }
+  if(win(t,44.17,50.45)){ camS=lerp(1.18,1.26,clamp((t-44.17)/6.3)); camY=-40; }
+  
+  // whips
+  let wx=0, wb=0;
+  for(const [tc,dir] of WHIPS){ const d=t-tc; if(Math.abs(d)<0.13){ const k=d<0?E.in3(clamp((d+0.13)/0.13)):1-E.out3(clamp(d/0.13)); wx=dir*(d<0?-1:1)*k*300; wb=k*46; } }
+  css('cam',{transform:`translateY(${camY}px) scale(${camS.toFixed(4)})`});
+  css('world',{transform:`translateX(${wx.toFixed(1)}px)`,filter:wb>0.5?'url(#mb)':''}); $('mbg').setAttribute('stdDeviation',`${wb.toFixed(1)} 0`);
+  // grade
+  const bw=win(t,20.335,28.775) || win(t,5.40,6.385);
+  const camF=[]; if(bw) camF.push('grayscale(1) contrast(1.2) brightness(1.03)'); else camF.push('contrast(1.06) saturate(.94)');
+  const cb=track(t,[[0,14],[0.28,0,'out3']]); if(cb>0.3) camF.push(`blur(${cb.toFixed(1)}px)`);
+  $('cam').style.filter=camF.join(' ');
+  // shade (darken lower third for caption legibility)
+  $('camShade').style.background=cutout?'none':'linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(0,0,0,.34) 78%,rgba(0,0,0,.5) 100%)';
+
+  // ---- behind-subject props ----
+  if(win(t,26.2,28.78)){ show('ecgWrap',1); setSrc($('ecgImg'),seq('ecg',t,26.2)); const p=P(t,26.22,.4,E.out3); $('ecgWrap').style.opacity=p; $('ecgImg').style.filter='grayscale(1) contrast(1.3) brightness(.8)'; } else show('ecgWrap',0);
+  if(win(t,6.4,8.1)){ show('docCard',1); setSrc($('docImg'),seq('doc',t,6.4)); const p=P(t,6.45,.55,E.outExpo), po=P(t,7.95,.15,E.in3);
+     css('docCard',{transform:`translateX(${lerp(520,0,p)}px) rotateY(${lerp(-40,-14,p)}deg) rotateZ(4deg)`,opacity:1-po,filter:'blur(1.5px)'}); } else show('docCard',0);
+  if(win(t,4.25,5.4)){ show('tick',1); const L=760, p=P(t,4.28,.45,E.out3), po=P(t,5.22,.16,E.in3); css('tickP',{strokeDasharray:L,strokeDashoffset:L*(1-p)}); $('tick').style.opacity=1-po; } else show('tick',0);
+
+  // ---- full b-roll ----
+  let br=null, brT0=0, card=false, grade='';
+  if(win(t,2.10,3.85)){ br='wait'; brT0=2.10; card=true; }
+  else if(win(t,11.54,14.24)){ br='phone'; brT0=11.54; grade='saturate(.6) brightness(.82) contrast(1.12) hue-rotate(-8deg)'; }
+  else if(win(t,15.10,15.95)){ br='fever'; brT0=15.10; card=true; }
+  else if(win(t,15.95,16.30)){ br='therm'; brT0=15.70; card=true; }
+  show('brFull',!!br);
+  if(br){ const src=seq(br,t,brT0); setSrc($('brBlur'),src);
+    show('brCard',card); show('brImg',!card);
+    if(card){ setSrc($('brCardImg'),src); const p=P(t,brT0,.6,E.outExpo); const pushS=lerp(1.0,1.06,clamp((t-brT0)/2));
+      css('brCard',{transform:`perspective(1600px) rotateY(${lerp(br==='wait'?18:-14,0,p)}deg) scale(${(lerp(.9,1,p)*pushS).toFixed(3)})`}); $('brCardImg').style.filter=br==='wait'?'saturate(.9)':'saturate(1.05) contrast(1.05)'; }
+    else { setSrc($('brImg'),src); css('brImg',{transform:`scale(${lerp(1.06,1.2,clamp((t-brT0)/2.7)).toFixed(3)})`,filter:grade}); }
+    $('brShade').style.background='linear-gradient(180deg,rgba(0,0,0,.0) 45%,rgba(0,0,0,.55) 100%)';
+  }
+  // no-call ghost card
+  if(win(t,12.3,14.24)){ show('callCard',1); const p=P(t,12.35,.5,E.outExpo); const blink=(t>12.9)?(0.55+0.45*Math.sin(t*16)):1; const g=(t>13.22&&t<13.36);
+    const po=P(t,13.30,.12,E.in3);
+    css('callCard',{opacity:(clamp(p*1.4)*blink*(1-po)).toFixed(3),transform:`translateY(${lerp(-80,0,p)}px) translateX(${g?(Math.sin(t*300)*24):0}px) scale(${lerp(.92,1,p)})`,filter:g?'hue-rotate(90deg) saturate(3)':''}); } else show('callCard',0);
+
+  // ---- white scenes ----
+  const wOn = win(t,8.10,10.20)||win(t,14.24,15.10)||win(t,16.30,19.62)||win(t,42.52,44.17);
+  show('wScene',wOn);
+  const sub=(id,on)=>show(id,on);
+  // 5 days
+  const onDays=win(t,8.10,10.20); ['dCome','dIn','dFive','dCal','dDots'].forEach(i=>sub(i,onDays));
+  if(onDays){ const zo=P(t,10.02,.18,E.inExpo);
+    const pc=P(t,8.12,.42,E.outExpo); css('dCome',{opacity:clamp(pc*1.5),transform:`scale(${lerp(1.8,1,pc)*(1+zo*.4)})`,filter:pc<.98?`blur(${(1-pc)*30}px)`:''});
+    const pi=P(t,8.3,.36,E.outExpo); css('dIn',{opacity:clamp(pi*1.5),transform:`translateY(${(1-pi)*24}px)`});
+    const pf=P(t,8.36,.5,E.outExpo); css('dFive',{opacity:clamp(pf*1.5),transform:`scale(${lerp(2.4,1,pf)*(1+zo*1.6)})`,filter:pf<.98?`blur(${(1-pf)*34}px)`:''});
+    $('dFive').firstElementChild.style.backgroundPosition=`${(100-E.io3(clamp((t-8.9)/.8))*100).toFixed(1)}% 0, 0 0`;
+    setSrc($('dCalImg'),seq('cal',t,8.1,1.15)); const pk=P(t,8.5,.6,E.outExpo);
+    css('dCal',{transform:`perspective(1500px) rotateX(${lerp(40,10,pk)}deg) translateY(${lerp(500,0,pk)}px)`,opacity:clamp(pk*2)});
+    for(let i=1;i<=5;i++){ const tt=8.62+(i-1)*0.17; const on=t>=tt; const p=P(t,tt,.22,E.outBack); const d=$('dd'+i);
+      d.style.background=on?(i===5?'#133C31':'#33A86E'):'#fff'; d.style.color=on?'#fff':'#9BB0A6'; d.style.transform=`scale(${on?lerp(.7,1,p):1})`; }
+    $('wScene').style.opacity=1-zo; }
+  // day 10
+  const onTen=win(t,14.24,15.10); sub('tDay',onTen); sub('tNum',onTen);
+  if(onTen){ const n=Math.round(lerp(5,10,clamp((t-14.26)/.32))); $('tNumS').textContent=String(n);
+    const p=P(t,14.26,.4,E.outExpo); css('tDay',{opacity:clamp(p*1.5),transform:`translateY(${(1-p)*30}px)`});
+    const pn=P(t,14.55,.3,E.outBack); const sh=(t>14.58&&t<14.75)?Math.sin(t*180)*10*(1-(t-14.58)/.17):0;
+    css('tNum',{transform:`translateX(${sh}px) scale(${t<14.58?1:lerp(1.25,1,pn)})`,filter:t<14.58?'blur(6px)':''});
+    $('tNumS').style.backgroundPosition=`${(100-E.io3(clamp((t-14.7)/.6))*100).toFixed(1)}% 0, 0 0`;
+    $('wScene').style.opacity=1; }
+  // map
+  const onMap=win(t,16.30,20.05); ['map','pinHome','pinHosp','pinClin','clinCard','mFar','mYour'].forEach(i=>sub(i,onMap));
+  if(onMap){ $('wScene').style.opacity=1;
+    const cam2=lerp(1.08,1,P(t,16.3,1.2,E.out3)); css('map',{transform:`scale(${cam2})`,transformOrigin:'540px 960px'});
+    const pr=P(t,16.55,1.25,E.io3); RD.forEach((c,i)=>{ c.style.opacity=(i/RD.length<=pr)?1:0; });
+    const km=Math.round(lerp(0,18,pr)); $('kmT').textContent=km+' km';
+    const ph=P(t,16.4,.4,E.outBack); css('pinHome',{transform:`scale(${ph})`,opacity:clamp(ph*2)});
+    const pH=P(t,17.0,.45,E.outBack); css('pinHosp',{transform:`scale(${pH})`,opacity:clamp(pH*2)});
+    const py=P(t,16.42,.36,E.outExpo); css('mYour',{opacity:clamp(py*1.5)*(1-P(t,18.25,.2,E.in3)),transform:`translateY(${(1-py)*24}px)`});
+    const pf=P(t,17.85,.42,E.outExpo); css('mFar',{opacity:clamp(pf*1.5)*(1-P(t,18.25,.2,E.in3)),transform:`scale(${lerp(1.8,1,pf)})`,filter:pf<.98?`blur(${(1-pf)*30}px)`:''});
+    // fade the long route when the clinic appears
+    const dim=P(t,18.3,.4,E.out3); $('routeDots').style.opacity=1-dim*.65; $('pinHosp').style.filter=`grayscale(${dim}) opacity(${1-dim*.5})`;
+    const p2=P(t,18.35,.35,E.out3); css('route2',{strokeDasharray:R2L,strokeDashoffset:R2L*(1-p2)});
+    const pc=P(t,18.55,.4,E.outBack); css('pinClin',{transform:`scale(${pc})`,opacity:clamp(pc*2)});
+    const cc=P(t,18.75,.55,E.outExpo); setSrc($('clinImg'),seq('clinic',t,18.6)); css('clinCard',{transform:`translateY(${lerp(260,0,cc)}px) rotate(${lerp(8,-3,cc)}deg)`,opacity:clamp(cc*2)});
+  } else { $('routeDots').style.opacity=1; }
+  // logo
+  const onLogo=win(t,42.52,44.17); sub('lgWrap',onLogo);
+  if(onLogo){ $('wScene').style.opacity=1; $('wgrid').style.opacity=.6;
+    LP.forEach(([e,L],i)=>{ const p=P(t,42.56+i*.06,.55,E.io3); e.style.strokeDashoffset=L*(1-p); });
+    const pf=P(t,43.0,.3,E.out3); $('lgFill').setAttribute('opacity',pf); $('lgStroke').style.opacity=1-pf;
+    const ps=P(t,42.55,1.6,E.out3); $('lgMark').style.transform=`scale(${lerp(.86,1,ps)})`;
+    lgWordSp.forEach((s,i)=>{ const p=P(t,43.02+i*.05,.38,E.outExpo); s.style.opacity=clamp(p*1.5); s.style.transform=`translateY(${(1-p)*60}px)`; s.style.filter=p<.97?`blur(${(1-p)*14}px)`:''; });
+    const pb=P(t,43.35,.5,E.outExpo); css('lgSub',{opacity:pb,letterSpacing:lerp(.9,.42,pb)+'em'});
+    const pt=P(t,43.6,.4,E.outExpo); css('lgTag',{opacity:pt,transform:`translateY(${(1-pt)*24}px)`,filter:pt<.97?`blur(${(1-pt)*10}px)`:''});
+    const po=P(t,44.02,.15,E.in3); $('lgWrap').style.opacity=1-po;
+  } else $('wgrid').style.opacity=1;
+
+  // ---- UI scene ----
+  const uiOn=win(t,35.40,40.70); show('uiScene',uiOn);
+  if(uiOn){ const k=clamp((t-35.4)/5.3);
+    css('wall',{transform:`translateZ(-300px) rotateX(${lerp(18,10,k)}deg) rotateY(${lerp(-16,-8,k)}deg) translateY(${lerp(80,-60,k)}px)`});
+    const boardOn=t<39.06; show('board',boardOn);
+    if(boardOn){ const pb=P(t,35.42,.7,E.outExpo); const zo=P(t,38.9,.18,E.inExpo);
+      css('board',{transform:`rotateX(${lerp(28,6,pb)}deg) translateY(${lerp(500,0,pb)}px) scale(${lerp(.9,1,pb)*(1+zo*.3)})`,opacity:clamp(pb*2)*(1-zo)});
+      ROWS.forEach((r,i)=>{ const tt=35.75+i*.13; const p=P(t,tt,.4,E.outExpo); const row=$('row'+i); row.style.opacity=clamp(p*1.6); row.style.transform=`translateX(${(1-p)*120}px)`;
+        const hl=$('hl'+i); if(r[3]==='DUE'){ const g=leak(t,36.35+i*.08,.6,1); hl.style.background='rgba(51,168,110,.14)'; hl.style.opacity=g; }
+        else { const g=t>38.02?1:0; hl.style.background='linear-gradient(90deg,rgba(255,90,69,.16),rgba(255,90,69,.05))'; hl.style.opacity=g*(1-P(t,38.8,.2)); row.style.transform+= (t>38.02&&t<38.12)?` translateX(${Math.sin(t*400)*14}px)`:''; } });
+      $('dueN').textContent=String(Math.round(lerp(0,12,P(t,35.8,.8,E.out3))));
+      $('missN').textContent=String(Math.round(lerp(0,3,P(t,38.02,.3,E.out3))));
+      $('tabDue').classList.toggle('on',t<38.0); $('tabMiss').classList.toggle('on',t>=38.0);
+    }
+    const admOn=t>=39.06; show('adm',admOn); show('admChip',admOn);
+    if(admOn){ const pa=P(t,39.06,.7,E.outExpo); const push=lerp(1,1.08,clamp((t-39.06)/1.6));
+      css('adm',{transform:`rotateX(${lerp(30,8,pa)}deg) rotateY(${lerp(-18,-6,pa)}deg) translateY(${lerp(400,0,pa)}px) scale(${lerp(.85,1,pa)*push})`,opacity:clamp(pa*2)});
+      const pc=P(t,39.6,.4,E.outBack); css('admChip',{transform:`scale(${pc})`,opacity:clamp(pc*2)}); }
+  }
+
+  // ---- comment UI ----
+  const cOn=win(t,47.45,50.45); show('cmtWrap',cOn);
+  if(cOn){ const p=P(t,47.6,.5,E.outBack); css('cmt',{transform:`translateY(${lerp(200,0,p)}px) scale(${lerp(.9,1,p)})`,opacity:clamp(p*2)});
+    const txt='AVANI', t0=48.78, n=clamp(Math.floor((t-t0)/0.11)+1,0,5); const tx=$('cmtTx');
+    if(t<t0){ tx.textContent='Add a comment…'; tx.classList.remove('on'); } else { tx.classList.add('on'); tx.innerHTML=txt.slice(0,n)+(t<49.9&&Math.floor(t*4)%2===0?'<span class="caret"></span>':''); }
+    const sent=t>=49.75; const ps=P(t,49.75,.3,E.outBack); $('cmtSend').style.background=sent?'#168567':(n>0?'#33A86E':'#D7E4DD'); $('cmtSend').style.transform=`scale(${sent?lerp(1.3,1,ps):1})`;
+    const po=P(t,50.3,.15,E.in3); $('cmtWrap').style.opacity=1-po; }
+
+  // ---- end card ----
+  const eOn=t>=53.30; show('endScene',eOn);
+  if(eOn){ const efi=Math.min(1684,Math.round(t*30)+1); setSrc($('endImg'),`frames/${String(efi).padStart(5,'0')}.jpg`);
+    const p=P(t,53.30,.75,E.ioExpo);
+    const L=lerp(0,200,p), T=lerp(0,140,p), W=lerp(1080,680,p), H=lerp(1920,1060,p), R=lerp(0,48,p);
+    css('endCard',{left:L+'px',top:T+'px',width:W+'px',height:H+'px',borderRadius:R+'px',boxShadow:`0 50px 110px rgba(11,42,34,${.4*p}),0 0 0 ${8*p}px #fff`,transform:`rotate(${lerp(0,-2,p)}deg)`});
+    $('endImg').style.filter='contrast(1.06) saturate(.94)';
+    const pl=P(t,53.85,.55,E.outExpo); css('endLogo',{opacity:clamp(pl*1.5),transform:`translateY(${(1-pl)*60}px)`,filter:pl<.97?`blur(${(1-pl)*14}px)`:''});
+    const pb=P(t,54.3,.5,E.outBack); css('endBtn',{opacity:clamp(pb*2),transform:`translateY(${(1-pb)*50}px) scale(${lerp(.85,1,pb)})`});
+    const pu=P(t,54.6,.5,E.outExpo); $('endUrl').style.opacity=pu;
+    const fade=P(t,57.3,.5,E.io3); $('endScene').style.filter=`brightness(${1-fade*0})`; }
+
+  capRender(t);
+  // shine sweeps on gradient words
+  
+
+  // ---- circle wipe map -> cam (pinB) ----
+  if(win(t,19.30,19.62)){ show('wipe',1); }
+  if(win(t,19.62,20.05)){ const p=P(t,19.62,.42,E.ioExpo); const r=lerp(30,2300,p);
+    $('cam').style.clipPath=`circle(${r}px at 400px 1215px)`; } else $('cam').style.clipPath='';
+  if(win(t,19.62,20.05)){ show('wScene',1); $('wScene').style.opacity=1; ['map','pinHome','pinHosp','pinClin','clinCard'].forEach(i=>sub(i,1)); }
+  show('wipe',0);
+  // circle wipe into end card already handled; arc wipe into ui
+  // ---- FX ----
+  let fl=0;
+  fl=Math.max(fl,.5*(1-P(t,0,.22,E.out3)));
+  fl=Math.max(fl,leak(t,5.33,.14,1));          // but why
+  fl=Math.max(fl,leak(t,14.16,.16,.9));        // day 10
+  fl=Math.max(fl,leak(t,28.62,.3,1));          // color returns
+  fl=Math.max(fl,leak(t,42.40,.26,1));         // brand
+  fl=Math.max(fl,leak(t,13.27,.08,.35));
+  $('flash').style.opacity=fl.toFixed(3);
+  const lk=Math.max(leak(t,0,.7,.6),leak(t,27.95,.95,1),leak(t,41.9,.75,.9),leak(t,7.85,.5,.7),leak(t,53.05,.6,.6),leak(t,30.0,.6,.35));
+  if(lk>0.01){ const x=Math.sin(t*2.1)*180, y=Math.cos(t*1.7)*140;
+    $('leak').style.background=`radial-gradient(circle at ${30+x/10}% ${35+y/10}%,rgba(255,170,90,.95),rgba(255,120,60,0) 45%),radial-gradient(circle at ${75-x/12}% ${70-y/12}%,rgba(120,255,190,.85),rgba(60,220,140,0) 42%),radial-gradient(circle at 60% 20%,rgba(255,236,170,.8),rgba(255,236,170,0) 40%)`;
+    $('leak').style.opacity=lk.toFixed(3); } else $('leak').style.opacity=0;
+  const light=wOn||uiOn||eOn||cutout;
+  $('vig').style.opacity=light?.25:1;
+  $('grain').src=`grain/g${Math.floor(t*30)%8}.png`; $('grain').style.opacity=light?.045:.075;
+  await Promise.all(pending);
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  return true;
+}
+window.renderFrame=renderFrame;
+window.ready=document.fonts.ready.then(()=>{ const hid=[]; ['brFull','uiScene','wScene','endScene'].forEach(id=>{ const e=$(id); hid.push([e,e.style.display]); e.style.display=''; e.classList.remove('hide'); });
+  CAPS.forEach(c=>{ fit(c.el,980); if(c.layer==='behind'){ const f=parseFloat(c.el.style.fontSize); c.el.style.top=((c.bot||640)-f*0.92)+'px'; } if(c.kind==='L') c.spans=split(c.el); c.el.style.display='none'; });
+  hid.forEach(([e,d])=>{ e.style.display='none'; }); return true; });
+</script>
+</body></html>

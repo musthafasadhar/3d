@@ -1,0 +1,58 @@
+[
+ {
+  "s": 0.0,
+  "e": 6.38,
+  "te_transcribe": "1 పేశన్టు వేరే హాస్పడల్లికు వేల్లారు. మీ ట్రిక్మెంట్ లా తప్పు లేరు. కాని ఎందుకు?",
+  "en_transcribe": "A patient who took treatment from you went to another hospital. There is no mistake in your treatment. But why?",
+  "te_translate": "A patient who took treatment from you went to another hospital. There is no mistake in your treatment. But why?"
+ },
+ {
+  "s": 6.38,
+  "e": 14.24,
+  "te_transcribe": "Doctor జపింది simple 5 days తర్వాతే రివికిరండి. Patient కి 5th day గుర్తు లేవి.Hospital నుంచి గుడా call రాలేదు.",
+  "en_transcribe": "Doctor said simple, come after 5 days for a review. Patient didn't remember 5th day. Call didn't come from the hospital.",
+  "te_translate": "Doctor said simple, come after 5 days. Patient didn't remember 5th day. Call didn't come from hospital also."
+ },
+ {
+  "s": 14.24,
+  "e": 20.34,
+  "te_transcribe": "10 దేకి మల్లి ఫివర్ మి హాస్పటల్ చాలా దూరం వలేంటి దగ్గరుంనా క్లినిక్కి విలారు",
+  "en_transcribe": "On 10th day, fever again. Your hospital is very far away. You went to the clinic near their house.",
+  "te_translate": "On 10th day, fever again. Your hospital is very far away. You went to the clinic near their house."
+ },
+ {
+  "s": 20.34,
+  "e": 28.78,
+  "te_transcribe": "that day that patient didn't come to you again. The patient left not because of bad treatment but because no one recognized him.",
+  "en_transcribe": "Since that day, the patient didn't come to you again. The patient left not because of bad treatment but because no one recognized him.",
+  "te_translate": "Since that day, that patient didn't come to you again. The patient left not because of bad treatment but because no one recognized him."
+ },
+ {
+  "s": 28.78,
+  "e": 33.82,
+  "te_transcribe": "treatment లో పేశంట్ ని గేలుస్తామో ఫాలో అప్తో పేశంట్ ని నిలిబెట్టుకుంటామో",
+  "en_transcribe": "In treatment, we win the patient and with follow up, we stop the patient.",
+  "te_translate": "In treatment, we win the patient and with follow up, we stop the patient"
+ },
+ {
+  "s": 33.82,
+  "e": 42.52,
+  "te_transcribe": "interesting part ఇంటేనంటే ఎవరికి follow up డ్యూవు ఉందో ఇవరు మిస్సాయారో హాస్పిటల్కి క్లియర్గా తెల్సేలా మేము బిల్ల్ చేస్తునాము",
+  "en_transcribe": "The interesting part is that we are billing the people who have a follow up due and who got missed by the hospital",
+  "te_translate": "The interesting part is that we are billing the people who have a follow up due and who got missed by the hospital"
+ },
+ {
+  "s": 42.52,
+  "e": 48.7,
+  "te_transcribe": "Avani Health ERP మా హేల్తికేర్ సఫ్ట్వేర్ మన్న హేల్తికేర్ సఫ్ట్వేర్ లా మాట్స్కోవాలం అంటే",
+  "en_transcribe": "Avani Health ERP To change our healthcare software into our healthcare software",
+  "te_translate": "Avani Health ERP To change our healthcare software into our healthcare software"
+ },
+ {
+  "s": 48.7,
+  "e": 56.19,
+  "te_transcribe": "E-ARP ని డాఉలోడ్డే ఇస్కొండే",
+  "en_transcribe": "comment Avaniya if you want to take your hospital to the next level definitely download ERP",
+  "te_translate": "comment Avani in the comments If you want to take your hospital to the next level definitely download ERP"
+ }
+]
