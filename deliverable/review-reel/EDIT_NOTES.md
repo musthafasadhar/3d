@@ -128,3 +128,12 @@ Three axes stay under 8:
 - Negative moments are graded dark red / black: 2★ review, "did you notice?", waiting/reports/billing tiles, complaints, "judging your system", "weak system".
 - Zoom cuts (scale punch, motion blur, short whoosh) in the first 5 s, at 0.62, 1.28, 1.64, 2.20, 2.55, 4.80 and 5.30 s.
 - The two damaged stretches (about 16.4 s and 33.2 s) are still cut. The audio there is zero bytes in the upload, so the lost words can only come back from a fresh copy of the original file.
+
+## Revision 3
+The zoom cuts in the first 5 s are removed. The opening is now:
+- a fade up from black;
+- a slow, steady push-in on the speaker;
+- text that slides up and fades in;
+- crossfades between scenes instead of whip pans.
+
+The opening impact and the zoom-cut whooshes are removed from the sound as well. Everything after 6 s is unchanged.

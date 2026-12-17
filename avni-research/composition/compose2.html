@@ -237,7 +237,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  <div id="leak"></div>
  <div id="vig"></div>
  <img id="grain" src="grain/g0.png">
- <div id="flash"></div>
+ <div id="flash"></div><div id="blk" class="full" style="background:#000;opacity:0;pointer-events:none"></div>
  <div id="dbg" class="abs mono" style="left:10px;top:10px;font-size:26px;color:#ff0;display:none"></div>
 </div>
 
@@ -342,19 +342,19 @@ function setSrc(img,src){ if(img.getAttribute('src')!==src){ img.setAttribute('s
 let lastMask='';
 
 // ---------- scene windows (output time) ----------
-const CAM=[[0,2.90],[4.62,5.95],[8.95,10.34],[13.10,14.30],[16.70,20.95],[23.50,31.95],[32.75,39.60],[44.30,49.21]];
-const FG=[[0,2.9],[4.62,5.95],[8.95,10.34],[16.7,18.75],[23.5,31.95],[38.3,39.6],[44.3,49.21]];
-const WHIPS=[[2.90,1],[4.62,-1],[5.95,1],[8.95,-1],[10.34,1],[11.20,-1],[11.86,1],[13.10,-1],[14.30,1],[16.70,-1],[20.95,1],[23.50,-1],[32.75,1],[39.60,-1],[44.30,1]];
+const CAM=[[0,3.4],[4.62,5.95],[8.95,10.34],[13.10,14.30],[16.70,20.95],[23.50,31.95],[32.75,39.60],[44.30,49.21]];
+const FG=[[0,3.4],[4.62,5.95],[8.95,10.34],[16.7,18.75],[23.5,31.95],[38.3,39.6],[44.3,49.21]];
+const WHIPS=[[5.95,1],[8.95,-1],[10.34,1],[11.20,-1],[11.86,1],[13.10,-1],[14.30,1],[16.70,-1],[20.95,1],[23.50,-1],[32.75,1],[39.60,-1],[44.30,1]];
 
-const CAMTRACK=t=>track(t,[[0,1.55],[0.5,1.22,'outExpo'],[0.94,1.24,'lin'],[1.0,1.34,'outExpo'],[2.9,1.4,'lin'],
-     [4.62,1.42],[4.75,1.28,'outExpo'],[5.95,1.33,'lin'],
+const CAMTRACK=t=>track(t,[[0,1.1],[3.35,1.3,'io3'],
+     [4.62,1.2],[5.95,1.33,'io3'],
      [8.95,1.3],[9.1,1.16,'outExpo'],[10.34,1.2,'lin'],
      [13.1,1.36],[13.25,1.22,'outExpo'],[14.3,1.25,'lin'],
      [16.7,1.4],[16.85,1.18,'outExpo'],[18.7,1.22,'lin'],[18.78,1.34,'outExpo'],[20.95,1.4,'lin'],
      [23.5,1.3],[23.65,1.12,'outExpo'],[25.0,1.15,'lin'],[25.08,1.27,'outExpo'],[26.6,1.31,'lin'],[26.7,1.4,'outExpo'],[28.4,1.34,'lin'],[28.45,1.15,'outExpo'],[30.5,1.2,'lin'],[30.56,1.32,'outExpo'],[31.95,1.48,'lin'],
      [32.75,1.35],[32.9,1.12,'outExpo'],[38.25,1.2,'lin'],[38.35,1.32,'outExpo'],[39.6,1.38,'lin'],
      [44.3,1.38],[44.45,1.16,'outExpo'],[46.9,1.22,'lin'],[46.97,1.3,'outExpo'],[49.21,1.36,'lin']]);
-const ZC=[0.62,1.28,1.64,2.20,2.55,4.80,5.30];
+const ZC=[];
 function zcPulse(t){ let k=0; for(const z of ZC){ const d=t-z; if(d>=0&&d<0.32) k=Math.max(k,1-E.out3(d/0.32)); } return k; }
 function camScale(t){ return CAMTRACK(t)*(1+0.15*zcPulse(t)); }
 async function renderFrame(t){
@@ -389,21 +389,21 @@ async function renderFrame(t){
   if(ng>0.01) camF.push(`saturate(${1-.5*ng}) contrast(${1+.12*ng}) brightness(${1-.12*ng})`); $('cam').style.filter=camF.join(' ')||'none';
 
   // ================= A: HOOK 0–2.9 =================
-  textIO('aAsa',t,0.04,0.92,{s0:1.2,b0:12,dIn:.22,dOut:.14});
-  bigWord('aDoctor',L_doctor,t,0.40,0.92,{stagger:.04,d:.3,y0:70,s0:1.5,b0:20});
-  if(win(t,0.94,2.92)){ show('a100',1);
-    const p=P(t,0.94,.35,E.outExpo), po=P(t,2.72,.18,E.in3);
-    const n=Math.round(lerp(0,100,E.out3(clamp((t-0.94)/0.5))));
+  textIO('aAsa',t,0.35,0.95,{s0:1,b0:6,y0:40,dIn:.6,eIn:'out4',dOut:.25});
+  bigWord('aDoctor',L_doctor,t,0.55,1.0,{stagger:.05,d:.6,y0:60,s0:1,b0:8,e:'out4'});
+  if(win(t,1.02,2.94)){ show('a100',1);
+    const p=P(t,1.02,.6,E.out4), po=P(t,2.72,.22,E.in3);
+    const n=Math.round(lerp(0,100,E.out3(clamp((t-1.02)/0.8))));
     $('a100').firstElementChild.textContent=n+'%';
-    css('a100',{opacity:clamp(p*1.4)*(1-po),transform:`scale(${lerp(1.2,1,p)*(1+po*.06)}) translateY(${lerp(40,0,p)}px)`,filter:(p<.97||po>0)?`blur(${(1-p)*24+po*20}px)`:'none'});
+    css('a100',{opacity:clamp(p*1.4)*(1-po),transform:`scale(${lerp(1.04,1,p)*(1+po*.04)}) translateY(${lerp(90,0,p)}px)`,filter:(p<.97||po>0)?`blur(${(1-p)*8+po*14}px)`:'none'});
   } else show('a100',0);
-  textIO('aGive',t,0.96,1.6,{s0:1.15,b0:10,dIn:.22,dOut:.12});
-  bigWord('aTreat',L_treat,t,1.64,2.74,{stagger:.03,d:.3,y0:80,s0:1.3,b0:16});
+  textIO('aGive',t,1.2,1.85,{s0:1,b0:6,y0:40,dIn:.5,eIn:'out4',dOut:.2});
+  bigWord('aTreat',L_treat,t,1.85,2.78,{stagger:.04,d:.55,y0:60,s0:1,b0:8,e:'out4'});
 
   // ================= B: REVIEW CARD 2.9–4.62 =================
-  if(win(t,2.9,4.62)){ show('bScene',1);
-    const din=P(t,2.9,.16,E.out3), dout=P(t,4.5,.12,E.in3);
-    css('bScene',{transform:`translateX(${(1-din)*-1080*0.25 + dout*1080*0.25}px)`,filter:(din<1||dout>0)?`blur(${(1-din)*20+dout*20}px)`:'none'});
+  if(win(t,2.9,4.9)){ show('bScene',1);
+    const din=P(t,2.9,.5,E.out4), dout=P(t,4.62,.28,E.io3);
+    css('bScene',{opacity:din*(1-dout),transform:`translateY(${(1-din)*140}px)`,filter:'none'});
     textIO('bWhy',t,2.96,4.45,{s0:1.1,b0:10,dIn:.3});
     const p2=P(t,3.66,.4,E.outBack); css('bBig',{opacity:clamp(p2*2),transform:`scale(${lerp(2.4,1,p2)})`,filter:p2<.9?`blur(${(1-p2)*24}px)`:'none'});
     const pc=P(t,3.0,.5,E.out4); css('bCard',{opacity:pc,transform:`translateY(${lerp(240,0,pc)}px) rotateX(${lerp(25,6,pc)}deg) rotateZ(${lerp(-4,-1.5,pc)}deg)`});
@@ -416,8 +416,8 @@ async function renderFrame(t){
   } else show('bScene',0);
 
   // ================= C: WHY 4.62–5.95 =================
-  textIO('cDo',t,4.66,5.85,{s0:1.15,b0:10,dIn:.25,dOut:.12});
-  bigWord('cWhy',L_why,t,4.70,5.82,{stagger:.05,d:.3,y0:-70,s0:1.6,b0:20});
+  textIO('cDo',t,4.8,5.85,{s0:1,b0:6,y0:40,dIn:.5,eIn:'out4',dOut:.15});
+  bigWord('cWhy',L_why,t,4.8,5.85,{stagger:.06,d:.55,y0:-50,s0:1,b0:8,e:'out4'});
 
   // ================= D: PHONE REVIEWS 5.95–8.95 =================
   if(win(t,5.95,8.95)){ show('dScene',1);
@@ -607,13 +607,13 @@ async function renderFrame(t){
 
   // ================= FX =================
   let fl=0;
-  fl=Math.max(fl,.55*(1-P(t,0,.22,E.out3)));
+  $('blk').style.opacity=(1-P(t,0,.8,E.out3)).toFixed(3);
   fl=Math.max(fl,leak(t,16.12,.2,.9));   // into notice
   fl=Math.max(fl,leak(t,31.88,.14,.7));  // break
   fl=Math.max(fl,leak(t,42.45,.25,1));   // logo
   fl=Math.max(fl,leak(t,49.12,.2,.9));   // end card
   $('flash').style.opacity=fl.toFixed(3);
-  const lk=Math.max(leak(t,0,.7,.7),leak(t,8.75,.5,.7),leak(t,16.0,.6,.9),leak(t,38.1,.7,.9),leak(t,42.2,.7,1),leak(t,48.9,.6,.8));
+  const lk=Math.max(leak(t,0.2,1.0,.3),leak(t,8.75,.5,.7),leak(t,16.0,.6,.9),leak(t,38.1,.7,.9),leak(t,42.2,.7,1),leak(t,48.9,.6,.8));
   if(lk>0.01){ const x=Math.sin(t*2.1)*180, y=Math.cos(t*1.7)*140;
     $('leak').style.background=`radial-gradient(circle at ${30+x/10}% ${35+y/10}%,rgba(255,170,90,.95),rgba(255,120,60,0) 45%),radial-gradient(circle at ${75-x/12}% ${70-y/12}%,rgba(120,255,190,.85),rgba(60,220,140,0) 42%),radial-gradient(circle at 60% 20%,rgba(255,236,170,.8),rgba(255,236,170,0) 40%)`;
     $('leak').style.opacity=lk.toFixed(3); } else $('leak').style.opacity=0;
