@@ -120,6 +120,7 @@ def place(layer, rgba, cx, cy, scale=1.0, alpha=1.0, blur=0.0, xblur=0.0):
 # ---------------- cues ----------------
 # keyword cues: (t_in, t_out, small, big, cy, behind_subject, pin)
 KW = [
+    (0.10, 0.80, '', 'HI!', 560, True, False),
     (0.80, 1.44, 'we are', 'STARTING', 560, True, False),
     (1.44, 2.02, '', 'OMAX MEDIA', 600, True, False),
     (2.02, 2.70, 'in', 'HYDERABAD', 540, True, True),
@@ -136,11 +137,10 @@ KW = [
     (14.54, 15.94, 'social media', 'HANDLING', 930, False, False),
     (17.80, 18.36, 'these', 'SERVICES', 455, False, False),
     (19.52, 20.42, 'please', 'REACH OUT', 560, True, False),
-    (22.68, 24.12, 'oka', 'DOP', 1240, False, False),
+    (22.68, 24.12, 'oka', 'DOP', 1430, False, False),
 ]
 # captions: list of groups; each group = [(word, t)], end time. Red = reference-style hook colour.
 CAP = [
-    ([('hi,', 0.16)], 0.80, True),
     ([('mee', 2.94)], 3.42, False),
     ([('social', 3.82), ('media', 4.10), ('lo', 4.26)], 4.44, False),
     ([('then', 5.42)], 5.78, False),
