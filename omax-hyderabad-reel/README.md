@@ -30,3 +30,11 @@ All 6 original camera whip pans are kept. Each gets extra directional blur, a zo
 - Person mattes: Robust Video Matting.
 
 `src/` holds the render scripts: `prep.py`, then `render.py` patched by `patch2.py` into `render2.py` (which uses `titles.py`), then `afilter2.txt` for the audio.
+
+## v3 (current: `OmaxMedia_Hyderabad_Reel_v3.mp4`)
+- Titles: Unbounded Black (wide ultra-bold), **liquid-gold gradient**, no outline / no 3D extrusion — soft shadow only, plus a light shimmer sweep across each word.
+- Long titles break onto two stacked lines (HERE / WE ARE., REAL / ESTATE, REACH / OUT); words still rise letter by letter and sit behind the speaker's head where possible.
+- Palette moved fully to gold: pin, progress bar, card background, end card.
+- More B-roll: fast 0.3 s montage on "any other businesses" (gym, barber, clothing store, bakery) and a 3-cut flash on "these services"; phone/WhatsApp card on "reach out".
+- Gold light-leak sweeps + shake on every keyword slam; extra swishes and hits on the new cuts.
+- Same timing, whip-pan transitions and audio chain as v2; -14 LUFS, passes Reels checks.

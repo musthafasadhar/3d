@@ -135,8 +135,8 @@ KW = [
     (13.08, 13.84, '', 'SHOOTING', 930, False, False),
     (13.84, 14.54, '', 'EDITING', 930, False, False),
     (14.54, 15.94, 'social media', 'HANDLING', 930, False, False),
-    (17.80, 18.36, 'these', 'SERVICES', 455, False, False),
-    (19.52, 20.42, 'please', 'REACH OUT', 560, True, False),
+    (17.80, 18.36, 'these', 'SERVICES', 930, False, False),
+    (19.52, 20.30, 'please', 'REACH OUT', 930, False, False),
     (22.68, 24.12, 'oka', 'DOP', 1430, False, False),
 ]
 # captions: list of groups; each group = [(word, t)], end time. Red = reference-style hook colour.
@@ -158,7 +158,9 @@ CAPY = 1400
 
 # B-roll cards: (t_in, t_out, clip_id, clip_start)
 CARDS = [(3.84, 5.42, 43257, 3.0), (7.16, 7.96, 32529, 2.0), (7.96, 8.86, 4118, 3.0), (8.86, 9.70, 48166, 1.5),
-         (13.08, 13.84, 44080, 2.0), (13.84, 14.54, 44074, 3.0), (14.54, 15.94, 4915, 2.0)]
+         (9.70, 10.00, 52094, 2.0), (10.00, 10.30, 43241, 3.0), (10.30, 10.60, 23889, 2.0), (10.60, 10.90, 21927, 2.0),
+         (13.08, 13.84, 44080, 2.0), (13.84, 14.54, 44074, 3.0), (14.54, 15.94, 4915, 2.0),
+         (17.80, 17.99, 44080, 6.0), (17.99, 18.18, 44074, 8.0), (18.18, 18.36, 4915, 7.0), (19.52, 20.30, 41165, 2.0)]
 CW, CH1 = 1020, 676; CTOP = (OH - 2 * CH1) // 2 - 40
 
 def load_clip(cid, start, dur):
@@ -167,7 +169,7 @@ def load_clip(cid, start, dur):
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(start), '-i', p, '-t', str(dur + 0.2), '-vf', vf,
                           '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, CH1, CW, 3)
-CLIPS = {c[2]: load_clip(c[2], c[3], c[1] - c[0]) for c in CARDS}
+CLIPS = {(c[2], c[3]): load_clip(c[2], c[3], c[1] - c[0]) for c in CARDS}
 
 def rounded_mask(w, h, r):
     im = Image.new('L', (w * 2, h * 2), 0); ImageDraw.Draw(im).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), r * 2, fill=255)
@@ -226,7 +228,7 @@ def talent_frame(t):
 
 def card_frame(t, card, fi):
     a, b, cid, _ = card
-    clip = CLIPS[cid]; k = min(len(clip) - 1, int((t - a) * FPS))
+    clip = CLIPS[(cid, card[3])]; k = min(len(clip) - 1, int((t - a) * FPS))
     fr = clip[k]
     canvas = np.zeros((OH, OW, 3), np.float32)
     stack = np.concatenate([fr, np.zeros((4, CW, 3), np.uint8), fr], 0).astype(np.float32) / 255
