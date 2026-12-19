@@ -38,3 +38,9 @@ All 6 original camera whip pans are kept. Each gets extra directional blur, a zo
 - More B-roll: fast 0.3 s montage on "any other businesses" (gym, barber, clothing store, bakery) and a 3-cut flash on "these services"; phone/WhatsApp card on "reach out".
 - Gold light-leak sweeps + shake on every keyword slam; extra swishes and hits on the new cuts.
 - Same timing, whip-pan transitions and audio chain as v2; -14 LUFS, passes Reels checks.
+
+## v4 (current: `OmaxMedia_Hyderabad_Reel_v4.mp4`)
+- The official Omax Media PNB logo (`assets/omax_logo.jpg`) is used exactly as supplied: no recolouring, grading, vignette or grain. Only the plain white outside the round badge is cut away.
+- At 1.44 s, where "OMAX Media" is spoken, the logo badge pops in instead of the typed title.
+- The end card is now the logo badge plus the "GROW YOUR BUSINESS / reach out to us today" CTA.
+- Everything else is unchanged from v3.
