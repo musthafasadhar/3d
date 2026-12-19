@@ -238,7 +238,7 @@ const grd = { s: new THREE.Scene(), c: new THREE.PerspectiveCamera(45, W / H, .1
 
 // ---------------- text for graphics scenes ----------------
 const GT = [
-  two('what is', 'MotoGP', 0.05, 0.12, 2.25, { y: 700, c1: CREAM, bs: 300, tt: 'none', gap: 84 }),
+  two('', 'MotoGP', 0.05, 0.12, 2.25, { y: 700, c1: CREAM, bs: 300, tt: 'none', gap: 84 }),
   two('raced across', 'THE WORLD', 6.75, 6.95, 11.85, { y: 200, c2: CREAM, bs: 200 }),
   two('Buddh International Circuit', 'GREATER NOIDA', 16.3, 17.15, 20.7, { y: 200, c2: CREAM, bs: 158, ss: 52, gap: 62, it: ['Uttar Pradesh \u00b7 India', 18.05] }),
   two('lap time decides', 'GRID POSITION', 35.95, 36.55, 38.3, { y: 220, c2: CREAM, bs: 176 }),

@@ -44,7 +44,7 @@ for i in range(N):
                 p=(t-(s-TR))/(2*TR); m=ss(p); bl=1+70*math.sin(math.pi*p)
                 a=vblur(xf(A,ascale(t)*(1+.14*p)),bl); g=vblur(xf(gi,1.12-.12*oc(p),.5),bl)
                 out=(a*(1-m)+g*m).astype(np.uint8)
-            elif t>e-TR and e<63:   # graphics -> A-roll
+            elif t>e-TR and e not in (20.85,56.1):   # graphics -> A-roll
                 p=(t-(e-TR))/(2*TR); m=ss(p); bl=1+70*math.sin(math.pi*p)
                 g=vblur(xf(gi,1+.14*p,.5),bl); a=vblur(xf(A,ascale(t)*(1.12-.12*oc(p))),bl)
                 out=(g*(1-m)+a*m).astype(np.uint8)
