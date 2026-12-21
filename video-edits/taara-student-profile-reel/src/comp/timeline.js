@@ -5,7 +5,7 @@ const cap=(L,a,b,y,lines,o={})=>CAPS.push({L,t0:T(a),t1:T(b),y,lines:lines.map(l
 cap('front',0.36,2.76,1330,[{s:70,a:'left',p:26,w:[['Imagine',.37],['the',.6]]},{k:'key',s:206,mt:-12,w:[['Principal',.79]]},{s:66,a:'right',p:14,mt:-6,w:[['names',1.31],['one',1.55],['student',1.66]]}]);
 cap('back',3.02,5.40,535,[{s:74,a:'left',p:10,w:[['about',3.02],['that',3.1],['student,',3.25],['I',3.74],['want',3.85]]},{k:'key',s:208,mt:-10,w:[['Everything',4.2]]}]);
 cap('front',5.40,6.90,1330,[{s:70,a:'left',p:20,w:[['and',5.42],['I',5.5],['need',5.56],['it',5.62]]},{k:'key',s:206,mt:-12,w:[['Right',5.66],['now',5.80]]}]);
-cap('front',7.14,8.27,1300,[{k:'key',s:214,w:[['How',7.16],['long?',7.35]]},{s:70,a:'right',p:14,mt:-10,w:[['will',7.6],['it',7.68],['take',7.75]]}]);
+cap('front',7.14,8.27,1300,[{k:'key',s:214,w:[['How',7.16],['long',7.35]]},{s:70,a:'right',p:14,mt:-10,w:[['will',7.6],['it',7.68],['take?',7.75]]}]);
 cap('back',8.59,11.02,530,[{s:78,a:'left',p:10,w:[['In',8.6],['Taara,',8.68,'lime'],['it',9.1],['takes',9.2]]},{k:'key',s:262,mt:-14,w:[['Seconds',9.60]]}]);
 cap('front',17.88,18.82,1330,[{s:70,a:'left',p:20,w:[['inside',17.89],['that',18.0]]},{k:'key',s:226,mt:-12,w:[['Profile',18.12]]}]);
 cap('front',30.65,32.56,1330,[{s:70,a:'left',p:16,w:[['for',30.66],['one',30.76],["student's",30.88]]},{k:'key',s:186,mt:-10,w:[['Information',31.40]]}]);
@@ -42,7 +42,7 @@ function broll1(t){
       <div class="hd"><div class="av">RS</div><div><h1>Rahul Sharma</h1><p><b>Class 8-A</b> · Roll No <b>SCH-8A-01</b><br>Class Teacher: <b>Prof. Vikram Singh</b></p></div></div>
       <div class="tiles">${tile(0,'Attendance',cnt(70.1,1,c0)+'%','47 of 67 periods','cal',1)}${tile(1,'Term 1',cnt(84.5,1,c0+.07)+'%','Grade A2 (Distinction)','cap')}${tile(2,'Fee dues','₹0','All fees settled','rupee')}${tile(3,'Transport','Route 04','Bus · North City','bus')}</div>
       <div class="charts"><img src="assets/traj.png"><img src="assets/radar.png"></div></div></div>`;
-    h+=caption({t0:go+.12,t1:99,y:330,cls:'ink',lines:[{s:78,a:'left',p:10,w:[['the',T(14.6)],['complete',T(14.7)]]},{k:'key',g:'green',s:216,mt:-14,w:[['Profile',T(15.05)]]}]},t);
+    h+=caption({t0:go+.12,t1:99,y:330,cls:'ink',lines:[{s:78,a:'left',p:10,w:[['the',T(14.74)],['complete',T(14.82)]]},{k:'key',g:'green',s:216,mt:-14,w:[['Profile',T(15.05)]]}]},t);
   }
   return h+'</div>';
 }
@@ -89,4 +89,4 @@ function render(t,L){const {full}=layers(t); let h='';
   h+=[...WIPES,...QUICK].map(x=>stripes(t,x)).join(''); }
  document.getElementById('s').innerHTML=h;}
 // motion-blur sub-frames where the camera really moves
-function sub(t){const a=t-B1[0],g=T(14.18); if(t>=g&&t<g+.55)return 5; if(t>=B2[0]&&t<B2[0]+3.35)return 5; return 1;}
+function sub(t){const a=t-B1[0],g=T(14.18); if(t>=g&&t<g+.55)return 12; if(t>=B2[0]&&t<B2[0]+3.35)return 12; return 1;}
