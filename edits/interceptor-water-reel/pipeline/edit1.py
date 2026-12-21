@@ -11,12 +11,15 @@ WIDE, TIGHT = (1.0, 1.045), (1.16, 1.2)
 CLIPS = [
     # hook skit
     C(0.30, 2.55, (1.02, 1.10), (0.58, 0.44), (0.60, 0.42)),
-    C(2.55, 8.40, (1.10, 1.18), (0.60, 0.42), (0.60, 0.40)),
+    C(2.55, 4.72, (1.10, 1.14), (0.60, 0.42), (0.60, 0.41)),
+    C(4.66, 4.66, (1.24, 1.42), (0.66, 0.30), freeze=True, dur=2.75),       # freeze: "who are you, so talented?"
+    C(4.74, 8.40, (1.14, 1.18), (0.60, 0.41), (0.60, 0.40)),
     # the mistake
     C(8.62, 10.38, (1.04, 1.08), (0.42, 0.42), tin='whip'),
     C(10.38, 13.00, (1.18, 1.22), (0.40, 0.38)),
     C(13.28, 15.98, WIDE, (0.5, 0.42)),
     C(16.08, 18.20, TIGHT, (0.5, 0.36)),
+    C(16.90, 16.90, (1.20, 1.36), (0.45, 0.30), freeze=True, dur=1.10),     # freeze on the presenter: "fahhh"
     # air-cooled engine
     C(33.02, 35.05, (1.0, 1.05), (0.5, 0.5)),
     C(35.10, 39.92, (1.06, 1.14), (0.45, 0.52)),
@@ -53,7 +56,9 @@ CLIPS = [
 _T = []
 _t = 0.0
 for c in CLIPS:
-    _T.append((c['src_in'], c['src_out'], _t)); _t += c['src_out'] - c['src_in']
+    if not c.get('freeze'):
+        _T.append((c['src_in'], c['src_out'], _t))
+    _t += c.get('dur', c['src_out'] - c['src_in'])
 TOTAL = _t
 
 
@@ -91,7 +96,7 @@ LEAKS = [(T(83.50) - 0.12, 0.42), (T(195.86) - 0.1, 0.40)]
 FADE_OUT = 0.35
 # red "heat" mask envelopes: (in, full, hold_end, out, strength) and red flashes: (t, strength, decay)
 RED_MASK = [(T(3.05) - 0.05, T(3.05) + 0.15, T(3.05) + 1.0, T(3.05) + 1.3, 0.55),
-       (T(4.60), T(7.30), T(7.80), T(8.40) + 0.25, 0.75),
+       (T(4.80), T(7.30), T(7.80), T(8.40) + 0.25, 0.75),
        (T(70.10) - 0.05, T(70.20), T(71.6), T(71.95), 0.45)]
 RED_FLASH = [(7.46, 0.55, 0.40), (T(70.12) + 0.05, 0.35, 0.35)]
 
@@ -132,7 +137,7 @@ def split_phrase(a, b, text, maxw=3):
 LINES = [  # source start, end, english (translation of the Telugu speech)
     (0.39, 2.24, 'What are you *doing?*'),
     (2.54, 4.72, "Engine's *hot* — I'm cooling it."),
-    (4.72, 7.72, 'Who told you to pour *water* on the engine?'),
+    (4.75, 7.72, 'Who told you to pour *water* on the engine?'),
     (8.69, 10.31, 'Make this same *mistake* too,'),
     (10.45, 13.0, "and your bike's going straight to the *garage.*"),
     (13.32, 15.90, 'You spend *lakhs* on a bike —'),
@@ -191,7 +196,7 @@ def make_texts():
     # --- mistake
     t.append(Badge(T(8.70), T(10.35), 'THE #1 MISTAKE', 330))
     t.append(Shade(T(10.45), T(13.0), strength=0.35))
-    t.append(Punch(T(10.45), T(13.0), '100%', y=440, size=270, small='GARAGE VISIT', behind=True, region=(0, 600)))
+    t.append(Punch(T(10.45), T(13.0), '100%', y=290, size=210, small='GARAGE VISIT', behind=True, region=(0, 600)))
     t.append(Punch(T(14.10), T(15.85), 'LAKHS', y=430, size=250, small='you paid', small_below=False))
     # --- air-cooled
     t.append(Shade(T(33.02), T(35.0), strength=0.4))
@@ -207,9 +212,9 @@ def make_texts():
     # --- the fix
     t.append(Badge(T(83.64), T(85.48), 'THE FIX', 330, fill=(255, 200, 74), fg=(20, 20, 20)))
     end_fix = T(101.04)
-    t.append(Pill(T(86.45), end_fix, 'Short ride', '20 MIN', 330))
-    t.append(Pill(T(91.10), end_fix, 'City ride', '40 MIN', 455))
-    t.append(Pill(T(97.36), end_fix, 'Long ride', '50–60 MIN', 580))
+    t.append(Pill(T(86.45), end_fix, 'Short ride', '20 MIN', 235))
+    t.append(Pill(T(91.10), end_fix, 'City ride', '40 MIN', 365))
+    t.append(Pill(T(97.36), end_fix, 'Long ride', '50–60 MIN', 495))
     # --- drawback 2
     t.append(Badge(T(102.42), T(105.28), 'DRAWBACK #2', 330))
     t.append(Badge(T(107.30), T(109.5), 'CHROME FINISH', 440, fill=(255, 200, 74), fg=(20, 20, 20), x=300))

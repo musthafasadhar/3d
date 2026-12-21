@@ -40,6 +40,8 @@ t = 0.0
 outro_start = None
 for c in edit1.CLIPS:
     a, b = c['src_in'], c['src_out']
+    if c.get('freeze'):                 # freeze frame: no source sound
+        t += c['dur']; continue
     seg = src[int(a * SR):int(b * SR)].copy()
     if a >= 200.0:                      # starter-button press: lift the real engine crank
         seg *= db(9)
@@ -96,7 +98,7 @@ t = 0.0
 for c in edit1.CLIPS:
     if c['tin'] in ('whip', 'vwhip'): put(WHIP, t, -9, 0.057); cues.append((t, 'whip'))
     if c['tin'] == 'zoom': put(ZOOM, t, -13, 0.649); cues.append((t, 'zoom'))
-    t += c['src_out'] - c['src_in']
+    t += c.get('dur', c['src_out'] - c['src_in'])
 clip_cuts = [c[0] for c in cues]
 for b in edit1.BROLL:
     if any(abs(b['t'] - x) < 0.1 for x in clip_cuts): b = dict(b, tin='cut')
@@ -105,7 +107,7 @@ for b in edit1.BROLL:
     if b['tout'] == 'whip': put(WHIP, b['t'] + b['dur'], -10, 0.057, af='atempo=1.0,aecho=0.6:0.3:20:0.2'); cues.append((b['t'] + b['dur'], 'whip out'))
     if b['mode'] == 'pip': put(UI + 'swipe.mp3', b['t'], -14); cues.append((b['t'], 'pip'))
 
-ACCENT = {'WATER?': (SOFT, -12), 'STOP!': (ZOOM, -10), 'CRACKS': (SOFT, -12), 'PARK IT': (SOFT, -12)}
+ACCENT = {'WATER?': (SOFT, -12), 'CRACKS': (SOFT, -12), 'PARK IT': (SOFT, -12)}
 for x in edit1.make_texts():
     if isinstance(x, EndCard):
         pass                             # the real engine crank is the accent here
@@ -119,6 +121,19 @@ for x in edit1.make_texts():
             p, gdb = ACCENT[word]
             put(p, x.big_t, gdb, 0.649 if p == ZOOM else 0.07); cues.append((x.big_t, word))
 
+# ---- comedy sounds supplied by the user
+UP = '/root/.claude/uploads/714536cf-aa13-5a8e-be2d-fb617d9578f4/'
+TALENT, FAH, TUM = UP + 'c88cc612-AUD-20261221-WA0094.m4a', UP + 'ae41edda-fahhh_KcgAXfs_1.mp3', UP + 'bad5bb34-AUD-20261221-WA0095.m4a'
+holds = []
+t = 0.0
+for c in edit1.CLIPS:
+    if c.get('freeze'): holds.append(t)
+    t += c.get('dur', c['src_out'] - c['src_in'])
+put(TALENT, holds[0], -9.5, 0.30); cues.append((holds[0], 'talented dialogue'))
+put(FAH, holds[1], 2.0, 0.33); cues.append((holds[1], 'fahhh'))
+stop_t = [x.big_t for x in edit1.make_texts() if getattr(x, 'big_text', '') == 'STOP!'][0]
+for at in (stop_t, edit1.T(13.0) - 0.04, edit1.T(66.74)):
+    put(TUM, at, -14, 0.36); cues.append((at, 'tum'))
 mix = dlg + sfx                          # music removed on request
 import os
 if os.environ.get("STEMS"):

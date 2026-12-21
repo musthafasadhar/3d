@@ -57,7 +57,7 @@ class Layer:
 
     def frame(self, t):
         if self.src is None:
-            self.src = Source(RAW, self.d['src_in'], self.dur * self.speed + 0.3)
+            self.src = Source(RAW, self.d['src_in'], 0.1 if self.d.get('freeze') else self.dur * self.speed + 0.3)
         i = int(round((t - self.t0) * FPS * self.speed))
         return self.src.frame(i)
 
