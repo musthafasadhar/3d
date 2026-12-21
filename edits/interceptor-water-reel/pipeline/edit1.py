@@ -72,18 +72,28 @@ def B(at, src, dur, z=(1.0, 1.1), c0=(0.5, 0.5), c1=None, tin='cut', tout='cut',
 
 
 BROLL = [
+    B(3.05, 143.40, 1.15, (1.10, 1.24), (0.5, 0.55), tin='zoom'),                     # hook: hot engine close-up (red heat)
+    B(5.62, 148.00, 1.05, (1.12, 1.26), (0.5, 0.5)),                                  # hook: punch-in on the bike, red builds
     B(14.05, 161.00, 1.80, (1.04, 1.16), (0.5, 0.5)),                                 # Interceptor badge @ "lakhs"
     B(33.02, 141.30, 2.03, (1.0, 1.12), (0.5, 0.55), tin='zoom'),                     # engine fins
     B(61.50, 156.10, 2.36, (1.0, 1.10), (0.5, 0.5), tin='zoom'),                       # chrome engine @ aluminium
     B(92.74, 177.75, 4.08, (1.0, 1.06), (0.5, 0.5), (0.5, 0.48), tin='whip', tout='whip'),  # tank + fort pan @ long ride
     B(105.62, 191.15, 3.80, (1.05, 1.15), (0.5, 0.5), mode='pip', size=(470, 610), pos=(300, 790), rot=0),  # chrome PIP
-    B(136.48, 146.00, 1.39, (1.0, 1.06), (0.5, 0.5)),                                  # front view @ cools on its own
+    B(136.48, 146.00, 1.39, (1.0, 1.06), (0.5, 0.5)),
+    B(87.00, 164.60, 1.50, (1.02, 1.10), (0.5, 0.5)),                                  # dials/key @ "park it 20 minutes"
+    B(103.00, 187.60, 1.60, (1.0, 1.08), (0.5, 0.5), tin='whip'),                       # side profile @ "another drawback"
+    B(138.00, 172.00, 1.60, (1.0, 1.08), (0.5, 0.5), tin='zoom'),                       # riding POV @ "then ride as normal"                                  # front view @ cools on its own
 ]
 CUT_BROLL_T = [b['t'] for b in BROLL if b['mode'] == 'full']
 
 SHAKES = [(T(7.80), 16), (T(70.10), 12), (T(114.80), 10)]
 LEAKS = [(T(83.50) - 0.12, 0.42), (T(195.86) - 0.1, 0.40)]
 FADE_OUT = 0.35
+# red "heat" mask envelopes: (in, full, hold_end, out, strength) and red flashes: (t, strength, decay)
+RED_MASK = [(T(3.05) - 0.05, T(3.05) + 0.15, T(3.05) + 1.0, T(3.05) + 1.3, 0.55),
+       (T(4.60), T(7.30), T(7.80), T(8.40) + 0.25, 0.75),
+       (T(70.10) - 0.05, T(70.20), T(71.6), T(71.95), 0.45)]
+RED_FLASH = [(7.46, 0.55, 0.40), (T(70.12) + 0.05, 0.35, 0.35)]
 
 # ------------------------------------------------------------------ captions (English translation)
 _wav = None

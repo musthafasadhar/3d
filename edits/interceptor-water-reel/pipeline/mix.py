@@ -119,7 +119,7 @@ for x in edit1.make_texts():
             p, gdb = ACCENT[word]
             put(p, x.big_t, gdb, 0.649 if p == ZOOM else 0.07); cues.append((x.big_t, word))
 
-mix = dlg + music + sfx
+mix = dlg + sfx                          # music removed on request
 import os
 if os.environ.get("STEMS"):
     for nm, st in (("dlg", dlg), ("mus", music), ("sfx", sfx)):

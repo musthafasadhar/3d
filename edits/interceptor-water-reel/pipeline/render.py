@@ -168,6 +168,14 @@ def render(edit, out, a=None, b=None, preview=False):
             img = reframe(grade(nb, sat=B.d.get('sat', 1.16)), bs * sc, bcx, bcy)
             covered = True
         img = transition_fx(img, t, cuts)
+        ra = 0.0
+        for a0, a1, a2, a3, st in getattr(edit, 'RED_MASK', []):
+            if a0 <= t < a3:
+                ra = max(ra, st * (ease_in_out(clamp((t - a0) / max(a1 - a0, 1e-3))) if t < a1 else
+                                   1.0 if t < a2 else 1 - ease_in_out(clamp((t - a2) / max(a3 - a2, 1e-3)))))
+        fl = sum(st * math.exp(-(t - t0) / dc * 3) for t0, st, dc in getattr(edit, 'RED_FLASH', []) if t0 <= t < t0 + dc * 2)
+        if ra > 0.004 or fl > 0.004:
+            img = red_mask(img, ra, min(fl, 0.8))
         can = img.convert('RGBA')
         # ---- pip cards
         for B in brolls:

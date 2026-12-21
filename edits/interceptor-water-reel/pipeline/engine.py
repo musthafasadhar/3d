@@ -301,3 +301,21 @@ def rounded_mask(w, h, r):
     m = Image.new('L', (w * 2, h * 2), 0)
     ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), r * 2, fill=255)
     return m.resize((w, h), Image.LANCZOS)
+
+
+_RM = None
+def red_mask(img, a, flash=0.0):
+    """Red heat fade: a tints the frame red (strongest at the edges); flash pushes toward flat red."""
+    global _RM
+    if _RM is None:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / math.sqrt(2)
+        _RM = (np.clip((r - 0.22) / 0.6, 0, 1) ** 1.5)[..., None]
+    arr = np.asarray(img, np.float32)
+    lum = arr @ np.array([0.3, 0.59, 0.11], np.float32)
+    tint = np.stack([np.minimum(255, lum * 1.25 + 40), lum * 0.22, lum * 0.24], -1)
+    al = a * (0.30 + 0.70 * _RM)
+    out = arr * (1 - al) + tint * al
+    if flash > 0:
+        out = out * (1 - flash) + np.array([214, 22, 34], np.float32) * flash
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
