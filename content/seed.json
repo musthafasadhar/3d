@@ -1,0 +1,730 @@
+{
+  "version": 1,
+  "site": {
+    "headline": "Get your video in 30 minutes, before your human editor opens the laptop.",
+    "intro": "Send me your raw footage. I edit it with Claude and return a finished reel with captions, B-roll, motion graphics and sound.",
+    "whatsapp": "918977855998",
+    "email": "sardharmusthafa21@gmail.com",
+    "instagram": "ig_cyberwar",
+    "editPrice": "",
+    "coursePrice": 50,
+    "courseTitle": "Learn to edit videos with Claude",
+    "courseIntro": "I'll show you how I make the videos on this page. You don't need editing experience or an editing app. You type what you want, and Claude does the edit.",
+    "coursePoints": [
+      "How to give Claude raw footage and a reference style",
+      "Cutting silences and retakes, and adding captions",
+      "Asking for B-roll, motion graphics and sound effects",
+      "Checking the result and asking for fixes"
+    ],
+    "courseFormat": "You get the lessons as a PDF, a video or a daily session. We decide which suits you on WhatsApp.",
+    "upiId": "",
+    "about": "I'm Sardhar Musthafa, a content creator, Claude video editor and startup founder from Vijayawada. I make videos for businesses and creators who would rather run their work than sit in an editing app. I'm also building GlowVAI, and I share what I learn on Instagram.",
+    "faqs": [
+      {
+        "q": "Is it really 30 minutes?",
+        "a": "A short reel needs at least 30 minutes once I have your footage and know what you want. A longer video, or one with a lot of animation, takes longer. I tell you the time before I start."
+      },
+      {
+        "q": "What do I need to send?",
+        "a": "Your raw video, as a Google Drive link or directly on WhatsApp, and one or two lines about what it is for. If you like a particular style, send a reel you want it to look like."
+      },
+      {
+        "q": "Who does the edit, you or Claude?",
+        "a": "Both. I plan the edit and tell Claude what to do. Claude does the cutting, captions, graphics and sound. I check the result before it reaches you."
+      },
+      {
+        "q": "Which languages can the captions be in?",
+        "a": "The videos on this page have captions in English and in Telugu written with English letters. Ask me if you need another language."
+      },
+      {
+        "q": "How much does an edit cost?",
+        "a": "It depends on the length and how much animation you want. Message me the details and I will give you the price first."
+      },
+      {
+        "q": "How do I join the course?",
+        "a": "Message me on WhatsApp and pay ₹50. I send you the lessons there."
+      }
+    ]
+  },
+  "clients": [
+    {
+      "id": "omax",
+      "name": "Omax Media Hyderabad",
+      "what": "Content and marketing agency",
+      "url": ""
+    },
+    {
+      "id": "taara",
+      "name": "Taara ERP",
+      "what": "School management software",
+      "url": "https://taaraerp.com"
+    },
+    {
+      "id": "avni",
+      "name": "Avni Health ERP",
+      "what": "Hospital management software",
+      "url": "https://avni-health-erp.vercel.app"
+    },
+    {
+      "id": "yakeen",
+      "name": "Yakeen",
+      "what": "Motorcycle creator and influencer",
+      "url": ""
+    },
+    {
+      "id": "glowvai",
+      "name": "GlowVAI",
+      "what": "My own beauty app startup",
+      "url": ""
+    },
+    {
+      "id": "aangan",
+      "name": "Aangan Souk",
+      "what": "Shopping expo in Proddatur",
+      "url": ""
+    },
+    {
+      "id": "cyberwar",
+      "name": "IG Cyberwar",
+      "what": "My own Instagram page",
+      "url": "https://www.instagram.com/ig_cyberwar"
+    },
+    {
+      "id": "meetup",
+      "name": "Founder videos",
+      "what": "Meetups and app ideas",
+      "url": ""
+    }
+  ],
+  "videos": [
+    {
+      "id": "avni-launch-film",
+      "title": "Avni Health ERP launch film",
+      "client": "avni",
+      "kind": "Launch film",
+      "summary": "A 60 second product film built from scratch: animated app screens, 3D icons and kinetic type, from the first headline to the logo.",
+      "tags": [
+        "Motion graphics",
+        "Product UI",
+        "16:9"
+      ],
+      "src": "/videos/avni-launch-film.mp4",
+      "preview": "/previews/avni-launch-film.mp4",
+      "poster": "/posters/avni-launch-film.webp",
+      "width": 1280,
+      "height": 720,
+      "duration": 60,
+      "featured": true,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "ai-videos-for-free",
+      "title": "Five AI videos for free",
+      "client": "cyberwar",
+      "kind": "Reel",
+      "summary": "Big titles that sit behind the speaker, pop-up cards on every key phrase and a sound effect on each one.",
+      "tags": [
+        "Text behind subject",
+        "Pop-up cards",
+        "Sound design"
+      ],
+      "src": "/videos/ai-videos-for-free.mp4",
+      "preview": "/previews/ai-videos-for-free.mp4",
+      "poster": "/posters/ai-videos-for-free.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 28,
+      "featured": true,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "taara-principal-dashboard",
+      "title": "The principal's five minutes",
+      "client": "taara",
+      "kind": "Reel",
+      "summary": "A talking-head reel that keeps cutting to an animated Taara dashboard: fees, attendance and reports building on screen.",
+      "tags": [
+        "Product UI",
+        "Kinetic captions",
+        "Motion graphics"
+      ],
+      "src": "/videos/taara-principal-dashboard.mp4",
+      "preview": "/previews/taara-principal-dashboard.mp4",
+      "poster": "/posters/taara-principal-dashboard.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 38,
+      "featured": true,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "interceptor-650-review",
+      "title": "Interceptor 650, the honest review",
+      "client": "yakeen",
+      "kind": "Reel",
+      "summary": "An outdoor bike review cut with close-ups, black and white punch-ins, whip transitions and translated captions.",
+      "tags": [
+        "Transitions",
+        "Colour grade",
+        "English captions"
+      ],
+      "src": "/videos/interceptor-650-review.mp4",
+      "preview": "/previews/interceptor-650-review.mp4",
+      "poster": "/posters/interceptor-650-review.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 79,
+      "featured": true,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "omax-media-hyderabad-launch",
+      "title": "Omax Media opens in Hyderabad",
+      "client": "omax",
+      "kind": "Reel",
+      "summary": "A night-shot launch reel with liquid gold titles, stacked B-roll cards and camera shake on the beats.",
+      "tags": [
+        "Gold titles",
+        "B-roll",
+        "Colour grade"
+      ],
+      "src": "/videos/omax-media-hyderabad-launch.mp4",
+      "preview": "/previews/omax-media-hyderabad-launch.mp4",
+      "poster": "/posters/omax-media-hyderabad-launch.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 27,
+      "featured": true,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "avni-three-things",
+      "title": "Three things every hospital should track",
+      "client": "avni",
+      "kind": "Reel",
+      "summary": "Numbers, app screens and department flows appear around the speaker as each point is made.",
+      "tags": [
+        "Product UI",
+        "Text behind subject",
+        "Sound design"
+      ],
+      "src": "/videos/avni-three-things.mp4",
+      "preview": "/previews/avni-three-things.mp4",
+      "poster": "/posters/avni-three-things.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 49,
+      "featured": true,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "aangan-souk-sunday-plan",
+      "title": "Aangan Souk, your Sunday plan",
+      "client": "aangan",
+      "kind": "Event promo",
+      "summary": "An expo invitation in the event's own emerald and gold, with an animated map to the venue and a closing poster.",
+      "tags": [
+        "Event promo",
+        "Animated map",
+        "Brand colours"
+      ],
+      "src": "/videos/aangan-souk-sunday-plan.mp4",
+      "preview": "/previews/aangan-souk-sunday-plan.mp4",
+      "poster": "/posters/aangan-souk-sunday-plan.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 28,
+      "featured": true,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "taara-student-profile",
+      "title": "One student, one complete profile",
+      "client": "taara",
+      "kind": "Reel",
+      "summary": "A counter tracks six details while the student profile assembles behind and beside the speaker.",
+      "tags": [
+        "Product UI",
+        "Kinetic captions",
+        "Telugu"
+      ],
+      "src": "/videos/taara-student-profile.mp4",
+      "preview": "/previews/taara-student-profile.mp4",
+      "poster": "/posters/taara-student-profile.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 48,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "glowvai-day-one",
+      "title": "GlowVAI, day one",
+      "client": "glowvai",
+      "kind": "Reel",
+      "summary": "The first episode of a startup diary: the app was rejected by the Play Store. Phone mockups and status cards explain why.",
+      "tags": [
+        "Phone mockups",
+        "English captions",
+        "Story"
+      ],
+      "src": "/videos/glowvai-day-one.mp4",
+      "preview": "/previews/glowvai-day-one.mp4",
+      "poster": "/posters/glowvai-day-one.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 48,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "dont-pour-water-on-a-hot-engine",
+      "title": "Don't pour water on a hot engine",
+      "client": "yakeen",
+      "kind": "Reel",
+      "summary": "A 203 second raw recording cut to 88 seconds, with real engine sound, comedy beats and warning titles in red.",
+      "tags": [
+        "Long cut to short",
+        "Comedy",
+        "English captions"
+      ],
+      "src": "/videos/dont-pour-water-on-a-hot-engine.mp4",
+      "preview": "/previews/dont-pour-water-on-a-hot-engine.mp4",
+      "poster": "/posters/dont-pour-water-on-a-hot-engine.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 89,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "avni-patients-who-never-return",
+      "title": "Why patients never come back",
+      "client": "avni",
+      "kind": "Reel",
+      "summary": "A story told in maps, calendars and missed follow-ups, moving between black and white and brand green.",
+      "tags": [
+        "Storytelling",
+        "Motion graphics",
+        "B-roll"
+      ],
+      "src": "/videos/avni-patients-who-never-return.mp4",
+      "preview": "/previews/avni-patients-who-never-return.mp4",
+      "poster": "/posters/avni-patients-who-never-return.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 58,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "omax-brand-identity",
+      "title": "What brand identity really means",
+      "client": "omax",
+      "kind": "Reel",
+      "summary": "Clean white type screens alternate with the speaker. Magenta and gold titles carry the argument.",
+      "tags": [
+        "Typography",
+        "English captions",
+        "B-roll"
+      ],
+      "src": "/videos/omax-brand-identity.mp4",
+      "preview": "/previews/omax-brand-identity.mp4",
+      "poster": "/posters/omax-brand-identity.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 28,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "taara-attendance",
+      "title": "Attendance in one tap",
+      "client": "taara",
+      "kind": "Reel",
+      "summary": "A class register marks itself on screen while live attendance charts slide in behind the speaker.",
+      "tags": [
+        "Product UI",
+        "Motion graphics",
+        "English captions"
+      ],
+      "src": "/videos/taara-attendance.mp4",
+      "preview": "/previews/taara-attendance.mp4",
+      "poster": "/posters/taara-attendance.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 43,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "aangan-souk-who-will-you-meet",
+      "title": "Who will you meet at the souk?",
+      "client": "aangan",
+      "kind": "Event promo",
+      "summary": "Search bars, blurred reveals and wide cream titles for the second Aangan Souk promo.",
+      "tags": [
+        "Event promo",
+        "Text behind subject",
+        "B-roll"
+      ],
+      "src": "/videos/aangan-souk-who-will-you-meet.mp4",
+      "preview": "/previews/aangan-souk-who-will-you-meet.mp4",
+      "poster": "/posters/aangan-souk-who-will-you-meet.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 39,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "avni-patient-experience",
+      "title": "The treatment was perfect. The billing wasn't.",
+      "client": "avni",
+      "kind": "Reel",
+      "summary": "Invoices, waiting tokens and glowing titles show a hospital visit from the patient's side.",
+      "tags": [
+        "Storytelling",
+        "Glow titles",
+        "Sound design"
+      ],
+      "src": "/videos/avni-patient-experience.mp4",
+      "preview": "/previews/avni-patient-experience.mp4",
+      "poster": "/posters/avni-patient-experience.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 52,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "instagram-growth-broll",
+      "title": "Ask Meta AI about your account",
+      "client": "cyberwar",
+      "kind": "Motion graphics",
+      "summary": "Seven fully animated clips with no camera at all: 3D icons, a phone, a chat and a growth chart.",
+      "tags": [
+        "3D icons",
+        "Animation",
+        "B-roll pack"
+      ],
+      "src": "/videos/instagram-growth-broll.mp4",
+      "preview": "/previews/instagram-growth-broll.mp4",
+      "poster": "/posters/instagram-growth-broll.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 35,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "taara-one-connected-profile",
+      "title": "When a student joins",
+      "client": "taara",
+      "kind": "Reel",
+      "summary": "One admission fans out to fees, transport and exams in an animated network.",
+      "tags": [
+        "Product UI",
+        "Gold titles",
+        "English captions"
+      ],
+      "src": "/videos/taara-one-connected-profile.mp4",
+      "preview": "/previews/taara-one-connected-profile.mp4",
+      "poster": "/posters/taara-one-connected-profile.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 47,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "omax-what-we-do",
+      "title": "What Omax Media does for your business",
+      "client": "omax",
+      "kind": "Reel",
+      "summary": "A fast service explainer with neon titles, performance cards and a call-now end card.",
+      "tags": [
+        "Neon titles",
+        "Motion graphics",
+        "Call to action"
+      ],
+      "src": "/videos/omax-what-we-do.mp4",
+      "preview": "/previews/omax-what-we-do.mp4",
+      "poster": "/posters/omax-what-we-do.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 25,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "aangan-souk-founder-story",
+      "title": "Why I created Aangan Souk",
+      "client": "aangan",
+      "kind": "Event promo",
+      "summary": "The founder's story over warm textile shots, with the event logo, ribbon captions and poster close.",
+      "tags": [
+        "Founder story",
+        "Brand colours",
+        "Captions"
+      ],
+      "src": "/videos/aangan-souk-founder-story.mp4",
+      "preview": "/previews/aangan-souk-founder-story.mp4",
+      "poster": "/posters/aangan-souk-founder-story.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 40,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "omax-personal-branding-3d",
+      "title": "Personal branding for doctors, in 3D",
+      "client": "omax",
+      "kind": "Motion graphics",
+      "summary": "Six low-poly 3D scenes with characters, a clinic and a night city. Every frame is generated from code.",
+      "tags": [
+        "3D animation",
+        "Characters",
+        "B-roll pack"
+      ],
+      "src": "/videos/omax-personal-branding-3d.mp4",
+      "preview": "/previews/omax-personal-branding-3d.mp4",
+      "poster": "/posters/omax-personal-branding-3d.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 33,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "taara-departments",
+      "title": "When departments don't talk",
+      "client": "taara",
+      "kind": "Reel",
+      "summary": "Split screens put the speaker and the software side by side, then join four departments into one system.",
+      "tags": [
+        "Split screen",
+        "Product UI",
+        "Gold titles"
+      ],
+      "src": "/videos/taara-departments.mp4",
+      "preview": "/previews/taara-departments.mp4",
+      "poster": "/posters/taara-departments.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 52,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "founders-meetup",
+      "title": "Founders meetup recap",
+      "client": "meetup",
+      "kind": "Reel",
+      "summary": "An online founders meetup turned into an orange, fast-moving recap with animated idea cards.",
+      "tags": [
+        "Event recap",
+        "Kinetic captions",
+        "Telugu"
+      ],
+      "src": "/videos/founders-meetup.mp4",
+      "preview": "/previews/founders-meetup.mp4",
+      "poster": "/posters/founders-meetup.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 30,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "taara-exam-results",
+      "title": "After the exams, six more steps",
+      "client": "taara",
+      "kind": "Reel",
+      "summary": "Chunky yellow and red captions with a new camera move on every line.",
+      "tags": [
+        "Bold captions",
+        "Product UI",
+        "Telugu"
+      ],
+      "src": "/videos/taara-exam-results.mp4",
+      "preview": "/previews/taara-exam-results.mp4",
+      "poster": "/posters/taara-exam-results.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 45,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "omax-cafe-broll",
+      "title": "Opening a new cafe?",
+      "client": "omax",
+      "kind": "Motion graphics",
+      "summary": "Thirteen B-roll clips for a cafe marketing reel: a bill that prints itself, a post nobody likes and a hiring list.",
+      "tags": [
+        "B-roll pack",
+        "Typography",
+        "Animation"
+      ],
+      "src": "/videos/omax-cafe-broll.mp4",
+      "preview": "/previews/omax-cafe-broll.mp4",
+      "poster": "/posters/omax-cafe-broll.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 46,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "taara-parents",
+      "title": "What parents actually ask",
+      "client": "taara",
+      "kind": "Reel",
+      "summary": "Lime green titles behind and in front of the speaker, timed to spoken Telugu.",
+      "tags": [
+        "Kinetic captions",
+        "Text behind subject",
+        "Telugu"
+      ],
+      "src": "/videos/taara-parents.mp4",
+      "preview": "/previews/taara-parents.mp4",
+      "poster": "/posters/taara-parents.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 47,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "app-idea-black-and-gold",
+      "title": "An app idea in black and gold",
+      "client": "meetup",
+      "kind": "Reel",
+      "summary": "The background is removed, the speaker goes monochrome and only the key words stay gold.",
+      "tags": [
+        "Background removal",
+        "Gold titles",
+        "Icons"
+      ],
+      "src": "/videos/app-idea-black-and-gold.mp4",
+      "preview": "/previews/app-idea-black-and-gold.mp4",
+      "poster": "/posters/app-idea-black-and-gold.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 30,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "taara-fee-collection",
+      "title": "Where is this month's money?",
+      "client": "taara",
+      "kind": "Reel",
+      "summary": "Coins, chats and fee charts in floating cards explain fee tracking to school managements.",
+      "tags": [
+        "B-roll",
+        "Product UI",
+        "Telugu"
+      ],
+      "src": "/videos/taara-fee-collection.mp4",
+      "preview": "/previews/taara-fee-collection.mp4",
+      "poster": "/posters/taara-fee-collection.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 40,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "economist-2027-broll",
+      "title": "Dark file 2027",
+      "client": "cyberwar",
+      "kind": "Motion graphics",
+      "summary": "A preview of the animated B-roll made for a documentary-style video: maps, charts, warnings and headlines.",
+      "tags": [
+        "Documentary",
+        "Maps and charts",
+        "16:9"
+      ],
+      "src": "/videos/economist-2027-broll.mp4",
+      "preview": "/previews/economist-2027-broll.mp4",
+      "poster": "/posters/economist-2027-broll.webp",
+      "width": 1280,
+      "height": 720,
+      "duration": 133,
+      "featured": false,
+      "published": true,
+      "link": ""
+    },
+    {
+      "id": "conflict-map-usa-iran",
+      "title": "Conflict map, USA and Iran",
+      "client": "cyberwar",
+      "kind": "Motion graphics",
+      "summary": "A 3D globe with cartoon characters and animated borders.",
+      "tags": [
+        "3D animation",
+        "Globe"
+      ],
+      "src": "/videos/conflict-map-usa-iran.mp4",
+      "preview": "/previews/conflict-map-usa-iran.mp4",
+      "poster": "/posters/conflict-map-usa-iran.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 15,
+      "featured": false,
+      "published": false,
+      "link": ""
+    },
+    {
+      "id": "conflict-map-russia-ukraine",
+      "title": "Conflict map, Russia and Ukraine",
+      "client": "cyberwar",
+      "kind": "Motion graphics",
+      "summary": "A 3D globe with cartoon characters and animated borders.",
+      "tags": [
+        "3D animation",
+        "Globe"
+      ],
+      "src": "/videos/conflict-map-russia-ukraine.mp4",
+      "preview": "/previews/conflict-map-russia-ukraine.mp4",
+      "poster": "/posters/conflict-map-russia-ukraine.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 15,
+      "featured": false,
+      "published": false,
+      "link": ""
+    }
+  ],
+  "sections": []
+}

@@ -1,100 +1,48 @@
-# Juicy 🍊🍋🍇
+# Sardhar Musthafa, Claude video editor
 
-A modern, interactive juice product showcase built with Next.js, featuring stunning 3D animations and a beautiful user interface.
+Portfolio site with a 3D opening, a video wall, an order form that opens WhatsApp, a ₹50 course and an admin panel at `/admin`.
 
-![Juicy Preview](public/assets/images/preview.png)
+Built with Next.js, TypeScript and Three.js. Runs on Vercel's free plan. The site and the admin panel are one project.
 
-## ✨ Features
+## Put it online
 
-- **3D Product Carousel** - Interactive juice can carousel with smooth animations using React Three Fiber
-- **Floating Fruits Animation** - Dynamic fruit elements that follow the carousel theme
-- **Ice Cubes Effects** - Decorative ice cube and leaf elements
-- **Water Ripple Effect** - Beautiful water wave background interaction
-- **Responsive Design** - Fully optimized for desktop and mobile devices
-- **Theme Switching** - Each juice flavor has its own unique color theme
+1. On [vercel.com/new](https://vercel.com/new), import this repository and press Deploy.
+2. Open **Settings, Environment Variables** and add `ADMIN_PASSWORD` (10 characters or more).
+3. Open **Storage**, create a **Blob** store with **public** access and connect it to this project.
+4. Open **Deployments** and redeploy the latest one.
+5. Go to `your-site.vercel.app/admin` and sign in.
 
-## 🚀 Tech Stack
+Without step 2 the admin panel stays locked. Without step 3 the site works, but the admin panel can't save.
 
-- **Framework:** Next.js 15 (App Router)
-- **3D Graphics:** React Three Fiber, Three.js, Drei
-- **Animations:** GSAP
-- **Styling:** Tailwind CSS
-- **Language:** TypeScript
-- **Effects:** react-water-wave
+## Use the admin panel
 
-## 📁 Project Structure
+| Tab | What it does |
+| --- | --- |
+| Videos | Add, edit, hide, reorder or delete videos. The cover image, size and length are read from the file. |
+| Clients | The client list, and the choices in the video form. |
+| Extra sections | Add anything new to the page: an offer, a review, a workshop. |
+| Site text | Headline, prices, WhatsApp number, UPI ID, course details, questions and answers. |
 
-```
-src/
-├── app/                    # Next.js app router
-├── config/                 # App-level configuration
-├── features/               # Feature-based modules
-│   ├── carousel/           # 3D juice carousel
-│   ├── floating-fruits/    # Animated fruit elements
-│   ├── ice-cubes/          # Ice cube decorations
-│   ├── navigation/         # Navigation bar
-│   └── product-showcase/   # Product info & controls
-├── shared/                 # Shared utilities
-│   ├── components/         # Reusable components
-│   ├── hooks/              # Custom hooks
-│   └── types/              # Type definitions
-└── types/                  # Global types
-```
+Changes go live as soon as they are saved.
 
-## 🛠️ Installation
+Keep uploads under about 10 MB each. The free Blob plan has 1 GB of storage, and Vercel pauses the store if you go over a free limit. The Videos tab shows how much is used.
 
-1. **Extract the ZIP file**
-   Extract the downloaded ZIP file to your desired location.
+## Where things are
 
-2. **Install dependencies**
+| Path | What it is |
+| --- | --- |
+| `content/seed.json` | The starting content. **It is only used until the first save in the admin panel.** After that, content lives in Blob storage at `site/content.json`. |
+| `public/videos`, `public/previews`, `public/posters` | The starting videos, their 6 second hover previews and cover images. |
+| `src/lib/stage.ts` | The 3D opening. The background dots take colour, size and height from the video that is playing. |
+| `src/lib/schema.ts` | The rules every saved piece of content must pass. |
+| `src/lib/store.ts` | Reads and saves content. |
+| `src/app/admin` | The admin panel. |
 
-   ```bash
-   # Using yarn
-   yarn install
-
-   # Or using npm
-   npm install
-   ```
-
-3. **Run the development server**
-
-   ```bash
-   # Using yarn
-   yarn dev
-
-   # Or using npm
-   npm run dev
-   ```
-
-4. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
-
-## 📦 Build
+## Run it on a computer
 
 ```bash
-# Using yarn
-yarn build
-
-# Or using npm
-npm run build
+npm install
+ADMIN_PASSWORD=choose-a-password npm run dev
 ```
 
-## 🎨 Available Juice Flavors
-
-- 🍊 Orange
-- 🍋 Lemon
-- 🍇 Grape
-- 🍎 Apple
-- 🥝 Kiwi
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-## 🔗 More Templates
-
-Looking for more beautiful templates and UI components? Check out:
-
-**[Aniq UI Templates](https://www.aniq-ui.com/en/templates)**
+Open http://localhost:3000. Changes made in the admin panel are saved in `.local-data/`, not online.
