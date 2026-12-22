@@ -2,10 +2,9 @@ const S1=t=>t; const LEN=TOTALF/FPS;
 // ---------- captions (times = seconds in the raw clip, converted with T) ----------
 const CAPS=[], w=(s)=>s.map(([x,a,g])=>[x,T(a),g]);
 const cap=(L,a,b,y,lines,o={})=>CAPS.push({L,t0:T(a),t1:T(b),y,lines:lines.map(l=>({...l,w:w(l.w),strike:l.strike?T(l.strike):0})),...o});
-cap('front',0.36,2.76,1330,[{s:70,a:'left',p:26,w:[['Imagine',.37],['the',.6]]},{k:'key',s:206,mt:-12,w:[['Principal',.79]]},{s:66,a:'right',p:14,mt:-6,w:[['names',1.31],['one',1.55],['student',1.66]]}]);
-cap('back',3.02,5.40,535,[{s:74,a:'left',p:10,w:[['about',3.02],['that',3.1],['student,',3.25],['I',3.74],['want',3.85]]},{k:'key',s:208,mt:-10,w:[['Everything',4.2]]}]);
+cap('front',0.36,1.45,1330,[{s:70,a:'left',p:26,w:[['Imagine',.37],['the',.6]]},{k:'key',s:206,mt:-12,w:[['Principal',.79]]}]);
+cap('back',3.02,4.15,520,[{s:76,a:'left',p:10,w:[['about',3.02],['that',3.1],['student',3.25]]},{k:'key',s:270,mt:-14,w:[['I',3.62],['want',3.74]]}]);
 cap('front',5.40,6.90,1330,[{s:70,a:'left',p:20,w:[['and',5.42],['I',5.5],['need',5.56],['it',5.62]]},{k:'key',s:206,mt:-12,w:[['Right',5.66],['now',5.80]]}]);
-cap('front',7.14,8.27,1300,[{k:'key',s:214,w:[['How',7.16],['long',7.35]]},{s:70,a:'right',p:14,mt:-10,w:[['will',7.6],['it',7.68],['take?',7.75]]}]);
 cap('back',8.59,11.02,530,[{s:78,a:'left',p:10,w:[['In',8.6],['Taara,',8.68,'lime'],['it',9.1],['takes',9.2]]},{k:'key',s:262,mt:-14,w:[['Seconds',9.60]]}]);
 cap('front',17.88,18.82,1330,[{s:70,a:'left',p:20,w:[['inside',17.89],['that',18.0]]},{k:'key',s:226,mt:-12,w:[['Profile',18.12]]}]);
 cap('front',30.65,32.56,1330,[{s:70,a:'left',p:16,w:[['for',30.66],['one',30.76],["student's",30.88]]},{k:'key',s:186,mt:-10,w:[['Information',31.40]]}]);
@@ -80,12 +79,60 @@ function endcard(t){const a=VOICE_END/FPS, u=oq(P(t,a,.7)), v=oq(P(t,a+.18,.6)),
 // stripe wipe only on the big scene changes
 const WIPES=[B1[0],B2[0],VOICE_END/FPS];
 const QUICK=[B1[1],B2[1]];
-function layers(t){const L=[]; const full=(t>=B1[0]&&t<B1[1])||(t>=B2[0]&&t<B2[1])||t>=VOICE_END/FPS; if(CAPS.some(c=>c.L==='back'&&t>=c.t0&&t<c.t1+.1)&&!full)L.push('back');
- if(full||CAPS.some(c=>c.L==='front'&&t>=c.t0&&t<c.t1+.1)||PILLS.some(o=>t>=o.t0&&t<o.t1+.1)||[...WIPES,...QUICK].some(x=>Math.abs(t-x)<.1))L.push('front'); return {L,full};}
+// ================= v2: hook b-rolls =================
+const NB=[[T(1.45),T(2.76)+.001,brA],[T(4.15),T(5.40),brB],[T(7.14),T(8.27)+.001,brC]];
+const nb=t=>NB.find(b=>t>=b[0]&&t<b[1]);
+// whip in: slide + blur over 5 frames
+function whip(t,a,dir,inner){const u=oq(P(t,a-.034,.20));return `<div class="abs" style="inset:0;transform:translate(${dir==='x'?f2((1-u)*1080):0}px,${dir==='y'?f2((1-u)*1920):0}px);${u<.995?`filter:blur(${f2((1-u)*30)}px)`:''}">${inner}</div>`;}
+const PPL=['Ananya R','Kavita D','Diya B','Sneha P','Rahul S','Amit K','Pooja G','Rohit J','Sanya J','Varun S','Arjun M','Meera N'];
+function brA(t){const a=T(1.45),x=t-a,pk=T(1.80),q=oq(P(t,pk,.38)),TC=['#f1ddd0','#dee6cc','#e3e0ee','#f5e7b7'];let g='';
+ for(let i=0;i<32;i++){const c=i%4,ro=i>>2,n=PPL[(i*5+3)%12],hit=i===17; if(hit)continue; const u=oc(P(x,(c+ro)*.022,.22));
+  g+=`<div class="sc" style="left:${c*330}px;top:${ro*350}px;opacity:${f2(u*lerp(1,.28,q))}"><div class="av" style="background:${TC[(i*3+ro)%4]}">${n.split(' ').map(k=>k[0]).join('')}</div><b>${n}</b><u></u></div>`;}
+ return whip(t,a,'x',`<div class="abs" style="inset:0;background:radial-gradient(900px 900px at 50% 58%,#1f7a55,#0d4634 60%,#082c21)"><div class="persp"><div class="abs" style="left:-110px;top:180px;width:1300px;height:2700px;transform:rotateX(34deg) rotateZ(-9deg) translateY(${f2(-x*260)}px) scale(${f2(1.02+x*.05)})">${g}</div></div>
+ <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(6,34,25,.92) 12%,rgba(6,34,25,0) 48%)"></div>
+ <div class="sc big" style="left:290px;top:880px;opacity:${f2(P(t,pk,.08))};transform:scale(${f2(lerp(.45,1.18+x*.03,back(P(t,pk,.38),1.4)))}) rotate(${f2(lerp(-9,-3,q))}deg)"><div class="av" style="background:#d5f5e0">RS</div><b>Rahul Sharma</b><small>Class 8-A</small></div>
+ ${caption({t0:a,t1:99,y:430,lines:[{s:78,a:'left',p:12,w:[['names',a+.06],['just',a+.14]]},{k:'key',s:176,mt:-12,w:[['One',T(1.66)],['student',T(1.80)]]}]},t)}</div>`);}
+const DOC=[['Attendance','70.1%','cal',160,150],['Marks','84.5%','cap',640,100],['Fees','₹0 due','rupee',60,1080],['Transport','Route 04','bus',650,1070],['Parents','Contact','phone',110,1420],['Reports','Term 1','file',620,1435]];
+function brB(t){const a=T(4.15),x=t-a;return whip(t,a,'y',`<div class="paper"><div class="grid"></div>
+ ${DOC.map(([n,v,ic,dx,dy],i)=>{const e=back(P(x,.10+i*.055,.42),1.25),o=P(x,.10+i*.055,.08),fl=Math.sin(x*3+i*1.7)*10;const cx=360,cy=800;
+  return `<div class="doc" style="left:${f2(lerp(cx,dx,e))}px;top:${f2(lerp(cy,dy+130,e)+fl)}px;opacity:${o};transform:rotate(${f2(lerp(i%2?60:-60,[-8,7,6,-7,-5,8][i],e))}deg) scale(${f2(lerp(.4,1,e))})"><i class="ics">${ICON[ic]}</i><em>${n}</em><h2>${v}</h2></div>`}).join('')}
+ ${caption({t0:a,t1:99,y:930,cls:'ink',lines:[{s:78,a:'left',p:12,w:[['every',a+.05],['single',a+.12],['detail',a+.2]]},{k:'key',g:'green',s:206,mt:-12,w:[['Everything',a+.2]]}]},t)}</div>`);}
+function brC(t){const a=T(7.14),x=t-a,spin=x*900+Math.pow(x,2)*260;const tk=[...Array(60)].map((_,i)=>`<i style="transform:rotate(${i*6}deg) translateY(-372px);height:${i%5?22:50}px;width:${i%5?5:11}px;background:${i%5?'#c99a9a':'#5c1018'}"></i>`).join('');
+ const hand=(d,h,w,c)=>[0,1,2,3].map(k=>`<i class="hd2" style="height:${h}px;width:${w}px;margin-left:${-w/2}px;margin-top:${-h}px;background:${c};opacity:${[1,.28,.16,.08][k]};transform:rotate(${f2(d-k*(h>300?13:3))}deg)"></i>`).join('');
+ return whip(t,a,'x',`<div class="abs" style="inset:0;background:radial-gradient(800px 800px at 50% 62%,#a3182b,#570a17 60%,#2a040b)"><div class="clock" style="transform:scale(${f2(lerp(.82,1.06,oq(P(x,0,1.1))))}) rotate(${f2(Math.sin(x*42)*1.1)}deg)">${tk}${hand(spin/12+40,220,24,'#3b0a10')}${hand(spin,320,14,'#d5121c')}<b></b></div>
+ ${caption({t0:a,t1:99,y:440,lines:[{k:'key',g:'gold',s:226,w:[['How',a+.03],['long',T(7.35)]]},{s:80,a:'right',p:12,mt:-8,w:[['will',T(7.6)],['it',T(7.68)],['take?',T(7.75)]]}]},t)}</div>`);}
+// ================= v2: one effect per talking-head shot =================
+const H3=[[150,430],[900,400],[110,760],[940,730],[290,215],[770,195]];
+function chips(t,a,b,L,o={}){if(t<a||t>=b+.12)return '';return L.map((ic,i)=>{const [px,py]=(o.pos||H3)[i],s=a+i*(o.gap??.07),u=P(t,s,.42);if(u<=0)return '';const e=back(u,1.5),out=P(t,b,.12),fl=Math.sin((t-a)*2.2+i*1.8)*13,sz=(o.sz||128);
+ return `<div class="fx ${o.c||''}" style="left:${f2(lerp(510,px,e)-sz/2)}px;top:${f2(lerp(640,py,e)+fl-sz/2)}px;width:${sz}px;height:${sz}px;opacity:${f2(P(u,0,.2)*(1-out))};${u<1||out?`filter:blur(${f2((1-Math.min(1,e))*8+out*9)}px);`:''}transform:rotate(${f2((i%2?9:-9)+Math.sin((t-a)*1.7+i)*4)}deg) scale(${f2(e)})">${ic.length===1?`<b>${ic}</b>`:ICON[ic]||GL[ic]}</div>`}).join('');}
+const GL={gear:sv('<circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/><circle cx="12" cy="12" r="6.800"/>'),chat:sv('<path d="M4 4h16a1.500 1.500 0 0 1 1.500 1.500v10A1.500 1.500 0 0 1 20 17h-8l-5 4v-4H4a1.500 1.500 0 0 1-1.500-1.500v-10A1.500 1.500 0 0 1 4 4z"/><path d="M7.500 9h9M7.500 12.500h6"/>'),heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg>'};
+const inn=(t,a,b)=>t>=T(a)&&t<T(b);
+function fxBack(t){let h='';
+ if(inn(t,5.40,6.90)||inn(t,32.60,35.04)){const a=inn(t,5.4,6.9)?T(5.4):T(32.6),x=t-a;h=`<div class="abs" style="inset:0;box-shadow:inset 0 0 210px 30px rgba(196,8,26,${f2((.5+.24*Math.sin(x*9))*P(x,0,.15))})"></div>`;}
+ if(inn(t,8.59,11.02)){const x=t-T(9.55),o=x>0?.55*(1-.6*P(x,0,.9)):0; h+=`<div class="rays" style="opacity:${f2(o)};transform:rotate(${f2(x*16)}deg) scale(${f2(1+x*.12)})"></div>`;}
+ if(inn(t,17.88,18.82)){const a=T(17.88),q=oq(P(t,a,.35)),g=lerp(130,0,q);h+=`<div class="scan" style="inset:${f2(170-g)}px ${f2(110-g)}px ${f2(880-g)}px;opacity:${f2(q)}"><i></i><i></i><i></i><i></i><s style="top:${f2(100*P(t,a+.1,.7))}%"></s></div>`;}
+ const LT=[19.12,20.02,21.10,22.08,23.10,24.12];
+ if(inn(t,19.12,25.0)){let k=0;LT.forEach((s,i)=>{if(t>=T(s))k=i;});const a=T(LT[k]),u=P(t,a,.3),e=back(u,1.8),o=k===5&&t>T(24.85)?0:1;h+=`<div class="abs cnt" style="left:0;width:1080px;top:${f2(255+(1-e)*110)}px;opacity:${f2(P(u,0,.25)*o)};transform:scale(${f2(lerp(.75,1,e))})"><span class="key green"><span class="w">${k+1}</span></span><small>/6</small></div>`;}
+ h+=chips(t,T(30.75),T(32.50),['file','user','cap','rupee','cal','bus']);
+ if(inn(t,36.06,38.39)){const a=T(37.45),x=t-a;if(x>0){const u=oc(P(x,0,.55)),p=u*Math.PI;h+=`<div class="fx pl" style="width:170px;height:170px;left:${f2(lerp(1120,850,u))}px;top:${f2(1000-Math.sin(p*.5)*270)}px;transform:rotate(${f2(lerp(120,0,u)+Math.sin(x*5)*6)}deg)">${ICON.search}</div>`;}}
+ h+=chips(t,T(38.95),T(41.25),['file','cap','cal','rupee','phone','bus'],{gap:.1});
+ if(inn(t,41.38,43.08)){const a=T(41.6),x=t-a;if(x>0){[[215,430,300,1],[850,360,380,-1],[905,790,210,1]].forEach(([X,Y,z,d],i)=>{const e=back(P(x,i*.09,.45),1.3);h+=`<div class="gr" style="left:${X-z/2}px;top:${Y-z/2}px;width:${z}px;height:${z}px;opacity:${f2(P(x,i*.09,.1))};transform:scale(${f2(e)}) rotate(${f2(d*x*95)}deg)">${GL.gear}</div>`});}}
+ h+=chips(t,T(44.05),T(45.58),['?','?','?','?','?','?'],{c:'q',sz:150,gap:.08});
+ if(t>=T(46.60)&&t<T(49.10)){const x=t-T(46.60);for(let i=0;i<11;i++){const s=i*.17,v=(x-s)/1.9;if(v<=0||v>=1)continue;const X=[120,930,240,840,70,990,330,760,170,900,60][i]+Math.sin(v*7+i)*26,z=84+(i*37%50);h+=`<div class="fx ${i%2?'hrt':'pl'}" style="width:${z}px;height:${z}px;left:${f2(X-z/2)}px;top:${f2(1150-v*1150)}px;opacity:${f2(Math.min(1,v*8)*(1-P(v,.7,.3)))};transform:rotate(${f2(Math.sin(v*8+i)*14)}deg)">${i%2?GL.heart:GL.chat}</div>`;}}
+ if(t>=T(49.30)&&t<VOICE_END/FPS){const x=t-T(49.30);for(let i=0;i<56;i++){const r=k=>((Math.sin(i*127.1+k*311.7)*43758.5453)%1+1)%1,an=(r(1)*2-1)*1.5,sp=900+r(2)*1300,X=540+Math.sin(an)*sp*x*.75,Y=760-Math.cos(an)*sp*x+1500*x*x;h+=`<i class="abs" style="left:${f2(X)}px;top:${f2(Y)}px;width:${f2(14+r(3)*16)}px;height:${f2(24+r(4)*18)}px;border-radius:5px;background:${['#d9ff55','#0e5a41','#f2c14a','#fff','#2f8f63'][i%5]};transform:rotate(${f2(r(5)*360+x*500*(r(6)-.5))}deg) scaleY(${f2(Math.cos(x*9+i))})"></i>`;}}
+ return h;}
+function fxFront(t){let h='';
+ // burst ring from the keyword + 2-frame flash on the hardest beats
+ [[.79,1310],[5.66,1330],[35.05,1330],[39.0,1330],[46.60,1200]].forEach(([s,y])=>{const x=t-T(s);if(x>=0&&x<.45){const u=oc(x/.45);h+=`<div class="abs" style="left:540px;top:${y}px;width:0;height:0">${[...Array(14)].map((_,i)=>`<i class="abs" style="left:-4px;top:-4px;width:8px;height:${f2(70*(1-u)+4)}px;border-radius:5px;background:#e6ff5c;opacity:${f2(1-u*u)};transform:rotate(${i*360/14}deg) translateY(${f2(-(250+u*270))}px)"></i>`).join('')}</div>`;}});
+ [5.40,35.05].forEach(s=>{const x=t-T(s);if(x>=0&&x<.12)h+=`<div class="abs" style="inset:0;background:#fffdf0;opacity:${f2(.55*(1-x/.12))}"></div>`;});
+ return h;}
+function layers(t){const L=[]; const full=(t>=B1[0]&&t<B1[1])||(t>=B2[0]&&t<B2[1])||t>=VOICE_END/FPS; const B=nb(t); if(!full&&!(B&&t>B[0]+.2)&&(CAPS.some(c=>c.L==='back'&&t>=c.t0&&t<c.t1+.1)||fxBack(t)))L.push('back');
+ if(full||B||fxFront(t)||CAPS.some(c=>c.L==='front'&&t>=c.t0&&t<c.t1+.1)||PILLS.some(o=>t>=o.t0&&t<o.t1+.1)||[...WIPES,...QUICK].some(x=>Math.abs(t-x)<.1))L.push('front'); return {L,full};}
 function render(t,L){const {full}=layers(t); let h='';
- if(L==='back')h=CAPS.filter(c=>c.L==='back').map(c=>caption(c,t)).join('');
+ if(L==='back')h=CAPS.filter(c=>c.L==='back').map(c=>caption(c,t)).join(''),h=fxBack(t)+h;
  else{ if(t>=B1[0]&&t<B1[1])h=broll1(t); else if(t>=B2[0]&&t<B2[1])h=broll2(t); else if(t>=VOICE_END/FPS)h=endcard(t);
-  else h=CAPS.filter(c=>c.L==='front').map(c=>caption(c,t)).join('')+redPills(t)+commentBox(t);
+  else if(nb(t))h=nb(t)[2](t);
+  else h=fxFront(t)+CAPS.filter(c=>c.L==='front').map(c=>caption(c,t)).join('')+redPills(t)+commentBox(t);
   h+=[...WIPES,...QUICK].map(x=>stripes(t,x)).join(''); }
  document.getElementById('s').innerHTML=h;}
 // motion-blur sub-frames where the camera really moves

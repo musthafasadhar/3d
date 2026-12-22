@@ -14,3 +14,6 @@ Final: `output/taara_student_profile_reel.mp4` (1080x1920, 30 fps, 48.2 s, -14 L
 
 Rebuild: put the raw clip at `raw/raw.mp4`, extract frames to `raw/f`, run `matte.py 0|1|2`, `comp/render.js`, `comp.py`, `audio.py`. Captions and timing live in `src/comp/timeline.js`.
 SFX: Mixkit (free licence). Matte: Robust Video Matting.
+
+## v2 (retention pass)
+`output/taara_student_profile_reel_v2.mp4`: 3 extra b-rolls in the first 10 s (student wall 0.95 s, record cards 3.4 s, clock 6.2 s), one effect behind her on each talking shot, shakes on key words, 40 SFX cues. The two original b-rolls are unchanged.

@@ -1,4 +1,4 @@
-import numpy as np,cv2,json,subprocess,sys,os,glob
+import math,numpy as np,cv2,json,subprocess,sys,os,glob
 cv2.setNumThreads(1)
 W,H,FPS=1080,1920,30
 E=json.load(open('edl.json')); SEG=E['SEG']; TOTAL=E['TOTALF']; VE=E['VOICE_END']
@@ -27,10 +27,20 @@ def zoom(t):
             elif i in CLEAN: z*=1+0.10*(1-ox(P(t,a,.45)))
             else: pz=ZT[i-1][3]; z=pz+(z-pz)*oc(P(t,a,.17))   # 5-frame eased punch
             return z
-def affine(z,cx=505.):
+CUTIN=[T(2.76),T(5.40),T(8.27)]
+SHAKE=[(.79,7),(5.66,17),(9.60,15),(35.05,17),(37.5,9),(46.60,12)]
+def shake(t):
+    x=y=0.
+    for s,A in SHAKE:
+        d=t-T(s)
+        if 0<=d<.4: e=A*(1-d/.4)**2; x+=e*math.sin(d*62); y+=e*math.cos(d*53)
+    return x,y
+def affine(z,cx=505.,t=None):
     hw=540/z; cx=cl(cx,hw,W-hw); k=1.5*z
+    sx,sy=shake(t) if t is not None else (0,0)
+    if sx or sy: q=1+2.4*max(abs(sx),abs(sy))/540; k*=q; return np.float32([[k,0,540-z*q*cx+sx],[0,k,H-z*q*H+(q-1)*H*.5+sy]])
     return np.float32([[k,0,540-z*cx],[0,k,H-z*H]])
-BACK=[(T(3.02),T(5.40)),(T(8.59),T(11.02)),(T(36.06),T(38.39))]
+BACK=[(T(3.02),T(4.15)),(T(8.59),T(11.02)),(T(36.06),T(38.39))]
 def dim(t):
     d=0.
     for a,b in BACK: d=max(d,ioc(P(t,a-.02,.28))*(1-ioc(P(t,b-.06,.16))))
@@ -54,14 +64,14 @@ def frame(f,ov):
     si=srcf(f); img=rd(f'raw/f/{si:05d}.png')[...,::-1]
     z=zoom(t); z2=zoom(min(t+(.25 if f<12 else .5)/FPS,TOTAL/FPS)); n=1 if abs(z2-z)<.004 else 9
     base=0
-    for k in range(n): base=base+cv2.warpAffine(img,affine(z+(z2-z)*k/n),(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)/255
+    for k in range(n): base=base+cv2.warpAffine(img,affine(z+(z2-z)*k/n,t=t+k/n*.5/FPS),(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)/255
     base/=n
     if n==1:
         Y=base@np.float32([.2126,.7152,.0722]); base=base+(0.38*(Y-cv2.GaussianBlur(Y,(0,0),1.7)))[...,None]
     d=dim(t); bk=layer(ov,'back',f)
     if d>0 or bk is not None:
         ms=[rd(f'raw/m/{j:05d}.png',0).astype(np.float32) for j in (max(0,si-1),si,min(1508,si+1))]
-        m=cv2.warpAffine((ms[0]+2*ms[1]+ms[2])/1020,affine(z),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+        m=cv2.warpAffine((ms[0]+2*ms[1]+ms[2])/1020,affine(z,t=t),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
         m=np.clip((m-.06)/.88,0,1)[...,None]
         k=1-d*0.60*GRAD*(1.0-0.10*WALL); bg=base*k
         if bk is not None: bg=bg*(1-bk[...,3:4])+bk[...,:3]
