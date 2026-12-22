@@ -130,7 +130,8 @@ for c in edit1.CLIPS:
     if c.get('freeze'): holds.append(t)
     t += c.get('dur', c['src_out'] - c['src_in'])
 put(TALENT, holds[0], -9.5, 0.30); cues.append((holds[0], 'talented dialogue'))
-put(FAH, holds[1], 2.0, 0.33); cues.append((holds[1], 'fahhh'))
+fah_t = edit1.T(18.15) - 0.05                # right as "...with water." ends, flowing into the next shot
+put(FAH, fah_t, 0.0, 0.33); cues.append((fah_t, 'fahhh'))
 stop_t = [x.big_t for x in edit1.make_texts() if getattr(x, 'big_text', '') == 'STOP!'][0]
 for at in (stop_t, edit1.T(13.0) - 0.04, edit1.T(66.74)):
     put(TUM, at, -14, 0.36); cues.append((at, 'tum'))

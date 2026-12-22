@@ -1,6 +1,6 @@
 # Interceptor 650: "Don't cool a hot engine with water" reel
 
-`interceptor_water_reel.mp4`: 1080x1920, 30 fps, H.264 High, AAC 48 kHz stereo, 89.95 s
+`interceptor_water_reel.mp4`: 1080x1920, 30 fps, H.264 High, AAC 48 kHz stereo, 88.8 s
 (cut down from the 203 s raw), about -14.8 LUFS integrated, -2 dBTP. No music: voice, real engine sound, SFX, plus the comedy sounds supplied by the creator (dialogue clip, "fahhh", drum hit).
 
 ## The edit
