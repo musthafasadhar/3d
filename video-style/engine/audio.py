@@ -7,7 +7,7 @@ n=int(1286/30*sr); v=v[int(.028*sr):]  # denoiser latency
 v=np.pad(v[:n],((0,max(0,n-len(v))),(0,0)))
 sfx=np.zeros_like(v)
 # (time of the picture event, file, peak dBFS) - deliberately few and quiet
-C=[(.12,1490,-17),(7.95,1474,-19),(9.90,1117,-17),(16.55,1461,-20),(22.40,166,-20),(29.42,2364,-20),(30.82,3115,-18),(35.62,1490,-18),(40.98,1124,-17)]
+C=[(.12,1490,-17),(1.46,1492,-21),(3.80,1461,-21),(5.80,1124,-16),(6.32,1464,-23),(7.95,1474,-19),(9.90,1117,-17),(16.55,1461,-20),(22.40,166,-20),(29.42,2364,-20),(30.82,3115,-18),(35.62,1490,-18),(40.98,1124,-17)]
 for t,f,db in C:
     x=rd(f'sfx/{f}-preview.mp3','highpass=f=110'); e=np.convolve(np.abs(x).max(1),np.ones(480)/480,'same'); p=int(e.argmax()); x=x/np.abs(x).max()*10**(db/20)
     if len(x)>p+int(.7*sr): x=x[:p+int(.7*sr)]; k=int(.35*sr); x[-k:]*=np.linspace(1,0,k)[:,None]**2

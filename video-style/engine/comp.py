@@ -17,6 +17,7 @@ def over(dst,src,op=1.,y0=0,x0=0):
     if yb<=ya or xb<=xa or op<=0: return
     s=src[ya-y0:yb-y0,xa-x0:xb-x0].astype(np.float32); d=dst[ya:yb,xa:xb]
     d*=1-s[...,3:]*(op/255); d+=s[...,:3]*op
+yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 # ---------- text ----------
 class Word:
     def __init__(s,m): s.m=m; s.im=load(m['f']); s.blur={}
@@ -98,6 +99,15 @@ def A(k):
     elif k=='login': v=card(rd('login_m.png')[1240:3330,0:1440],60)
     elif k=='desk': v=card(rd('desk_w.png')[126:],40,.22)
     elif k[0]=='p' and k[1:].isdigit(): v=card(rd('k_'+k+'.png')[:,0:1330],30,.20,60)
+    elif k=='prT': v=card(rd('pr.png')[185:565,62:1500],40)
+    elif k=='prC': v=card(cv2.copyMakeBorder(rd('pr.png')[1262:2020,60:2140],24,24,24,24,cv2.BORDER_CONSTANT,value=(250,251,251)),40)
+    elif k in('prF','saF','adF'): v=card(rd(k[:2]+'.png')[126:2560],44,.26)
+    elif k=='tile': v=card(rd('tile.png')[20:147,24:582],30,.35)
+    elif k=='logoC':
+        l=A('logo'); p=np.full((l.shape[0]+260,l.shape[1]+220,3),np.uint8([250,252,252]),np.uint8); p[130:-130,110:-110]=l; v=card(p,90,.45)
+    elif k[:2]=='ro':
+        i=int(k[2:]); f=rd('k_roll.png'); y=192+128*i; v=card(cv2.copyMakeBorder(np.hstack([f[y+4:y+124,325:700],f[y+4:y+124,1580:2005]]),8,8,34,24,cv2.BORDER_REPLICATE),28,.35)
+    elif k=='deskS': v=rd('desk_w.png')[126:2700]
     elif k=='q1': v=card(rd('k_p1.png')[:,0:672],30,.20,60)
     elif k=='syl':
         a,b=rd('k_s1.png'),rd('k_s2.png'); h=min(a.shape[0],b.shape[0]); g=np.full((h,26,3),251,np.uint8); r=np.hstack([a[:h],g,b[:h]])
@@ -161,7 +171,54 @@ def scK(d,t):          # reference 2 ending: page rushes back up, lands flat und
         if b>.6: im=cv2.GaussianBlur(cv2.copyMakeBorder(im,0,0,0,0,cv2.BORDER_REPLICATE),(0,0),b)
         y=int(300+(1-k)*30); x0=(W-w)//2; r=d[y:y+h,x0:x0+w]; r*=1-k; r+=im*k
     text(d,t,'scene')
-SC=[(7.85,10.12,scA),(10.12,12.24,scB),(16.42,19.37,scD),(35.5,37.32,scK)]
+GR=None
+def green(d):
+    global GR
+    if GR is None:
+        q=np.clip(((xx-540)/900)**2+((yy-880)/1250)**2,0,1)[...,None]; GR=np.float32([78,104,22])*(1-q)+np.float32([34,44,9])*q
+    d[:]=GR
+def scM(d,t):          # management: three real dashboards fan out in 3D
+    d[:]=BG; u=t-1.36
+    for k,i,dx,rz in(('adF',2,250,7),('saF',1,-250,-7),('prF',0,0,0)):
+        k0=eo((u-.02-.06*(2-i))/.55,4); f=eo((u-.30)/.6,3)
+        plane(d,A(k),860-50*i*0+u*26,540+dx*f,lerp(2300,1130+30*(i>0),k0)-u*14,120*(i>0)*f,lerp(-52,-9,k0),lerp(0,-.05*dx,f),rz*f,ay=.42)
+    fade(d,470,620); text(d,t,'scene')
+def scT(d,t):          # Taara logo: 3D flip in, real module cards burst out around it
+    green(d); u=t-3.68
+    P=[(215,330,-10),(865,300,8),(60,745,7),(930,700,-9),(190,1330,9),(890,1350,-8),(330,1640,-6),(770,1660,6)]
+    for i,(x,y,rz) in enumerate(P):
+        k=eo((u-.26-.025*i)/.6,4)
+        if k>0: plane(d,A(f'mod{i}'),lerp(120,430,k)+u*18,lerp(540,x,k)+(x-540)*.10*u,lerp(960,y,k)+(y-960)*.08*u,lerp(700,0,k),0,(1-k)*60,rz*k,op=cl((u-.26-.025*i)/.12))
+    k=back((u-.04)/.55,1.6) if u>.04 else 0
+    if u>.04: plane(d,A('logoC'),780*lerp(.55,1,k)+u*14,540,985,0,0,lerp(-88,0,eo((u-.04)/.55,3)),0)
+    text(d,t,'scene')
+CUR=[None,None,None]; PIPC={}
+def pip(t):
+    i=int(round(CUR[2]*FPS))
+    if i not in PIPC:
+        PIPC.clear(); D=460; fr=cv2.warpAffine(CUR[0],np.float32([[1.22,0,-335*1.22+D/2],[0,1.22,-745*1.22+D/2]]),(D,D),flags=cv2.INTER_LANCZOS4)
+        m=np.zeros((D*2,D*2),np.uint8); cv2.circle(m,(D,D),D-22,255,-1,cv2.LINE_AA); m=cv2.resize(m,(D,D),interpolation=cv2.INTER_AREA)
+        o=np.zeros((D*2,D*2),np.uint8); cv2.circle(o,(D,D),D-4,255,-1,cv2.LINE_AA); o=cv2.resize(o,(D,D),interpolation=cv2.INTER_AREA)
+        a=m[...,None]/255.; c=fr*a+np.float32([69,255,219])*(1-a); PIPC[i]=Tex(prem(np.dstack([c,o]).astype(np.uint8)))
+    return PIPC[i]
+LN={}
+def scL(d,t):          # curiosity: dashboard hidden in blur, a lens reveals pieces, she stays on screen
+    u=t-6.18
+    if not LN:
+        m=cv2.resize(A('deskS'),(1500,int(1500*2574/2200)),interpolation=cv2.INTER_AREA); m=cv2.copyMakeBorder(m,420,420,300,300,cv2.BORDER_REPLICATE)
+        LN['s']=m; g=cv2.GaussianBlur(m,(0,0),17).astype(np.float32); LN['b']=(g*np.float32([.27,.34,.17])+np.float32([10,14,2])).astype(np.uint8)
+    ox,oy=470+60*u,430+40*u; M=np.float32([[1,0,-ox],[0,1,-oy]])
+    B=cv2.warpAffine(LN['b'],M,(W,H)); d[:]=B
+    s=eio(u/1.35); lx=lerp(250,800,s); ly=900+150*np.sin(s*6.0)*(1-.3*s); R=300*back(u/.42,1.2) if u>0 else 0
+    if u>1.28: R+=1700*eo((u-1.28)/.40,2)**2      # lens opens to full screen into the fly-through
+    if R>4:
+        z=1.18; S=cv2.warpAffine(LN['s'],np.float32([[z,0,-ox*z-(z-1)*lx],[0,z,-oy*z-(z-1)*ly]]),(W,H),flags=cv2.INTER_LINEAR).astype(np.float32)
+        q=np.sqrt((xx-lx)**2+(yy-ly)**2); a=np.clip(R-q,0,1)[...,None]; ring=np.clip(7-np.abs(q-R),0,1)[...,None]; gl=np.exp(-np.maximum(q-R,0)/34)[...,None]*.35*(1-a)
+        d*=1-gl; d+=np.float32([69,255,219])*gl; d*=1-a; d+=S*a; d*=1-ring; d+=np.float32([69,255,219])*ring
+    k=back((u-.05)/.4,1.4) if u>.05 else 0; o=1-cl((u-1.30)/.12)
+    if k>0: plane(d,pip(t),430*k,540,1530,op=o)
+    text(d,t,'scene')
+SC=[(1.36,2.62,scM),(3.68,4.98,scT),(6.18,7.85,scL),(7.85,10.12,scA),(10.12,12.24,scB),(16.42,19.37,scD),(35.5,37.32,scK)]
 def scene(t):
     for a,b,f in SC:
         if a<=t<b:
@@ -176,11 +233,14 @@ def scene(t):
 def cam(t):
     """zoom + slow push; snap zoom-out hook as in reference 1"""
     z=1.20+.42*(1-eo(t/.62,4)) if t<3.68 else 0
-    if t<3.68: return z+.012*t
+    if t<1.36: return z+.05*t
+    if t<3.68: return 1.36+.05*(t-2.62)+.14*(1-eo((t-2.62)/.35,3))
     for a,b,z0,z1 in [(3.68,7.85,1.16,1.20),(12.24,16.42,1.16,1.20),(19.37,23.68,1.16,1.19),(23.68,27.05,1.24,1.28),(27.05,30.82,1.18,1.23),(30.82,34.33,1.16,1.19),(34.33,35.5,1.26,1.30),(37.32,38.7,1.28,1.33),(38.7,99,1.18,1.25)]:
-        if a<=t<b: return lerp(z0,z1,cl((t-a)/min(b-a,4.5)))+.10*(1-eo((t-a)/.4,3))
+        if a<=t<b:
+            p=sum(h*eo((t-c)/.10,2)*np.exp(-max(0,t-c-.10)/.22) for c,h in((5.36,.07),(12.98,.07),(13.66,.06),(14.8,.07)) if t>c)
+            q=.16*(1-eo((t-4.98)/.35,3)) if 4.98<=t<6.2 else 0
+            return lerp(z0,z1,cl((t-a)/min(b-a,4.5)))+.10*(1-eo((t-a)/.4,3))+p+q
     return 1.12
-yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 VIG=(np.clip(.50-.22*np.clip(((xx-540)/700)**2+((yy-820)/1150)**2,0,1.2),.2,1))[...,None]
 def clut(t,i,n):
     pass
@@ -190,7 +250,18 @@ def behind(d,t):
         if a-.02<=t<b:
             i=eo((t-a)/.5,4); o=cl((b-t)/.12)
             plane(d,A(k),w,x,lerp(y+260,y,i)-(t-a)*5,lerp(-200,0,i)+(1-o)*-80,lerp(-28,-3,i),lerp(ry*3,ry*.5,i),0,op=cl((t-a)/.12)*o,blur=(1-o)*8)
-    panel('corr',12.3,13.66,980,430,6); panel('stand',13.66,14.76,980,430,-6); panel('syl',14.76,16.42,1090,430,6)
+    if t<1.36:
+        for k,a,w,y,ry in(('prC',.22,1020,560,8),('prT',.42,800,255,-7)):
+            i=eo((t-a)/.5,4)
+            if t>a: plane(d,A(k),w+30*t,540,lerp(y+420,y,i),lerp(-300,0,i),lerp(-40,-3,i),lerp(ry*3,ry*.5,i),0,op=cl((t-a)/.1))
+    if 4.98<=t<6.18:      # light burst behind the head on "Teacher Login"
+        g=eo((t-4.98)/.35,3)*(.55+.45*np.exp(-max(0,t-5.36)/.3)); q=np.exp(-(((xx-540)/520)**2+((yy-700)/430)**2)*1.5)[...,None]
+        d+=np.float32([30,190,150])*q*g*.62
+    if 12.3<=t<13.66:
+        for i in range(4):
+            a=12.32+.13*i; k=eo((t-a)/.42,4); o=cl((13.66-t)/.12)
+            if t>a: plane(d,A(f'ro{i}'),960,lerp(540+(700 if i%2 else -700),540,k),150+i*142-(t-12.3)*5,0,0,lerp(30 if i%2 else -30,0,k),lerp(6,0,k),op=o)
+    panel('stand',13.66,14.76,980,430,-6); panel('syl',14.76,16.42,1090,430,6)
     # clutter: every module at once, blown away on the strike
     if 19.6<=t<23.0:
         P=[(250,240,-9),(800,215,7),(560,400,-3),(170,520,8),(905,500,-8),(330,690,-5),(850,760,5),(140,860,-7)]
@@ -202,6 +273,14 @@ def behind(d,t):
             plane(d,A(f'mod{i}'),470*lerp(.6,1,k),x+dx,y+dy+np.sin(t*1.5+i)*5,-400*g,0,0,r+r*3*g,op=cl((t-a)/.1)*(1-g),blur=g*14)
     panel('q1',24.85,26.98,960,430,5)
 def front_ui(d,t):
+    if 5.30<=t<6.18:
+        k=back((t-5.30)/.36,1.3); hit=1-.06*np.exp(-((t-5.80)/.05)**2)
+        if t>5.80:
+            for dl in(0,.09):
+                q=cl((t-5.80-dl)/.36); R=q*330
+                if 0<q<1: cv2.ellipse(d,(690,1452),(int(R),int(R*.62)),0,0,360,(69*(1-q)+255*q*0+0,255*(1-q)+90*q,219*(1-q)+70*q),max(1,int(11*(1-q))),cv2.LINE_AA)
+        plane(d,A('tile'),800*hit*lerp(.7,1,k),540,1440+(1-k)*90,op=cl((t-5.30)/.1)); c=eo((t-5.40)/.38,3)
+        if t>5.40: plane(d,A('ui_cursor'),190*(1-.16*np.exp(-((t-5.80)/.05)**2)),lerp(1130,742,c),lerp(1860,1520,c))
     a=29.3
     if a<=t<30.8:
         k=back((t-a)/.38,1.1); o=cl((30.8-t)/.1)
@@ -242,20 +321,21 @@ def speaker(fr,al,t):
     return b
 def flash(d,t):
     """reference 1 transition: striped light flash"""
-    x=abs(t-30.82)
+    x=min(abs(t-30.82),abs(t-4.98))
     if x<.13:
         k=(1-x/.13); s=((xx.astype(np.int32)//9)%2==0).astype(np.float32)[...,None]
         d+= (255-d)*s*k*.72; d+=(255-d)*k*.12
 def trans(d,t):
     """2-3 frame blur-shake on hard changes, as in reference 1"""
-    for c in (3.68,7.85,12.24,16.42,19.37,23.68,27.05,35.5,37.32,38.7):
+    for c in (1.36,2.62,3.68,4.98,7.85,12.24,16.42,19.37,23.68,27.05,35.5,37.32,38.7):
         x=t-c
         if -.05<=x<.10:
             k=1-abs(x-.0)/.10 if x>=0 else 1-abs(x)/.07
-            n=max(3,int(38*k))|1; ker=np.zeros((n,n),np.float32); ker[:,n//2]=1./n
+            n=max(3,int(38*k))|1; ker=np.zeros((n,n),np.float32); ker[(slice(None),n//2) if c not in(1.36,2.62,4.98) else (n//2,slice(None))]=1./n
             if k>.05: return cv2.filter2D(d,-1,ker,borderType=cv2.BORDER_REFLECT)
     return d
 def render(fr,al,t):
+    CUR[:]=[fr,al,t]
     d=scene(t)
     if d is None: d=speaker(fr,al,t)
     flash(d,t); d=trans(d,t)

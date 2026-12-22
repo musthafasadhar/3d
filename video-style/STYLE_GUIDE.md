@@ -32,3 +32,9 @@ Website video (6nxIK47X1)
 `engine/` holds the scripts from the first edit (paths point at that session's working folder):
 `matte.py` cutout, `sprites.js` + `groups.json` words and timings, `comp.py` camera, 3D pages and layering,
 `audio.py` voice and sound effects, `render.sh` final render.
+
+## Retention rule for the first 15 seconds
+- Show a new visual roughly every 1 to 1.5 s in the first 8 s; never leave face + text alone longer than about 1 s.
+- Match each B-roll to the word being spoken (Principal login -> Principal dashboard).
+- Scenes in the engine: `scM` dashboard fan, `scT` logo + module burst, `scL` lens reveal with speaker bubble, tile click, attendance rows.
+- After the hook, slow down. Re-render only the changed chunks with `PARTS="0 1 2" bash render.sh`.
