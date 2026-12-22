@@ -98,6 +98,7 @@ def A(k):
     elif k=='login': v=card(rd('login_m.png')[1240:3330,0:1440],60)
     elif k=='desk': v=card(rd('desk_w.png')[126:],40,.22)
     elif k[0]=='p' and k[1:].isdigit(): v=card(rd('k_'+k+'.png')[:,0:1330],30,.20,60)
+    elif k=='q1': v=card(rd('k_p1.png')[:,0:672],30,.20,60)
     elif k=='syl':
         a,b=rd('k_s1.png'),rd('k_s2.png'); h=min(a.shape[0],b.shape[0]); g=np.full((h,26,3),251,np.uint8); r=np.hstack([a[:h],g,b[:h]])
         v=card(cv2.copyMakeBorder(r,26,26,26,26,cv2.BORDER_CONSTANT,value=(250,251,251)),40)
@@ -139,7 +140,7 @@ def scA(d,t):          # reference 2: tilted page fly-through -> login card -> c
 def scB(d,t):
     d[:]=BG; u=t-10.12
     for i in range(5):
-        x=u-.10-.13*i; k=eo(x/.65,4)
+        x=u+.13-.11*i; k=eo(x/.65,4)
         if x>0: 
             hl=np.exp(-((u-1.25-.0*i)/.4)**2) if i==0 else 0
             plane(d,A(f'p{i+1}'),1000+30*hl,540,lerp(2150,640+i*222,k)-u*10,lerp(-250,40*0,k),lerp(-46,-8,k),lerp(12,-5,k),lerp(4,0,k))
@@ -199,7 +200,7 @@ def behind(d,t):
             g=eo((t-22.36-.02*i)/.42,2) if t>22.36+.02*i else 0
             dx=(x-540)*1.6*g; dy=(y-700)*1.2*g-200*g
             plane(d,A(f'mod{i}'),470*lerp(.6,1,k),x+dx,y+dy+np.sin(t*1.5+i)*5,-400*g,0,0,r+r*3*g,op=cl((t-a)/.1)*(1-g),blur=g*14)
-    panel('p1',24.85,26.98,1010,400,5)
+    panel('q1',24.85,26.98,960,430,5)
 def front_ui(d,t):
     a=29.3
     if a<=t<30.8:
@@ -207,9 +208,9 @@ def front_ui(d,t):
         T=A('ui_pillbad'); w=920*lerp(.86,1,k); plane(d,T,w,540,1505+(1-k)*40,op=cl((t-a)/.12)*o)
     if 39.5<=t<40.9:
         k=eo((t-39.5)/.45,4); o=cl((40.9-t)/.12); pr=1-.05*np.exp(-((t-40.05)/.06)**2)
-        plane(d,A('ui_comment'),980*pr,540,lerp(1880,1590,k),op=cl((t-39.5)/.1)*o)
+        plane(d,A('ui_comment'),980*pr,540,lerp(1900,1615,k),op=cl((t-39.5)/.1)*o)
     if t>=40.95:
-        k=back((t-40.95)/.42,1.1); plane(d,A('ui_site'),780*lerp(.85,1,k),540,1600+(1-k)*40,op=cl((t-40.95)/.12)*(1 if t<41.76 else 1))
+        k=back((t-40.95)/.42,1.1); plane(d,A('ui_site'),780*lerp(.85,1,k),540,1655+(1-k)*40,op=cl((t-40.95)/.12)*(1 if t<41.76 else 1))
 def strike(d,t):
     """red strike through Complexity, drawn on like reference 1"""
     k=eo((t-22.30)/.32,3)

@@ -3,7 +3,8 @@ sr=48000
 def rd(f,af=None): 
     c=['ffmpeg','-v','error','-i',f]+(['-af',af] if af else [])+['-ac','2','-ar',str(sr),'-f','f32le','-']; return np.frombuffer(subprocess.run(c,capture_output=True).stdout,np.float32).reshape(-1,2).copy()
 v=rd('raw/raw.mp4','highpass=f=75,afftdn=nr=9:nf=-48,equalizer=f=250:t=q:w=1.1:g=-1.5,equalizer=f=3600:t=q:w=1:g=1.8,acompressor=threshold=-26dB:ratio=2.6:attack=8:release=140:makeup=1')
-n=int(1286/30*sr); v=np.pad(v[:n],((0,max(0,n-len(v))),(0,0)))
+n=int(1286/30*sr); v=v[int(.028*sr):]  # denoiser latency
+v=np.pad(v[:n],((0,max(0,n-len(v))),(0,0)))
 sfx=np.zeros_like(v)
 # (time of the picture event, file, peak dBFS) - deliberately few and quiet
 C=[(.12,1490,-17),(7.95,1474,-19),(9.90,1117,-17),(16.55,1461,-20),(22.40,166,-20),(29.42,2364,-20),(30.82,3115,-18),(35.62,1490,-18),(40.98,1124,-17)]
