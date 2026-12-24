@@ -16,6 +16,8 @@ KEEP = [[round(a * 30) / 30, round(b * 30) / 30] for a, b in KEEP]
 DROP = [(24.30, 25.40),      # "na dream / na dedication" said twice
         (41.32, 42.42),      # "moto reviews / bike reviews" said twice
         (73.42, 76.28),      # false start + throat clear before "ippati nunchi nenu"
+        (92.90, 94.05),      # "ippudu, ippudu" stutter before "trending"
+        (131.10, 133.36),    # "munduku ..." said three times, last one kept
         (136.55, 137.40)]    # second "definitely"
 for x, y in DROP:
     x, y = round(x * 30) / 30, round(y * 30) / 30
@@ -73,9 +75,10 @@ P = [
  (84.60, 86.96, 's:intha|k:Time|s:theesukoni chesthunna'),
  (87.32, 88.80, 's:especially|k:na Dedication'),
  (89.10, 91.25, 's:and mana|k:Followers ki'),
- (91.78, 93.88, 's:ee generation lo ippudu|k:Trending|s:lo nadusthunna'),
- (94.17, 95.50, 'k:Moto Content'),
- (95.50, 97.06, 's:and|k:Updates|s:gurinchi'),
+ (91.78, 92.80, 's:ee|k:Generation|s:lo'),
+ (94.12, 94.98, 'k:Trending|s:lo nadusthunna'),
+ (95.02, 95.76, 'k:Moto Content'),
+ (95.88, 97.06, 's:and|k:Updates|s:gurinchi'),
  (97.41, 100.22, 's:meeku|k:Kothaga|s:ivvali ane uddesham tho'),
 ]
 exec(open(os.path.join(os.path.dirname(__file__), 'part2.py')).read())
@@ -116,9 +119,9 @@ vis('full', 64.89, 66.40, [('41925', 6.4, dict(z=[1.0, 1.05], f=[.52, .5]))])
 vis('card', 67.73, 69.95, [('31974', 3.0, dict(z=[1.0, 1.08], f=[.55, .5]))])
 vis('full', 72.55, 74.25, [('41943', 1.6, dict(z=[1.0, 1.10], f=[.42, .5]))])
 vis('bw', 80.48, 81.75, [('43090', 1.9, dict(z=[1.0, 1.0], f=[.60, .5], f2=[.52, .5]))])      # he stands still here, so real riding footage carries it
-vis('full', 91.78, 93.95, [('39917', 1.0, dict(z=[1.0, 1.08], f=[.42, .5]))], flash=1)
-vis('card', 94.17, 95.50, [('41947', 2.2, dict(z=[1.0, 1.08], f=[.5, .45]))])
-vis('card', 95.50, 97.20, [('41932', 7.5, dict(z=[1.0, 1.08], f=[.5, .5]))])
+vis('full', 91.78, 95.00, [('39917', 1.0, dict(z=[1.0, 1.08], f=[.42, .5]))], flash=1)
+vis('card', 95.02, 95.84, [('41947', 2.2, dict(z=[1.0, 1.08], f=[.5, .45]))])
+vis('card', 95.86, 97.20, [('41932', 7.5, dict(z=[1.0, 1.08], f=[.5, .5]))])
 VIS2(vis, PL)
 V.append(dict(kind='end', o0=round(SPE, 3), o1=round(DUR, 3), clips=[dict(c='src', ss=140.3, z=[1.0, 1.07], f=[.5, .5])], name=NAME, neww=NEW, sub=ENDSUB))
 V.sort(key=lambda v: v['o0'])

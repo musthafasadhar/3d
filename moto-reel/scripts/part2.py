@@ -11,8 +11,7 @@ P2 = [
  (115.67, 116.95, 's:moto vlogging|k:Kaadu bro'),
  (120.98, 122.98, 's:so manamu deeniki|k:Dedicated ga'),
  (128.07, 130.57, 's:so mee|k:Support|s:undali'),
- (131.26, 132.27, 's:munduku velladam ani|b:korukuntu'),
- (132.58, 134.21, 'k:Munduku|s:velthunnanu'),
+ (133.42, 134.21, 'k:Munduku|s:velthunnanu'),
  (135.87, 136.55, 'k:Definitely|s:anna!'),
 ]
 ENDSUB = 'Bikes  •  Reviews  •  Rides'
