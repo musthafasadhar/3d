@@ -164,7 +164,8 @@ def frame_of(v, t, w, h, k=0):
     c = v['clips'][k]; p = clamp((t - v['o0']) / (v['o1'] - v['o0'])); z0, z1 = c.get('z', [1.02, 1.10])
     im = clip(c['c']).at(c['ss'] + (t - v['o0']) * c.get('sp', 1))
     if c['c'] != 'src': im = cv2.convertScaleAbs(im, alpha=1.22, beta=4)
-    return fit(im, w, h, z0 + (z1 - z0) * p, *c.get('f', [.5, .5]))
+    f0 = c.get('f', [.5, .5]); f1 = c.get('f2', f0)          # f -> f2 pans with a moving subject
+    return fit(im, w, h, z0 + (z1 - z0) * p, *(a + (b - a) * p for a, b in zip(f0, f1)))
 def to_canvas(arr):
     a = np.dstack([arr[..., ::-1], np.full(arr.shape[:2], 255, np.uint8)]).copy(order='C'); s = skia.Surface(a); return a, s, s.getCanvas()
 
@@ -189,8 +190,9 @@ def render(n):
         for i, L in enumerate(v.get('pills', [])):
             e = back((t - L['o']) / .28); pill(cv, L['t'], L['x'], L['y'], clamp((t - L['o']) / .12), 40 * (1 - e))
     elif k == 'bw':
-        sp = speaker(None, t); g = cv2.cvtColor(sp, cv2.COLOR_BGR2GRAY); sp = cv2.cvtColor(cv2.convertScaleAbs(g, alpha=.95), cv2.COLOR_GRAY2BGR)
-        e = eo(lt / .22); img_card(cv, sp, 0, 0, W, H, 60, 1, -3 * e, 1 - .16 * e)
+        g = cv2.cvtColor(frame_of(v, t, W, H), cv2.COLOR_BGR2GRAY); sp = cv2.cvtColor(cv2.convertScaleAbs(g, alpha=1.12, beta=-22), cv2.COLOR_GRAY2BGR)
+        e = eo(lt / .2); sp = grade(fit(sp, W, H, 1 + .10 * (1 - e)), None, False)      # full frame, footage keeps moving
+        cv.drawImage(skia.Image.fromarray(np.dstack([sp, np.full((H, W), 255, np.uint8)]).copy(order='C'), skia.kRGBA_8888_ColorType), 0, 0)
     elif k == 'card':
         arc(cv, lt / .8, W * .5, 880, 760, 200, 95); arc(cv, (lt - .1) / .9, W * .5, 900, 800, 20, 80, 5, .6)
         w, h, y = v.get('w', 900), v.get('h', 1180), v.get('y', 330); e = eo(lt / .24)

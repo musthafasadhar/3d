@@ -2,7 +2,7 @@
 import json, os, numpy as np
 from scipy.ndimage import gaussian_filter1d
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); WK = os.environ.get('MOTO_WORK', ROOT + '/work')
-NAME, OLD, NEW = 'Ekin', 'Vlogs', 'MOTO VIBES'      # <- page name, change spelling here
+NAME, OLD, NEW = 'YAKEEN', 'Vlogs', 'MOTO VIBES'      # <- page name, change spelling here
 # ---- 1. cut list: speech runs, silences removed, 60 ms air in / 90 ms out ----
 sp = [x for x in json.load(open(f'{WK}/speech.json')) if not (3.8 < x[0] < 4.5 or x[0] > 137.5)]
 sp[0][0] = .95                                       # keep the camera reveal before the first question
@@ -12,6 +12,14 @@ for a, b in sp:
     if KEEP and a - KEEP[-1][1] < .06: KEEP[-1][1] = b
     else: KEEP.append([a, b])
 KEEP = [[round(a * 30) / 30, round(b * 30) / 30] for a, b in KEEP]
+# repeated lines, false starts and throat clears, taken out of the speech runs (source seconds)
+DROP = [(24.30, 25.40),      # "na dream / na dedication" said twice
+        (41.32, 42.42),      # "moto reviews / bike reviews" said twice
+        (73.42, 76.28),      # false start + throat clear before "ippati nunchi nenu"
+        (136.55, 137.40)]    # second "definitely"
+for x, y in DROP:
+    x, y = round(x * 30) / 30, round(y * 30) / 30
+    KEEP = [q for a, b in KEEP for q in ([a, min(b, x)], [max(a, y), b]) if q[1] - q[0] > .05]
 O = []; o = 0
 for a, b in KEEP: O.append(o); o += b - a
 SPE = o; END = 2.8; DUR = SPE + END
@@ -34,7 +42,6 @@ P = [
  (20.35, 21.59, 's:asalu posting ye|k:cheyaledu?'),
  (22.25, 22.77, 's:avunu bro'),
  (23.40, 24.30, 'i:idi na|k:Dream'),
- (24.30, 25.16, 'i:na|k:Dedication'),
  (25.82, 27.05, 's:nenu entho|k:Wait chesi'),
  (27.05, 28.55, 's:okkokka item|k:Online lo'),
  (28.55, 30.27, 's:order pettukoni mari|b:theppinchanu'),
@@ -58,7 +65,7 @@ P = [
  (66.20, 67.40, 's:theesukovalani|b:doubt unna'),
  (67.73, 69.95, 's:leda|k:Moto Vlogs|s:paina doubts unna'),
  (69.95, 72.34, 'k:Each & Everything|s:pin to pin'),
- (72.60, 74.10, 'k:Moto Content|s:gurinchi'),
+ (72.60, 73.38, 'k:Moto Content|s:gurinchi'),
  (76.38, 77.27, 's:ippati nunchi|b:nenu'),
  (78.32, 79.79, 's:mana channel lo ade|k:Post|s:cheyabothunnanu'),
  (80.48, 81.58, 'k:Crazy crazy|s:anna'),
@@ -95,13 +102,12 @@ vis('full', 8.65, 10.0, [('src', 160.4, dict(z=[1.12, 1.22], f=[.5, .55]))], cy=
 vis('full', 10.54, 12.30, [('src', 151.3, dict(z=[1.0, 1.08], f=[.5, .45]))], cy=1290)
 vis('card', 12.34, 14.0, [('41944', 3.4, dict(z=[1.0, 1.1], f=[.42, .5]))])
 vis('full', 23.40, 24.30, [('src', 168.4, dict(z=[1.25, 1.42], f=[.5, .45]))])
-vis('bw', 24.30, 25.30)
 vis('full', 27.05, 28.00, [('src', 179.2, dict(z=[1.0, 1.08], f=[.5, .6]))], pills=[PL('Insta360 X5', 27.12, 540, 500)])
 vis('full', 28.00, 29.05, [('src', 180.8, dict(z=[1.0, 1.08], f=[.5, .6]))], pills=[PL('DJI Osmo Action 6', 28.05, 400, 330), PL('DJI Mic Mini 2', 28.35, 680, 440)])
 vis('full', 29.05, 30.45, [('src', 184.45, dict(z=[1.0, 1.08], f=[.5, .5]))], pills=[PL('Riding Helmet', 29.15, 540, 250)])
 vis('full', 31.05, 34.0, [('src', 168.35, dict(z=[1.12, 1.30], f=[.5, .42]))], cy=1330)
 vis('full', 34.15, 35.80, [('src', 177.65, dict(z=[1.0, 1.08], f=[.5, .5]))], cy=1290)
-vis('trio', 40.44, 44.30, [('39920', .0, dict(t='Moto Reviews', o=T(40.50), f=[.4, .42], sp=.45)), ('41925', 4.2, dict(t='Bike Reviews', o=T(41.35), f=[.5, .5])), ('41929', 1.2, dict(t='Technical', o=T(42.52), f=[.5, .5]))])
+vis('trio', 40.44, 44.30, h=1130, y=390, clips=[('39920', .0, dict(t='Moto Reviews', o=T(40.50), f=[.4, .42], sp=.45)), ('41929', 1.2, dict(t='Technical', o=T(42.52), f=[.5, .5]))])
 vis('card', 47.13, 48.60, [('41935', 1.0, dict(z=[1.0, 1.08], f=[.4, .5]))])
 vis('card', 48.69, 50.10, [('src', 156.0, dict(z=[1.0, 1.10], f=[.5, .6]))])
 vis('full', 59.96, 61.20, [('39930', 1.0, dict(z=[1.0, 1.1]))], flash=1)
@@ -109,7 +115,7 @@ vis('card', 63.10, 64.75, [('41928', 1.5, dict(z=[1.0, 1.08], f=[.38, .55]))])
 vis('full', 64.89, 66.40, [('41925', 6.4, dict(z=[1.0, 1.05], f=[.52, .5]))])
 vis('card', 67.73, 69.95, [('31974', 3.0, dict(z=[1.0, 1.08], f=[.55, .5]))])
 vis('full', 72.55, 74.25, [('41943', 1.6, dict(z=[1.0, 1.10], f=[.42, .5]))])
-vis('bw', 80.48, 81.75)
+vis('bw', 80.48, 81.75, [('43090', 1.9, dict(z=[1.0, 1.0], f=[.60, .5], f2=[.52, .5]))])      # he stands still here, so real riding footage carries it
 vis('full', 91.78, 93.95, [('39917', 1.0, dict(z=[1.0, 1.08], f=[.42, .5]))], flash=1)
 vis('card', 94.17, 95.50, [('41947', 2.2, dict(z=[1.0, 1.08], f=[.5, .45]))])
 vis('card', 95.50, 97.20, [('41932', 7.5, dict(z=[1.0, 1.08], f=[.5, .5]))])
@@ -123,7 +129,7 @@ for c in caps:
     m = (c['o0'] + c['o1']) / 2; v = next((v for v in V if v['o0'] <= m < v['o1']), None)
     if v and v['kind'] == 'card' and 'fix' not in c: c['y'] = 1180; c['al'] = 'l'; c['x'] = 140; c['mx'] = 800
     if v and v['kind'] == 'full' and 'fix' not in c: c['y'] = v.get('cy', 1130)
-    if v and v['kind'] == 'bw': c['y'] = 1090
+    if v and v['kind'] == 'bw': c['y'] = 270
 caps = [c for c in caps if not any(v['kind'] in ('trio', 'rename') and v['o0'] - .05 <= (c['o0'] + c['o1']) / 2 < v['o1'] for v in V)]
 for c in caps:                                       # a caption never bleeds into a scene that has its own type
     for v in V:

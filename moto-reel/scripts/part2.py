@@ -13,7 +13,7 @@ P2 = [
  (128.07, 130.57, 's:so mee|k:Support|s:undali'),
  (131.26, 132.27, 's:munduku velladam ani|b:korukuntu'),
  (132.58, 134.21, 'k:Munduku|s:velthunnanu'),
- (135.87, 137.03, 'k:Definitely|s:anna, definitely!'),
+ (135.87, 136.55, 'k:Definitely|s:anna!'),
 ]
 ENDSUB = 'Bikes  •  Reviews  •  Rides'
 PUNCH = [35.9, 58.9, 85.4, 103.0, 129.0, 135.9]
