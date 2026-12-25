@@ -1,136 +1,69 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Startup PR system</title>
-<meta name="claude:search" content="A classroom chalkboard roadmap that explains a startup PR system: pick a startup, script and shoot a long YouTube video, cut it into shorts, post them, then connect and offer services. Shows who does what, how many shorts each video gives, and what is still to decide. An explainer, process map or content workflow drawn in chalk.">
+<meta name="claude:search" content="A one-picture framework of a startup PR system: one startup becomes one long video, 100 shorts, four platforms, visibility and then three services. A minimal, premium flow diagram in deep wine, ivory and coral with very little text. Also a content repurposing model, marketing framework or process map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--board:#1d4a3c;--deep:#153a2f;--chalk:#f6f3e6;--yel:#ffdc62;--blu:#a5dcff;--ink:#1c2b4a;--red:#c9264a}
+:root{color-scheme:dark;--bg:#260913;--ink:#f6ebe4;--dim:#c9a9a8;--hot:#ff5c4a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--board);color:var(--chalk);font:19px/1.45 "Patrick Hand","Comic Sans MS",sans-serif;overflow-x:clip}
-section{padding:clamp(30px,4.5vw,64px) max(5vw,18px)}
-section>*{max-width:1200px;margin-inline:auto}
-h1,h2{font-family:"Cabin Sketch","Patrick Hand",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(36px,5vw,54px);margin-block:0 10px}
-h2{font-size:clamp(30px,3.6vw,42px);margin-block:0 14px}
-h3{font-size:25px;line-height:1.2;margin:0;font-weight:400}
-p{margin-block:0;max-width:68ch}section>p{max-width:1200px}
-svg{display:block}
-.top{background:radial-gradient(ellipse at 20% 30%,#ffffff12,transparent 45%),radial-gradient(ellipse at 80% 75%,#ffffff10,transparent 40%),var(--board);border-top:14px solid #a96f38}
-.ledge{height:26px;padding:0;background:linear-gradient(#c48a4d,#a96f38 60%,#7d4e23);display:flex;gap:18px;align-items:flex-start;justify-content:center}
-.ledge i{width:62px;height:10px;border-radius:4px;background:var(--c);margin:0;box-shadow:0 3px 0 #0003}
-#road{position:relative;list-style:none;padding:0;margin-top:26px}
-#road>svg{position:absolute;inset:0;width:100%;height:100%}
-#road li{position:absolute}
-#road li b{display:block;font-weight:400;font-size:23px;line-height:1.15}
-#road li span{display:block;line-height:1.25;font-size:17px}
-#road em,.who{font-style:normal;color:var(--c)}
-#road.wide li{text-align:center;transform:translateX(-50%)}
-.a{--c:var(--yel)}.y{--c:var(--blu)}.w{--c:var(--chalk)}.q{--c:#ffb3c4}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px clamp(26px,4vw,60px)}
-.jobs{background:var(--deep)}
-.jobs h3{color:var(--c);font-size:30px;padding-bottom:6px;border-bottom:3px dashed var(--c)}
-ul{margin:12px 0 0;padding-left:22px}li::marker{color:var(--c)}
-.paper{color:var(--ink);background:repeating-linear-gradient(#fffdf3 0 33px,#e3ecf5 33px 34px)}
-.paper .n{font:700 clamp(52px,7vw,84px)/1 "Cabin Sketch",sans-serif;color:var(--red)}
-.tiles{display:grid;gap:5px;margin:14px 0;grid-template-columns:repeat(20,1fr);align-content:start}
-.tiles i{aspect-ratio:9/16;background:var(--ink);border-radius:3px;display:grid;place-items:center}
-.tiles i:after{content:"";border:solid transparent;border-width:4px 0 4px 6px;border-left-color:#fffdf3}
-.tiles i.m{background:#fffdf3;outline:2px dashed var(--ink);outline-offset:-2px}.tiles i.m:after{border-left-color:var(--ink)}
-.bar{height:20px;border:2px solid var(--chalk);border-radius:6px;margin:3px 0 14px}
-.bar i{display:block;height:100%;width:var(--v);background:repeating-linear-gradient(115deg,var(--c) 0 6px,#0000 6px 8px)}
-.small{font-size:17px}
-.serv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;margin-top:34px;padding-top:26px;border-top:3px dashed #f6f3e680}
-.serv div{display:flex;gap:14px;align-items:center;font-size:24px;line-height:1.15}.serv svg{flex:none}
-.end{background:var(--yel);color:#2a2410}.end li::marker{color:var(--red)}.end ol{padding-left:28px;font-size:21px}.end li{padding:5px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Sora,system-ui,sans-serif;overflow-x:clip}
+main{padding:clamp(28px,4vw,52px) max(4vw,16px) clamp(30px,4vw,56px);background:radial-gradient(ellipse 60% 70% at 72% 50%,#5a1426,transparent),var(--bg)}
+main>*{max-width:1280px;margin-inline:auto}
+h1{font-weight:300;font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em;margin-block:0 clamp(20px,3vw,40px);text-wrap:balance}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:Sora,system-ui,sans-serif;text-anchor:middle}
+.tall{max-width:540px}.wide{display:none}
+@media(min-width:1000px){.wide{display:block}.tall{display:none}}
+.ratio{background:var(--ink);color:var(--bg);padding:clamp(34px,4.5vw,60px) max(4vw,16px)}
+.ratio div{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.6fr);align-items:center;gap:clamp(10px,3vw,40px)}
+.ratio div+div{margin-top:28px;padding-top:28px;border-top:1px solid #26091333}
+.ratio b{font-weight:300;font-size:clamp(26px,6vw,76px);line-height:1;letter-spacing:-.05em;display:block;white-space:nowrap}
+.ratio .r b{color:#c52a1b}
+.ratio svg{height:clamp(60px,9vw,110px)}
+@media(prefers-reduced-motion:reduce){.go{display:none}}
 </style></head><body>
-
-<section class="top">
-<h1>How our startup PR system works</h1>
-<p>We make videos about startups that already earn crores but few people know. The videos get them seen. Then we connect with them and offer our services.</p>
-<ol id="road">
-<li class="w"><b>Pick a startup</b><em>Together</em><span>Big revenue, low visibility</span></li>
-<li class="a"><b>Write the script</b><em>Admin</em><span>Plus the editing format</span></li>
-<li class="y"><b>Make the video</b><em>Yaswanth</em><span>Long format, with Admin guiding</span></li>
-<li class="y"><b>Publish on YouTube</b><em>Yaswanth</em><span>The full video goes live</span></li>
-<li class="q"><b>Cut into shorts</b><em>Owner to decide</em><span>10 to 100 from one video</span></li>
-<li class="q"><b>Post the shorts</b><em>Owner to decide</em><span>YouTube Shorts and Reels first</span></li>
-<li class="w"><b>Startup gets seen</b><em>The result</em><span>More people know the company</span></li>
-<li class="w"><b>Connect and sell</b><em>Together</em><span>Build trust, then offer services</span></li>
-</ol>
+<main>
+<h1>Startup visibility framework</h1>
+<svg class="wide" id="w" viewBox="0 0 1280 525" role="img" aria-label="One startup becomes one long video, then 100 shorts, across YouTube Shorts, Instagram Reels, LinkedIn and X, which builds visibility and leads to marketing, website and tech services"></svg>
+<svg class="tall" id="t" viewBox="0 0 400 1100" role="img" aria-label="One startup becomes one long video, then 100 shorts, across YouTube Shorts, Instagram Reels, LinkedIn and X, which builds visibility and leads to marketing, website and tech services"></svg>
+</main>
+<section class="ratio">
+<div><span><b>10 min</b>video</span><svg id="f1" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"></svg><span class="r"><b>10–15</b>shorts</span></div>
+<div><span><b>50 min</b>video</span><svg id="f2" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"></svg><span class="r"><b>100</b>shorts</span></div>
 </section>
-<div class="ledge" aria-hidden="true"><i style="--c:#fff"></i><i style="--c:#ffdc62"></i><i style="--c:#a5dcff"></i><i style="--c:#ffb3c4"></i></div>
-
-<section class="jobs">
-<h2>Who does what</h2>
-<div class="duo">
-<div class="a"><h3>Admin plans and guides</h3><ul><li>Gives the script</li><li>Gives the editing format</li><li>Guides the video from start to finish</li></ul></div>
-<div class="y"><h3>Yaswanth makes the video</h3><ul><li>Follows the script</li><li>Follows the editing format</li><li>Delivers the long YouTube video</li></ul></div>
-</div>
-</section>
-
-<section class="paper">
-<h2>One long video gives many shorts</h2>
-<div class="duo">
-<div><h3>10 minute video</h3><div class="n">10–15</div>shorts, about 40 to 60 seconds each<div class="tiles" id="t1" role="img" aria-label="10 to 15 shorts"></div></div>
-<div><h3>50 minute video</h3><div class="n">100</div>shorts, about 30 seconds each<div class="tiles" id="t2" role="img" aria-label="100 shorts"></div></div>
-</div>
-<h3 style="margin-top:26px">Every short goes to more than one place</h3>
-<div class="duo" style="margin-top:8px">
-<p><b>Always:</b> YouTube Shorts and Instagram Reels. So 100 shorts become 200 posts.</p>
-<p><b>If possible:</b> LinkedIn and Twitter (X) too. Then 100 shorts become 400 posts.</p>
-</div>
-</section>
-
-<section class="top" style="border:0">
-<h2>Why a startup will want to work with us</h2>
-<div class="duo">
-<div class="a"><h3 style="margin-bottom:10px">Before our videos</h3>Business<div class="bar"><i style="--v:88%"></i></div>Visibility<div class="bar"><i style="--v:9%"></i></div></div>
-<div class="a"><h3 style="margin-bottom:10px">What we aim for after</h3>Business<div class="bar"><i style="--v:88%"></i></div>Visibility<div class="bar"><i style="--v:72%"></i></div></div>
-</div>
-<p class="small">The bars are a sketch of the idea, not measured numbers.</p>
-<p style="margin-top:20px;font-size:23px">We help first. Once they know us, we offer:</p>
-<div class="serv" style="margin-top:14px">
-<div><svg width="58" height="58" viewBox="0 0 48 48" fill="none" stroke="#ffdc62" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 19v10h8l20 10V9L14 19zM14 29l3 11h6l-3-8M40 18q4 6 0 12"/></svg>Marketing services</div>
-<div><svg width="58" height="58" viewBox="0 0 48 48" fill="none" stroke="#ffdc62" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 9h38v30H5zM5 17h38M10 13h1M15 13h1M11 23h12v10H11zM28 24h10M28 32h7"/></svg>Websites</div>
-<div><svg width="58" height="58" viewBox="0 0 48 48" fill="none" stroke="#ffdc62" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 14L5 24l11 10M32 14l11 10-11 10M27 9l-6 30"/></svg>Tech solutions</div>
-</div>
-</section>
-
-<section class="end">
-<h2>Still to decide together</h2>
-<ol><li>Who cuts the long video into shorts?</li><li>Who posts the shorts, and how many per day?</li><li>How many shorts do we want from a 15 to 50 minute video?</li><li>Which startup do we cover first?</li></ol>
-</section>
-
 <script>{
-const icons=[
-'M8 20h26v20H8zM8 20l4-10h18l4 10M17 40V29h8v11M37 31a7 7 0 1 0 .1 0M42 43l4 4',
-'M11 5h20l7 7v31H11zM31 5v8h7M17 20h15M17 27h15M17 34h9',
-'M5 15h27v21H5zM32 23l11-6v17l-11-6M12 21h5',
-'M4 10h40v28H4zM20 17v14l12-7z',
-'M12 34a6 6 0 1 0 .1 0M36 34a6 6 0 1 0 .1 0M15 35L34 6M33 35L14 6',
-'M14 4h20v40H14zM24 34V15M17 21l7-7 7 7',
-'M3 24q21-26 42 0q-21 26-42 0zM24 17a7 7 0 1 0 .1 0',
-'M4 7h27v19H16l-7 7v-7H4zM36 16h8v19h-4v7l-7-7H20v-4'];
-const road=document.getElementById('road'),li=[...road.querySelectorAll('li')];
-const col={w:'#f6f3e6',a:'#ffdc62',y:'#a5dcff',q:'#ffb3c4'};
-const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');road.prepend(svg);
-const draw=()=>{
- const W=road.clientWidth,wide=W>=860;let p,d,H;road.className=wide?'wide':'';
- if(wide){const m=158,c=(W-2*m)/3,y1=50,y2=286;H=410;
-  p=li.map((_,i)=>i<4?[m+i*c,y1]:[m+(7-i)*c,y2]);
-  const r=W-m,k=(m-24)*1.33;
-  d=`M0 ${y1}H${r}C${r+k} ${y1} ${r+k} ${y2} ${r} ${y2}H20`;
-  li.forEach((e,i)=>{e.style.cssText=`left:${p[i][0]}px;top:${p[i][1]+48}px;width:${Math.min(c-12,200)}px`});
- }else{const g=116;H=g*8;p=li.map((_,i)=>[i%2?82:46,50+i*g]);
-  d=`M46 0V50`+p.slice(1).map((q,i)=>{const o=p[i],h=(o[1]+q[1])/2;return`C${o[0]} ${h} ${q[0]} ${h} ${q[0]} ${q[1]}`}).join('');
-  li.forEach((e,i)=>{e.style.cssText=`left:138px;right:0;top:${p[i][1]-38}px`});}
- road.style.height=H+'px';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const end=wide?`<path d="M26 ${286-16}L4 286l22 16" fill="none" stroke="#f6f3e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:'';
- svg.innerHTML=`<path d="${d}" fill="none" stroke="#0e2a22" stroke-width="38"/><path d="${d}" fill="none" stroke="#f6f3e6" stroke-width="3" stroke-dasharray="14 12"/>${end}`+
- p.map(([x,y],i)=>{const c=col[li[i].className];return`<circle cx="${x}" cy="${y}" r="40" fill="#1d4a3c" stroke="${c}" stroke-width="4"/><path transform="translate(${x-24} ${y-24})" d="${icons[i]}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`}).join('');
-};
-const ro=new ResizeObserver(draw);ro.observe(road.parentElement);draw();
-const t=(id,n,f)=>document.getElementById(id).innerHTML=Array.from({length:n},(_,i)=>`<i${i>=f?' class="m"':''}></i>`).join('');
-t('t1',15,10);t('t2',100,100);
+const I='#f6ebe4',H='#ff5c4a',B='#260913',seq=n=>[...Array(n).keys()];
+const plats=[['YouTube Shorts','<rect x="-13" y="-9.500" width="26" height="19" rx="5.500"/><path d="M-3-4.500 5 0-3 4.500z" fill="#f6ebe4"/>'],
+['Instagram Reels','<rect x="-11" y="-11" width="22" height="22" rx="6"/><circle r="5"/><path d="M6-6h.1"/>'],
+['LinkedIn','<path d="M-9-2V9M-9-8.500v.1M-2 9V-2M-2 3q0-5 5-5t5 5v6"/>'],
+['Twitter (X)','<path d="M-9-10 9 10M9-10-9 10"/>']];
+const servs=[['Marketing','<path d="M-11-4v8h5l12 7v-22l-12 7zM11-3q2 3 0 6"/>'],['Websites','<path d="M-13-10h26v20h-26zM-13-4h26"/>'],['Tech','<path d="M-6-7-13 0-6 7M6-7 13 0 6 7M2-10-2 10"/>']];
+const tx=(x,y,s,z=17,w=400,o=1)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="${w}" opacity="${o}">${s}</text>`;
+const node=(x,y,g)=>`<circle cx="${x}" cy="${y}" r="28" fill="#3d0f1d" stroke="${I}" stroke-width="1.500"/><g transform="translate(${x} ${y})" fill="none" stroke="${I}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${g}</g>`;
+const video=(x,y)=>`<rect x="${x-66}" y="${y-37}" width="132" height="74" rx="9" fill="${H}"/><path d="M${x-9} ${y-14}l25 14-25 14z" fill="${I}"/>`;
+const start=(x,y)=>`<circle cx="${x}" cy="${y}" r="25" fill="none" stroke="${I}" stroke-width="1.500" stroke-dasharray="3 5"/><circle cx="${x}" cy="${y}" r="7" fill="${I}"/>`;
+const orb=(x,y)=>[82,66].map((r,i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${H}" opacity="${.12+i*.14}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="50" fill="${H}"/><path transform="translate(${x} ${y})" d="M-24 0Q0-29 24 0 0 29-24 0zM0-7a7 7 0 1 0 .1 0" fill="none" stroke="${I}" stroke-width="2.600" stroke-linejoin="round"/>`;
+const tile=(x,y,w,h,i)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.500" fill="${I}" opacity="${[1,.72,.88,.6,.8][(i*7+(i/9|0))%5]}"/>`;
+const flow=(d,k,s=4)=>`<circle class="go" r="3.200" fill="${H}"><animateMotion dur="${s}s" begin="${-k}s" repeatCount="indefinite" path="${d}"/></circle>`;
+const hc=(a,b,c,d)=>`M${a} ${b}C${(a+c)/2} ${b} ${(a+c)/2} ${d} ${c} ${d}`,vc=(a,b,c,d)=>`M${a} ${b}C${a} ${(b+d)/2} ${c} ${(b+d)/2} ${c} ${d}`;
+const ln=(d,o,w=1.3,c=I)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;
+{const y=215,ry=i=>y-151+i*31+12,py=i=>65+i*100,sy=i=>95+i*120;let s='';
+ const a=`M70 ${y}H195`,fan=seq(10).map(i=>hc(327,y,440,ry(i))),web=seq(40).map(i=>hc(637,ry(i/4|0),782,py(i%4))),up=seq(4).map(i=>hc(838,py(i),955,y)),out=seq(3).map(i=>hc(1055,y,1172,sy(i)));
+ s+=ln(`M95 ${y}H195`,.7)+fan.map(d=>ln(d,.6,1.3,H)).join('')+web.map(d=>ln(d,.22,1)).join('')+up.map(d=>ln(d,.8,1.8,H)).join('')+out.map(d=>ln(d,.75,1.5)).join('');
+ s+=[1,4,8].map((i,k)=>flow(fan[i],k,3)).join('')+[2,17,31].map((i,k)=>flow(web[i],k*1.3)).join('')+up.map((d,k)=>flow(d,k*.8,3)).join('')+out.map((d,k)=>flow(d,k,3)).join('');
+ s+=start(70,y)+video(261,y)+seq(100).map(i=>tile(442+(i%10)*20,y-151+(i/10|0)*31,14,25,i)).join('');
+ s+=plats.map((p,i)=>node(810,py(i),p[1])+tx(810,py(i)+49,p[0],15)).join('')+orb(1005,y)+servs.map((p,i)=>node(1200,sy(i),p[1])+tx(1200,sy(i)+51,p[0],16)).join('');
+ s+=[[70,'1','Startup'],[261,'1','Long video'],[539,'100','Shorts'],[810,'4','Platforms'],[1005,'','Visibility'],[1200,'3','Services']].map(([x,n,l])=>(n?tx(x,478,n,34,300):`<path d="M${x-14} 474 ${x} 454 ${x+14} 474" fill="none" stroke="${H}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`)+tx(x,508,l,17,400,.85)).join('');
+ document.getElementById('w').innerHTML=s;}
+{let s='';const cx=i=>38+i*17,px=i=>50+i*100,sx=i=>75+i*125;
+ const fan=seq(20).map(i=>vc(200,282,cx(i),372)),web=seq(80).map(i=>vc(cx(i/4|0),554,px(i%4),624)),up=seq(4).map(i=>vc(px(i),728,200,806)),out=seq(3).map(i=>vc(200,968,sx(i),1012));
+ s+=ln('M200 118V166',.7)+fan.map(d=>ln(d,.5,1.2,H)).join('')+web.map(d=>ln(d,.18,1)).join('')+up.map(d=>ln(d,.8,1.8,H)).join('')+out.map(d=>ln(d,.75,1.5)).join('');
+ s+=[2,9,16].map((i,k)=>flow(fan[i],k,3)).join('')+up.map((d,k)=>flow(d,k*.8,3)).join('');
+ s+=start(200,40)+tx(200,98,'1 startup',19)+video(200,206)+tx(200,270,'1 long video',19);
+ s+=seq(100).map(i=>tile(cx(i%20)-6,374+(i/20|0)*27,12,21,i)).join('')+tx(200,540,'100 shorts',19);
+ s+=plats.map((p,i)=>node(px(i),652,p[1])+p[0].split(' ').map((q,j)=>tx(px(i),698+j*18,q,15)).join('')).join('')+orb(200,856)+tx(200,960,'Visibility',19)+servs.map((p,i)=>node(sx(i),1040,p[1])+tx(sx(i),1090,p[0],16)).join('');
+ document.getElementById('t').innerHTML=s;}
+const f=(id,n)=>document.getElementById(id).innerHTML=seq(n).map(i=>`<path d="${hc(0,50,300,3+i*94/(n-1))}" fill="none" stroke="#c52a1b" stroke-width="${n>50?.7:1.4}" vector-effect="non-scaling-stroke"/>`).join('');
+f('f1',15);f('f2',100);
 }</script></body></html>
