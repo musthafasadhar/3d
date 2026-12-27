@@ -9,7 +9,8 @@ Build the **Account screen** for GlowVai, a skincare app with a skin scan and qu
 ## Canvas
 
 - Design width 360. Fluid from 320 to 430; above 430, centre the column.
-- Font: **Syne** only (Google Fonts, 400 to 800). Use lining numerals if the font file has them.
+- Font: **Metropolis** for all text, weights 400, 500, 600 and 700. It is free but not on Google Fonts: install `@fontsource/metropolis` from npm, or embed the woff2 files. Fallback: Montserrat.
+- The GlowVai logo is an image. Never retype it in Metropolis.
 - Screen margin, card padding and the gap between cards are all **12px**. This one number creates the rhythm, so do not vary it.
 - Card radius 12px. White cards sit on a pale grey page. No card shadows.
 
@@ -38,15 +39,21 @@ It ends level with the phone number. No third colour, no glow, no blur, no curve
 
 ## Type
 
-| Element | Size | Weight |
-|---|---|---|
-| Your account | 21.5 | 700 |
-| Phone number | 12.5 | 500 |
-| Section heading | 15.5 | 700 |
-| Row label, tile label | 14 | 600 |
-| Banner title / link | 13 / 12 | 600 |
-| Update subtitle | 12.5 | 400 |
-| Version pill, NEW tag | 11.5 | 600 / 700 |
+| Element | Size | Weight | Letter spacing |
+|---|---|---|---|
+| Your account | 22 | 700 | 0.02em |
+| Phone number | 12 | 400 | 0.01em |
+| Section heading | 16.5 | 700 | 0.03em |
+| Row label | 14.5 | 600 | 0.035em |
+| Tile label | 14.5 | 600 | 0.03em |
+| Banner title | 12 | 600 | 0.02em |
+| Banner link | 11.5 | 600 | 0 |
+| Update subtitle | 13.5 | 400 | 0.035em |
+| LIGHT value | 12 | 600 | 0.035em |
+| Version pill | 11.5 | 600 | 0.035em |
+| NEW tag | 11.5 | 700 | 0.035em |
+
+The slight letter spacing is part of the look. Keep it.
 
 Sentence case everywhere, except LIGHT and NEW.
 
