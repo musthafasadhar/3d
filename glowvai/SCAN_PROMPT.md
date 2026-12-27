@@ -1,27 +1,30 @@
 # GlowVai skin scan
 
-Build three connected mobile screens, 360 wide (works from 320 to 430): **intro, scan, report**. The finished reference is `scan.html`. Open `#intro`, `#scan` or `#report` to jump to one.
+Build three connected mobile screens, 360 wide (works from 320 to 430): **intro, scan, result**. The finished reference is `scan.html`. Open `#intro`, `#scan` or `#report` to jump to one.
 
 **What it is for:** one selfie, then the right products in the cart.
 
-**Not here:** neon scan lines, face mesh, robot art, 3D, percentages for every problem, long text, delivery time.
+**Feel:** the same shop as the home screen. Bright, friendly, full of real products.
+
+**Not here:** hospital or bank-ID look, dark camera screen, head-shaped outline, neon scan lines, face mesh, robot art, 3D, long text, delivery time.
 
 ## Look
 
-- Font: Metropolis for all text. The GlowVai logo is an image. The camera permission window is the phone's own, in the phone's own font.
-- Brand blue `#0050FF`, ink `#1B1F2A`, soft text `#5D6472`, pale blue `#EAF1FF`, white.
-- Real photos carry the design. The interface stays quiet.
-- A mark on skin is always a white circle: 26 for a pimple, 18 for a dark spot. Shine is a dashed white outline.
+- Font: Metropolis for all text. The camera permission window is the phone's own, in the phone's own font.
+- Brand blue `#0050FF`, deal yellow `#FFD43B`, ink `#1B1F2A`, soft text `#5D6472`, white.
+- Problem colours: pimples pink `#FFE3EA`, dark spots yellow `#FFF0C2`, shine blue `#DCEBFF`. The same problem keeps the same colour everywhere.
+- One shape repeats: **the four rounded corners of the Scan icon** in the bottom bar. They frame the faces on the intro and guide the face in the camera.
+- Real people and real packs carry the design.
 
 ## 1. Intro
 
-1. Full-width portrait on a `#9DB8FF` family blue wall. Her white shirt fades into the white page. Close on the left, white logo in the centre.
-2. Three circles appear on her real marks, one after another, once. Two have labels: "Pimple", "Dark spot".
-3. "See what your skin needs", 28 extra bold. One line under it.
-4. Button "Scan my face", 52 high.
-5. Lock icon, "Your photo stays on your phone". Then "For 18+. A skin check, not a medical diagnosis."
+1. Full brand blue. White round back button.
+2. "Find what suits your skin", 43 extra bold white, two lines.
+3. Two laughing friends, cut out on the blue. The scan corners snap onto each face once.
+4. Seven real product packs stand in a row in front of them, on the edge of the white panel.
+5. White panel: "One selfie. Products picked for you.", blue button "Scan my face" (54 high), lock icon with "Your photo stays on your phone", then "For 18+. Not a medical diagnosis."
 
-Everything fits without scrolling. The photo gives up height on small phones, never the button.
+Everything fits without scrolling. The photo gives up height on small phones, never the button. Hair never touches the headline.
 
 **Camera permission:** "Scan my face" opens the phone's own window over this screen. Never draw your own copy in the real app.
 
@@ -29,51 +32,51 @@ Everything fits without scrolling. The photo gives up height on small phones, ne
 |---|---|
 | While using the app, or Only this time | Scan opens |
 | Don't allow, first time | Same screen, "Allow the camera to scan", button "Allow camera" |
-| Don't allow, second time | "The camera is off", button "Open settings" (opens the phone's settings for GlowVai) |
+| Don't allow, second time | "Your camera is off", button "Open settings" (opens the phone's settings for GlowVai) |
 
 If the camera is already allowed, skip the window.
 
 ## 2. Scan
 
-**Tips.** The camera is already on behind a white panel: "Before you scan", three photos in a row (4:5, radius 12): **Glasses off, Good light, Clean face**. Button "I'm ready". Show it on every first scan of the day. The ? icon opens it again.
+One screen from start to end. Background goes from brand blue to white. Close on the left, switch camera on the right.
 
-**Line up.** Live camera, full screen, darker outside a head-shaped outline. One instruction at the top: "Fit your face in the outline". Three checks above the shutter turn white with a blue tick when the model passes them: Good light, No glasses, Centred. When all pass, the outline turns blue, the text says "Hold still", the shutter counts 3, 2, 1 and takes the photo. The shutter also works by hand. Switch camera is on the right.
+**Get ready.** Live camera in a large card, radius 26, 4 px white border, with the white corners and "Face inside the corners". Under it, three photo tiles with colour behind the person: **Glasses off** (pink), **Good light** (yellow), **Clean face** (blue), each with a grey tick. Button "I'm ready".
 
-If a check fails, change the instruction to the fix: "Turn towards the light", "Take off your glasses", "Move closer".
+**Look here.** The model checks the camera and each tile's tick turns blue when it passes. When all pass, the corners turn yellow, the text says "Hold still", and the button counts 3, 2, 1. The photo is taken without a tap. The model cannot see whether a face is washed, so that tick means the person has read it.
 
-**Checking.** One soft white flash, the photo freezes. A white panel shows four squares: Forehead, Cheeks, Nose, Chin. A frame moves over each part of the face, its square fills with that close-up, and circles land on what was found. Then the report opens. Tie this to real progress of the model. Close stops it.
+If a check fails, keep that tick grey and change the text to the fix: "Turn towards the light", "Take off your glasses", "Move closer".
 
-If no face is found: "We could not see your face clearly", button "Try again".
+**Got it.** One white flash. The photo stays in the card, yellow circles land on what was found, and a yellow line runs round the card to show progress. The three tiles change to "Finding your match": eight real packs, checked one by one. The ones that suit stay with a blue tick, the rest fade. Then the result opens. Tie this to real progress of the model.
 
-## 3. Report
+Close stops everything. If no face is found: "We could not see your face clearly", button "Try again".
 
-1. Title bar: back, "Your skin report", date and time.
-2. The person's own photo with every mark circled. Tap a circle to jump to its section.
-3. Filter buttons: All, Pimples 4, Dark spots 2, Shine. They show only those marks on the photo.
-4. Two facts side by side: skin type, skin score of 100. Under them, "Both are estimates from one photo."
-5. One section for each thing found, strongest first:
-   - close-up cut from the person's photo (84 square, radius 14), name, where it is, level as three bars with a word: Low, Medium or High
-   - one line on what helps, naming the ingredient
-   - products that match, sideways, two and a half visible, same card and ADD button as the rest of the app
-6. "Your daily routine" on pale blue: Cleanse, Treat, Moisturise, Protect. Button "Add all 4 for ₹1,432". It becomes "View cart" when all are added.
-7. "Keep this photo on my phone", a switch, **off** at first.
-8. "Scan again", then the patch test and see-a-doctor line.
+## 3. Result
+
+1. The person's photo with yellow circles (148 wide), beside it the skin type in 31 extra bold, a yellow score tag "Skin score 72/100", and "An estimate from one photo".
+2. Three coloured buttons: Pimples "4 found", Dark spots "2 found", Shine "Medium". Tap one to jump to its products.
+3. **Your 4-step kit**, on the blue to purple gradient of the home sale: Cleanse, Treat, Moisturise, Protect with pack and price, then a yellow button "Add all 4 for ₹1,432". It is on the first screen of a normal phone. When all are added it says "All 4 added, view cart".
+4. While scrolling, one full-width coloured band for each problem, strongest first:
+   - close-up cut from the person's own photo (62 square, white border)
+   - "For your pimples", and one line naming the ingredient that helps
+   - matching products, sideways, three visible, same card and ADD button as the home screen
+5. "Keep this photo on my phone", a switch, **off** at first.
+6. "Scan again", then the patch test and see-a-doctor line.
 
 The blue cart button floats at the bottom only when the cart has items. It is the same cart as home and categories.
 
-If nothing is found: "Your skin looks clear today", then the routine. If the model is unsure about a mark, write "Not sure" in place of the level.
+If nothing is found: "Your skin looks clear", then the kit. If the model is unsure about a mark, write "Not sure" in place of the count.
 
 ## Data from the skin model
 
-The sample is the `SCAN` and `FOUND` objects in `scan.html`: skin type, score, marks with type and position in per cent of the photo, close-up squares, level, product ids. Replace them with the model's result. Positions must stay in per cent so circles land correctly on every phone.
+The sample is `SCAN`, `FOUND` and `KIT` in `scan.html`: skin type, score, mark positions in per cent of the photo, close-up squares, product ids. Replace them with the model's result. Positions must stay in per cent so circles land correctly on every phone.
 
 ## Rules
 
 - The photo is checked on the phone and deleted soon after, unless the person turns on "Keep this photo". Saving a scan to help improve GlowVai is a separate choice, off at first.
 - Say "pimples" and "dark spots", never a disease name. Never promise a cure.
 - Show only products in stock.
-- Tap areas at least 44 px where marks are not touching, visible keyboard focus, status read aloud by screen readers, reduced motion respected.
+- Tap areas for the main actions at least 44 px, visible keyboard focus, status read aloud by screen readers, reduced motion respected.
 
 ## Pictures
 
-`scan-photos/` holds five sample photos made with AI. The people do not exist. Before launch, replace them with a real photo shoot or keep them only as decoration, never as customer results.
+In `scan-photos/`: `intro-friends`, `sample-selfie`, `tip-glasses-off`, `tip-good-light`, `tip-clean-face`. (`intro.webp` is from the old design and is not used.) They are made with AI and the people do not exist. Before launch, replace them with a real photo shoot. Never show them as customer results. Product photos need the brands' permission.
