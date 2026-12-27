@@ -42,13 +42,38 @@ The header, search and tabs stay still. The gradient cross-fades in 0.4 s, the t
 | Beard | `#93AFD6` | `#B2C7E4` | `#DCE7F5` | `#18345E` | Beard, but better |
 | Perfume | `#CC86F2` | `#DCA8F8` | `#F2D8FF` | `#5C0F86` | Smell expensive |
 
-Each category tab shows: a 164 px banner (headline left, three real products as tilted die-cut stickers right, yellow "up to % off" badge), chips for skin type or brand that filter in place, all its products three across, a matching row such as "Then lock it in", and category tiles. "Sort and filter" opens the products page.
+Each category tab shows, in this order: the 120 px animated New Year banner, then the 164 px category banner (headline left, three real products as tilted die-cut stickers right, yellow "up to % off" badge), chips for skin type or brand that filter in place, all its products three across, a matching row such as "Then lock it in", and category tiles. "Sort and filter" opens the products page.
+
+## New Year banners
+
+A looping scene directly under the tabs, on every tab. It sits above the category banner and never replaces it. Every loop is 3.6 seconds and joins without a jump.
+
+**The GlowVai crew:** glossy 3D skincare characters with black hose arms and legs, white gloves, simple faces and party hats. No brand names on them. They hop on the beat, wave and blink.
+
+**Lettering:** a small Metropolis line in the tab's headline ink, then a big line in Shrikhand (drawn as shapes, not live text), white with a thick edge in the same ink. Letters hop one after another.
+
+**Ground:** soft white drifts that fade into the tab colour, so the banner runs into the one below with no line between them.
+
+| Tab | Lettering | Left | Right |
+|---|---|---|---|
+| All | Happy New Year | Six of the crew waving on Prakasam Barrage, blinking lamps, coloured fireworks, a duck on the river | |
+| Face | Start 2027 with a / Fresh face | Face wash tube, bubbles | Party popper firing |
+| Serums | New year, / New glow | Serum bottle | Alarm clock ringing at midnight |
+| Makeup | Midnight-ready / Party lips | Lipstick | Disco ball swinging, light spots |
+| Sunscreen | Say hi to the / First sun | Sun in sunglasses rising | Sunscreen tube |
+| Moisturiser | Here is to / Dewy days | Cream jar | Gift opening |
+| Hair | New year, / New hair | Shampoo bottle | Party popper firing |
+| Body | Splash into the / Soft life | Rubber duck on waves | Lotion bottle, bubbles |
+| Beard | Walk in with a / Fresh trim | Bearded face | Alarm clock ringing |
+| Perfume | New year, / Smell rich | Perfume bottle | Gift opening |
+
+Ready-made GIFs are in `banners/newyear-*.gif` (540 px wide, 45 frames). In the app, prefer the live version in `home.html`: it is sharper, smoother and much lighter. The home GIF has no button; place a real one on top. Under reduced motion, show the scene still.
 
 ## All tab, top to bottom
 
 1. **Header:** "GlowVai in", "30 minutes" with a white "by 6:36 pm" chip (current time plus 30 minutes), "HOME - Benz Circle, Vijayawada", account circle.
 2. **Search,** 46 px, with a changing hint and a scan icon inside. Category tabs under it, in the order of the table above. Search and tabs stick on scroll.
-3. **2027 banner,** 196 px, sticker-pack style. Four chunky glossy 3D digits, each tilted with a white sticker edge: pink 2, yellow smiley as the 0 wearing star-shaped pimple patches, purple 2, blue 7. They drop in one by one on load. Under them "New year, who glows?", a dark pill button "Shop the sale", real products as stickers, a yellow badge with the biggest real discount, two small stars and a daisy.
+3. **Happy New Year banner,** 238 px, animated. See the next section. Its button is "Shop the sale" with the biggest real discount in yellow.
 4. **Free skin scan** strip, 62 px, navy.
 5. **Price drops:** yellow countdown and a sideways row of product cards.
 6. **Top picks:** chips (For you, Oily skin, Dry skin, Dark spots, Sun care), six cards, "See all products".
@@ -81,7 +106,7 @@ Photo 288 px high with a heart, "More from" the brand, name, pack, a small table
 
 ## Changing the festival
 
-Change the All tab's gradient, the four digit images, the banner text and `SALE_ENDS`. The category tabs stay the same all year.
+Swap the crew's hats, the lettering and the fireworks for the new festival, and change `SALE_ENDS`. With no festival, remove the animated banner from the category tabs; the category banner under it stays all year.
 
 ## Before launch
 
