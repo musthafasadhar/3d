@@ -1,75 +1,61 @@
-# Prompt: GlowVai home screen, New Year 2027
+# GlowVai home screen: build prompt
 
-Paste everything below the line into your AI builder. Attach a screenshot of `home.html` with it.
+Build the home screen of GlowVai, a skincare and cosmetics app that delivers in 30 minutes in Vijayawada. It launches in the first days of January 2027. `home.html` is the reference: match its spacing, colours and behaviour. Design at 360 px wide; it must work from 320 to 430. On desktop, centre a 430 px column.
 
----
+## Rules
 
-Build the **Home screen** for GlowVai, a skincare and cosmetics app that delivers in **30 minutes** in Vijayawada. It is a mobile quick-commerce home with a festival theme. Follow the numbers. Do not add sections or text that are not listed.
+- Do not copy another app's header, colours or card shapes. Blinkit and Instamart are references for shopping habits only (search at the top, sideways offers, add on the card, cart bar at the bottom).
+- No Women/Men switch anywhere. People shop by skin need and category.
+- No balloons, confetti, glitter, script lettering, wavy edges, glass effects or soft grey shadows.
+- Never show invented ratings, "bought by" numbers, low-stock warnings or a free-delivery target. Urgency comes only from real price drops and the real sale end time.
+- One bold thing on the screen: the 2027 poster. Everything else stays quiet.
 
-## Base
+## Look
 
-- Design width 360. Fluid from 320 to 430; above that, centre the column on #E9EDF8.
-- Font: **Metropolis** only, 400 to 700 (`@fontsource/metropolis`). The logo stays an image.
-- Screen margin 12. Radius 12. White page below the hero.
-- Brand #0050FF, text #2B2D33, secondary #5C6475, line #E6E9F5, product well #F7F8FD, tint #E8EFFF.
+| Token | Value | Use |
+|---|---|---|
+| Blue | `#0050FF` | Logo, Add buttons, savings, active tab, sale poster |
+| Ink | `#10182C` | Text, dark buttons, cart bar, timer |
+| Soft text | `#5A6275` | Brand, size, old price |
+| Apricot | `#FFD5C0` | Header, poster floor, routine section |
+| Ice / Sand / Blush | `#E9F0FF` / `#F5F1EA` / `#FFEDE4` | Grounds behind products, fixed per category |
 
-## Festival theme system
+Font: **Metropolis** for all text (400 to 800). **Syne is only in the logo**, which is an image. Sizes: delivery line 22, section heading 21, poster heading 25, price 17, product name 14.5, small text 12.5 to 13.5. Side padding 16. Radius: poster 22, product image 18, category and search 16, button 11 to 14. Tap targets are at least 44 px high, counting padding.
 
-Only these change for a festival: sky gradient, sticky bar colour, cloth colour, gold accent, sale colours, hero artwork, the hero title, the banner under it, and the sale lettering. Layout, product cards, navigation and brand blue never change, so people always know where things are. Keep the theme in one block of tokens (`data-event="newyear"`) and let the server pick it by date, with a plain blue everyday theme as the fallback.
+## Order of the screen
 
-The theme fills about 60% of the first screen, then the page turns white so products are easy to compare.
-
-**New Year 2027 tokens**
-- Sky: `linear-gradient(180deg, #001C7A 0, #0037C4 26%, #0050FF 50%, #5E92FF 82%, #A9C5FF 100%)`, 452 high
-- Sticky bar #003BCF, cloth #DCE7FF, deep navy #001E66
-- Gold #FFD166, gold line #E3B04B. Gold is only for the festival parts, never for ordinary buttons.
-- Sale band #0043D6, sale tiles #3F78F5
-
-## Top to bottom
-
-1. **Status bar**, 36 high, white. The phone draws it in the real app.
-2. **Delivery header**, white text on the sky: "GlowVai in" 13/700; "30 minutes" 23/700 with a small "1.3 km away" chip; "HOME" bold plus the address and a down triangle, 14. Right: two 36px white circles, wallet with a ₹0 badge, and profile.
-3. **Search and gender row**, 46 high, 8 gap. White search field (radius 12) with a rotating hint: Search "sunscreen". Beside it a white **Women / Men switch**, 122 wide, with a solid blue thumb that slides in 240ms.
-4. **Category tabs**, scrolling sideways: 22px line icon above a 13px label, white. The active tab is bold with a 3.5px white underline.
-   - Women: All, Serums, Face wash, Makeup, Moisturisers, Sunscreen, Hair, Body
-   - Men: All, Beard, Face wash, Serums, Moisturisers, Sunscreen, Hair, Perfume, Body
-5. Rows 3 and 4 **stick** to the top on scroll and turn solid #003BCF.
-6. **Hero**, 216 high: "Happy New Year" 14.5/700; "2027" as four separate 3D gold foil balloon digits, each swaying slowly on its own timing; a navy "Shop now" button that scrolls to the sale. A white podium on each side holds two real product cutouts, which change with the gender switch.
-7. **Fireworks** behind the header and hero: thin gold, white and ice-blue sparks on a canvas. No video file. Pause off screen. One still frame when reduced motion is on.
-8. **Cloth**: a pale blue wavy sheet with a thin gold edge and a small gold star. On it, a 70px navy banner with a gold border: "Start 2027 with a skin scan" / "Free. It takes one selfie." with a small face-scan drawing (woman or man, by the switch).
-9. **Everyday essentials**: three product cards, then a "See all products" bar with three overlapping thumbnails.
-10. **Routine strip**, 66 high, #FFEFC7: four products, "Your 4-step routine", "Cleanse, treat, moisturise, protect", View.
-11. **Shop by need**: 106 x 134 cards, 3px blue border, white notch label, soft colour field, two product cutouts. Women: Dark spots, Oily skin, Dry skin, Sun care. Men: Beard care, Oily skin, Dry skin, Sun care.
-12. **New year sale**: blue band with a wavy dashed top, script lettering in white to gold with a navy outline. Left, one tall deal (struck MRP, big gold price, product). Right, a 2 x 2 of categories with "Up to X% OFF".
-13. **One row per category**, in tab order, scrolling sideways, each with "See all".
-14. **Floating dock**, 10 from the bottom: a white 60px pill with Home, Order again, Categories, Routine, and a separate 60px blue **Scan** circle. A blue "View cart, 1 item" pill sits above it once the cart has something.
+1. **Header**, flat apricot. GlowVai logo left, account icon right. Below it "30 min to Benz Circle" with an arrow to change address, then "Order now, it arrives by 6:36 pm", worked out from the current time plus 30 minutes.
+2. **Search**, 52 px high, white, sticks to the top on scroll. A dark **Scan** button sits inside it and opens the skin scan.
+3. **Promo posters**, 304 x 368, swipe sideways, the next one always peeks. The apricot header colour runs behind the top 172 px and stops in a clean line.
+   - New Year sale: blue, a giant "2026" whose last digit rolls to 7 once on load, real products standing on an apricot floor, "Up to 59% off", Shop sale.
+   - Skin scan: close-up skin photo with one marked spot, "See what your skin needs", Scan for free.
+   - Strawberry Bright serum: full photo, price, Add.
+   - Good skin under ₹300: four products with Add on each row, See all.
+4. **Price drops** (FOMO): heading, days/hrs/min/sec timer, then 266 x 142 cards with photo, name, "You save ₹1,300", old price, new price, Add.
+5. **Shop by skin need**: chips (Top picks, Oily skin, Dry skin, Dark spots, Sun care) above a two-column product grid, then See all.
+6. **Your 4-step routine**, on apricot: pick Oily skin, Dry skin or Dark spots. Four products stand on a dark shelf (Cleanse, Treat, Moisturise, Protect) with prices, a total, and Add all four.
+7. **All categories**: 3 x 3 tiles with a real product each.
+8. **Product rows**: Makeup, Sunscreen, Beard and perfume, Hair and body.
+9. **Closing card**: delivery photo, "At your door in 30 minutes", 7-day exchange or refund.
+10. **Bottom bar**: Home, Shop, Scan (raised blue button), Routine, Saved. The cart bar sits above it only when the cart has items: two product photos, item count, total, savings, View cart.
 
 ## Product card
 
-104 wide. Photo area 118 high, heart button top right. Under a thin line: pack size on the left, and an outlined blue ADD button (54 x 36) that hangs 5px outside the bottom-right corner. ADD becomes a solid blue − 1 + stepper. Below: price 18/700 with struck MRP, "15% OFF on MRP" in blue only when there is a real discount, brand and name (13.5/600, 3 lines at most), who it suits, and "30 mins" with a clock.
-
-Use clean cutouts on the pale well for most products and full-bleed photos for a few, so the grid has rhythm.
+Photo on its category ground, heart top right, white Add button overlapping the photo's bottom edge. Then brand and size, name (two lines at most), who it suits, price, struck old price, "Save ₹90". Hide the old price and saving when there is no discount. Add becomes a − 1 + stepper in the same place.
 
 ## Behaviour
 
-- The gender switch changes tabs, hero products, essentials, needs, sale and rows at once, without a reload, and is remembered. The cart is kept.
-- A tab, need, sale tile or "See all" opens a 3-column grid under the same header.
-- Search filters as you type. If the item is only sold for the other gender, show it under "Found for men" or "Found for women". If nothing matches, say so and offer "Shop all products".
-- Order again is empty for new customers: "No orders yet. Products you buy will show here, so you can order them again."
+- Search filters by brand, name, type and use as you type. Empty results say what to try next.
+- Cart, saved items and chosen skin survive a reload.
+- Under reduced motion, show 2027 straight away with no animation.
+- Every icon button has a label. Focus rings are visible.
 
-## Rules for content
+## Changing the festival
 
-- Real product names, pack sizes, prices and photos from the catalogue. "Up to X%" must be calculated from it.
-- No invented ratings, review counts or "bought by" numbers. The app is new; add ratings when real ones exist.
-- The scan is a cosmetic estimate. Never call it a diagnosis.
+Change `data-event`, its four colours (`--ground`, `--poster`, `--poster-ink`, `--floor`), the first poster's content and `SALE_ENDS`. Nothing else moves.
 
-## Why it is built this way
+## Before launch
 
-- **Jakob's law**: the same order and positions as the quick-commerce apps people already use.
-- **Hick's law**: the gender switch and tabs cut the choice before people scroll.
-- **Fitts's law**: search, cart, navigation and Scan sit within easy thumb reach or stay on screen.
-- **Von Restorff effect**: gold appears only on New Year parts, so the offer stands out.
-
-## Do not
-
-Add a second font, purple, glass effects, emoji, card shadows, countdown timers, pop-ups on open, or more than one moving artwork.
+- Replace sample data: address, sale end (3 January 2027, 11:59 pm), stock and prices. Prices were read from the brands' own stores on 27 December 2026.
+- Get permission for each brand's photos, or use the images your suppliers give you.
+- Connect Scan, address change and checkout; they open short sheets here.
