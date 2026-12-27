@@ -82,11 +82,27 @@ Ready-made GIFs are in `banners/newyear-*.gif` (540 px wide, 45 frames). In the 
 9. **The 2027 sale:** full-width blue to violet panel with the smiley beside the title, one tall deal tile and four tiles in pink, mint, yellow and lavender.
 10. **Made easy:** two list cards, "4-step routine" with Add all 4, and "Good skin under ₹300".
 11. **Rows** for Makeup, Beard and perfume, Hair and body. Then the closing line, return note and logo.
-12. **Bottom:** floating white bar (Home, Shop, Routine, Saved) with a round blue Scan button beside it. The View cart pill floats above when the cart has items.
+12. **Bottom:** floating white bar (Home, Categories, Routine, Saved) with a round blue Scan button beside it. The View cart pill floats above when the cart has items.
 
 ## Product card
 
 Photo box with a border and a heart. The ADD button overlaps the bottom right edge of the photo, pack size on its left. Then price with struck MRP, "15% OFF on MRP" in blue (only if discounted), brand and name (three lines at most), who it suits. ADD turns into a − 1 + stepper of the same size. Tapping the photo or name opens the product page.
+
+## Categories page
+
+Opens from Categories in the bottom bar. It joins two screens people already know: the home header (All tab gradient, delivery time, address, sticky search, no tabs) and the settings page (white cards, radius 14, 12 px apart, on `#F5F6FB`). Skincare, cosmetics and personal care only.
+
+1. **New Year banner,** 116 px: "Welcome to the / Glow store", serum bottle and cream jar waving. It fades into the grey page.
+2. **Shop by skin need:** arch tiles, 93 x 116, swipe sideways. Two-tone wall and floor, a white plinth, two real products, name and product count. Oily skin aqua, Dry skin coral, Dark spots yellow, Sun care orange, Under ₹300 lavender: the same colours as the home tabs.
+3. **Skin care** (tint `#E6ECFF`): Face wash, Serums, Moisturisers, Sunscreen.
+4. **Makeup** (`#FFE1ED`): Lips, Eyes, Blush and powder, All makeup.
+5. **Shop by ingredient:** two across, 68 px high, name, what it helps with, product at the right. Niacinamide, Salicylic acid, Vitamin C, Hyaluronic acid, Ceramides, Kojic and arbutin.
+6. **Hair and body** (`#DDF6E8`): Shampoo, Hair serum and wax, Body lotion, Body wash.
+7. **Beard and perfume** (`#E1EAF6`, `#F0E2FF`): Beard wash, Beard wax and trim, Fresh perfume, Warm perfume.
+8. **Brands:** bordered tiles with product and count. Then "See all products".
+9. **Footer:** large grey GlowVai logo, "Crafted with a blue heart in Vijayawada, India".
+
+Category tiles are four across, 76 px picture, two real products, label under it in two lines at most. Every tile opens the products page already filtered, with the choice shown as a chip that can be removed. Back returns to the same place. Never show a tile that has no products.
 
 ## Products page
 
