@@ -1,81 +1,97 @@
-# GlowVai app start
+# GlowVai app start, new user
 
-Build what happens from tapping the app icon to the home screen, 360 wide (works from 320 to 430). The finished reference is `start.html`. Tap the icon to play it. Open `#splash`, `#welcome`, `#loading` or `#offline` to jump to one.
+Build everything from opening the app to the home screen, 360 wide (works from 320 to 430). The finished reference is `start.html`. It plays by itself; refresh to see it again. Jump to one step with `#loading`, `#phone`, `#otp`, `#location`, `#face`, `#offline`.
 
 | Who | Order |
 |---|---|
-| First time, or signed out | Splash, welcome, loading, home |
-| Opened before | Splash, loading, home |
+| New user | Splash, loading, number, code, location, face scan, home |
+| Existing user (`#existing`) | Splash, loading, home |
 
-**Main idea:** one blue layer runs through everything. It opens from the icon, holds the logo, becomes the welcome screen, then shrinks into the circle behind the products. Loading already has the home header's colours, so home appears with no white flash.
+**Main idea:** one sky and one group of products run through everything. The sky never cuts to another colour, it only slides. The products appear while loading, then stay as the picture on the number and code screens.
 
-**Not here:** spinners, progress percentages, sliding tutorial pages, 3D, sound, a splash that waits longer than it needs to.
+**Not here:** dark blue background, spinners, percentages, sliding tutorial pages, 3D, delivery time.
 
 ## Look
 
-- Font: Metropolis for all text. The logo is a drawing (SVG path in the file), never typed text.
-- Brand blue `#0050FF`, yellow `#FFD43B`, ink `#1B1F2A`, headline on light `#1B1464`, white.
-- Real product photos only.
+- Sky, top to bottom: `#1C99FF` solid, `#3CAAFF`, `#5CB9FF`, `#78C9FF`, `#8FCFFB`, `#A4DCFD`, `#B7E3FF`, `#C7EAFE`, `#D8EFFD`, `#EAF7FF`, white. On each step it moves up or down so the solid blue is always behind white text.
+- Buttons and links: `#0050FF`. Ink `#1B1F2A`. Yellow `#FFD43B` for scan marks and score.
+- Font: Metropolis for all text. The logo is the new "Glowvai" drawing (SVG path in the file), never typed.
+- Every step has the same white panel at the bottom, radius 26, with one main button 54 high.
 
-## 1. Splash, 1.7 seconds
+## 1. Splash, 3.7 seconds
 
 | Time | What happens |
 |---|---|
-| 0 to 0.34 s | Blue opens from the app icon to full screen. The white g grows with it |
-| 0.34 to 0.58 s | The g holds in the centre |
-| 0.58 to 1.0 s | The g moves left and "lowvai" comes out from behind it. Logo 214 wide |
-| 0.83 to 1.1 s | "Vijayawada's skincare app" fades in, 16 semibold |
-| to 1.73 s | Hold |
+| 0 to 0.7 s | The white G grows in the centre, already turning clockwise |
+| to 1.2 s | It keeps turning, large |
+| to 2.1 s | It slows down, gets smaller and moves to its place on the left. Three full turns in total |
+| 2.0 to 2.35 s | It goes a little past upright, then settles exactly upright |
+| 1.6 to 2.5 s | l, o, w, v, a, i come out from behind the G one by one |
+| 2.15 to 2.8 s | The dot of the i drops and bounces once |
+| 2.65 s | "Vijayawada's skincare app" fades in |
 
-On Android 12 and later the system shows its own splash first. Give it the white g on `#0050FF`, so the two join with no jump. On iPhone use a launch screen with the same blue and the same g.
+The G turns around its own centre. Logo is 252 wide. Load the home data during this time.
 
-Start loading the home data while the splash plays.
+## 2. Loading
 
-## 2. Welcome, first time only
+1. The logo moves to the top, 136 wide. "Filling your shelf", 30 extra bold.
+2. Eleven real products rise from the bottom as pale blue shapes, larger than the screen width.
+3. Real colour fills them from the bottom like liquid, with a moving wave on top. Tie the height of the wave to real loading. The preview takes 2.6 s.
+4. When it is full, go on at once.
 
-1. The logo moves up and shrinks to 120 wide. Blue stays.
-2. "Skip" on the top right. It opens home without signing in; ask for the number at checkout or before a skin scan.
-3. "Skincare and makeup at your door", 32 extra bold, centred, two lines.
-4. Two rows of square product photos, radius 18, moving slowly in opposite directions, 46 seconds a loop.
-5. White panel slides up: "Your mobile number", field with +91 and the number keyboard, blue button "Continue" (54 high), then the Terms and Privacy Policy line with links.
+**No internet:** the products stay pale, "No internet", "Check your Wi-Fi or mobile data.", button "Try again".
 
-Everything fits without scrolling. The photos give up height on small phones and when the keyboard opens.
+## 3. Mobile number
 
-Accept a pasted +91 or a leading 0. If the number is wrong, write "Enter a 10 digit mobile number" under the field. In the real app, Continue opens the SMS code screen. That screen is not in this file.
+1. The panel slides up and the products step back to stand on it.
+2. "Skincare and makeup at your door" in white. Panel: "What's your number?", +91, number keyboard, button "Get code", Terms and Privacy Policy with links.
+3. Numbers are spaced as 98765 43210 while typing. Accept a pasted +91 or a leading 0. The button turns blue at 10 digits.
+4. Errors under the field: "Enter all 10 digits" or "This does not look like a mobile number".
 
-## 3. Loading
+The products get smaller when the keyboard opens. The button is never hidden.
 
-1. The blue shrinks into a circle, 208 wide, in 0.46 s. Behind it are the home colours: `#9DB8FF`, `#BDBFFF`, `#EFCFFF`, white, at the same heights as on home.
-2. A real product stands on the circle, 222 high. Every 0.64 s it tilts away and the next one tilts in. The circle changes colour with it: blue, yellow `#FFD43B`, pink `#FF7DB2`, orange `#FF9448`.
-3. "Good skin is on the way", 21 bold.
-4. When home is ready, the bottom bar slides up first. 0.42 s later home starts.
+## 4. Code
 
-The preview shows three products. In the real app, stop as soon as home is ready, even after one. If home is ready before the splash ends, skip this screen.
+1. "Check your messages". Panel: "Enter the 6 digit code", "Sent to +91 98765 43210", "Edit".
+2. Six boxes, 56 high. Read the code from the SMS automatically (Android SMS User Consent, iPhone one-time-code). No button: it checks itself after the sixth digit and the boxes turn blue.
+3. Wrong code: boxes turn red and shake once, "Wrong code. Check the message and try again", boxes empty.
+4. "New code in 0:30", then "Send a new code".
 
-**No internet:** the circle turns grey, "No internet", "Check your Wi-Fi or mobile data.", button "Try again".
+In the preview any 6 digits work. `000000` shows the error.
 
-**Slow, more than 8 seconds:** keep the products changing and write "Slow internet, still trying".
+## 5. Location
 
-## 4. Home arrives, 1.4 seconds
+1. Map of Vijayawada with the G pin. "Where should we deliver?", "We need your location to show what's in stock near you."
+2. "Use my location" opens the phone's own permission window. Never draw your own copy in the real app.
+3. Allowed: the map moves to the person, area name in the panel, button "Deliver here".
+4. Not allowed, or "Type my address": a field and buttons for common areas. Never block the person here.
+5. Outside the delivery area: "We are not here yet", with a button to get a message when GlowVai arrives. This state is not in the preview.
 
-The circle closes and the home screen builds in this order. Each part starts before the last one ends.
+Use the real Google map in the app. The map in the preview is a rough drawing.
 
-1. Delivery time and address, search, then tabs from left to right
-2. Banner background, then the words, then the characters one by one
-3. Skin scan card and section titles, with empty product cards
-4. Product pictures from left to right, then their prices and ADD buttons
-5. Cart button, only if the cart has items
+## 6. Face scan, one screen
 
-People can tap and scroll from the start of this step. Never lock the screen for the animation. The home design itself is unchanged; use `home.html` and `HOME_PROMPT.md`.
+Everything happens in the same card. "Skip" is always on the top right.
+
+1. "Get products for your skin", two friends with scan corners on their faces, button "Scan my face", "Your photo stays on your phone. For 18+. Not a medical diagnosis."
+2. The phone's camera window opens. If not allowed: "The scan needs your camera", button "Allow camera". Skip still works.
+3. The card becomes the camera. Short tips change on it: "Glasses off", "Face the light", "Hold still". Corners turn yellow, 3, 2, 1, the photo takes itself.
+4. Yellow circles land on what was found.
+5. Panel: "Oily skin", 72/100, one line of what was found, button "Show my products".
+
+The full result is in `scan.html`. The preview uses a sample photo and a sample result.
+
+## 7. Home arrives
+
+The bottom bar slides up first, then the sky fades and home builds: address and search, tabs, banner, words, characters, cards, pictures, prices, cart. 1.8 s in total. People can tap from the start. The home design is unchanged; use `home.html`.
 
 ## Rules
 
-- Play the full splash only when the app starts fresh. When someone comes back to an open app, show the screen they left.
-- If the phone is set to reduced motion, use short fades only.
-- Text size, focus outline and screen reader messages work on every step.
+- Remember the step. If the person leaves in the middle, continue from there.
+- Play the splash only when the app starts fresh.
+- With reduced motion on, show the finished logo and use short fades only.
+- Tap areas at least 44 px, visible focus, errors read aloud.
 
 ## Preview only, do not build
 
-The dark phone screen with the icon, the "First time / Opened before" switch, the status bar, and the "Replay" link at the top of home.
-
-Product photos need the brands' permission before launch.
+The status bar and the two permission windows. The people in the photos are made with AI: replace them with a real photo shoot before launch. Product photos need the brands' permission.
