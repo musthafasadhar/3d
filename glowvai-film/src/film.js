@@ -73,7 +73,7 @@ const s3=scene(7.7,13.05);{const b=setbg(s3,'lockers','saturate(1.15) contrast(1
  s3.on(t=>{tr(s3.e,0,1920*(1-io(P(t,7.72,.95))));tr(b,0,0,1.02+.05*P(t,8,5));pose(f,0,0,1+.05*io(P(t,10.2,2.8)))})}
 /* ================= 4 · STREET · no support ================= */
 const s4=scene(13.05,18.75);{const b=setbg(s4,'street');const f=founder(s4,'sardhar',{x:540,foot:1738,h:1110,seed:3,z:4,skew:-48});
- hero(s4,'No support.',{at:13.2,out:14.1,size:188,y:470,w:500,mode:'slam',stag:.012});hero(s4,'No background.',{at:14.2,out:15.1,size:158,y:490,w:500,mode:'slam',stag:.01});hero(s4,'No big network.',{at:15.2,out:16.1,size:150,y:490,w:500,mode:'slam',stag:.01});
+ hero(s4,'No support.',{at:13.2,out:14.1,size:188,y:470,w:500,mode:'slam',stag:.012});hero(s4,'No background.',{at:14.2,out:15.1,size:134,y:490,w:500,mode:'slam',stag:.01});hero(s4,'No big network.',{at:15.2,out:16.1,size:138,y:490,w:500,mode:'slam',stag:.01});
  words(s4,'He started',{at:16.3,size:92,y:1120,z:8,w:500});hero(s4,'anyway.',{at:16.55,size:246,y:1210,z:8,g:'lime',w:500,stag:.03});const tg=E(s4.e,'div',px({left:348,top:360,zIndex:6}),'tag');tg.textContent='February 2025';s4.on(t=>pop(tg,t,16.75,0,0,-4,{fy:160}));
  s4.on(t=>{const c=io(P(t,16.2,.45));tr(b,0,0,1.03+.06*P(t,13,5));b.style.filter=`saturate(${mix(.12,1.25,c)}) brightness(${mix(.62,1.12,c)}) contrast(1.08)`;[f.b,f.h].forEach(e=>e.style.filter=`saturate(${mix(.25,1.05,c)}) brightness(${mix(.78,1.05,c)})`);const j=[14.2,15.2].reduce((v,a)=>v+(t>a?Math.exp(-(t-a)*14):0),0);pose(f,0,0,1+.03*j);tr(s4.e,0,-1920*io(P(t,17.72,.95)))})}
 /* ================= 5 · SHOP · Rehmit ================= */
