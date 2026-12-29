@@ -16,7 +16,7 @@ def load(i):
     return im.tobytes()
 ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-',
  '-i','audio/final.wav','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','fast','-crf','21',
- '-maxrate','6M','-bufsize','12M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
+ '-maxrate','6M','-bufsize','12M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-aac_coder','fast','-aac_tns','0','-aac_pns','0','-aac_is','0','-b:a','320k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
 with cf.ThreadPoolExecutor(3) as ex:
     for s in range(0,N,24):
         for b in ex.map(load,range(s,min(N,s+24))): ff.stdin.write(b)

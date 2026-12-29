@@ -15,4 +15,4 @@ if abs(v).max()>0:
 out=np.tanh((m+v[:,None])*1.0); sf.write(A+'pre.wav',out,SR,subtype='PCM_24')
 import re
 q=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',A+'pre.wav','-af','ebur128=framelog=quiet','-f','null','-'],capture_output=True,text=True).stderr; I=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',q)[-1])
-subprocess.run(['ffmpeg','-v','error','-y','-i',A+'pre.wav','-af',f'volume={-14-I}dB,alimiter=limit=0.86:attack=3:release=60:level=false','-ar','48000',A+'final.wav'],check=True); os.remove(A+'pre.wav'); print('loudness',I,'-> -14 LUFS')
+subprocess.run(['ffmpeg','-v','error','-y','-i',A+'pre.wav','-af',f'volume={-14-I}dB,aresample=192000,alimiter=limit=0.71:attack=2:release=50:level=false','-ar','48000',A+'final.wav'],check=True); os.remove(A+'pre.wav'); print('loudness',I,'-> -14 LUFS')
