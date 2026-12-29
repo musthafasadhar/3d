@@ -41,12 +41,17 @@ for n,c in CFG.items():
     legs=rd('sets/legs_%s.png'%('casual' if n=='rahimath' else 'suit'))
     ys,xs=np.where(legs[...,3]>128); lx0,lx1,ly1=xs.min(),xs.max(),ys.max()
     if n=='satvik':
-        k=1.12; lw=legs.shape[1]*k; over(B,legs,W/2-lw/2+4,oy+1130,k)
-        over(B,body,ox,oy)
-        lap=rd('sets/laptop.png'); k=.98; lx=W/2-500*k+6; ly=oy+735; 
-        g=cv2.imread(R+'markwhite.png',-1).astype(np.float32); g[...,:3]=(255,80,0); g=cv2.resize(g,None,fx=.42,fy=.42,interpolation=cv2.INTER_AREA); 
-        lp=lap.copy(); lp[...,:3]*=lp[...,3:]/255; gy,gx=330-g.shape[0]//2,500-g.shape[1]//2; a=g[...,3:]/255; q=lp[gy:gy+g.shape[0],gx:gx+g.shape[1]]; q[...,:3]=q[...,:3]*(1-a)+g[...,:3]*a; lp[...,:3]/=np.maximum(lp[...,3:]/255,1e-4)
-        over(B,lp,lx,ly,k,shadow=(26,16,.6)); foot=oy+1130+ly1*1.12
+        # the photo is a head-and-chest crop: finish the black suit below the chest with the same cloth
+        k=1.30; sb=crisp(rd('raw/sardhar.png')); sh=sb.shape[0]; sx,sy=W/2-520*k-78,oy+640-560*k
+        yy2,xx2=np.mgrid[:sh,:sb.shape[1]]; inner=sb.copy(); inner[:480,:,3]=0; gy=inner[...,:3].mean(2,keepdims=True); inner[...,:3]=gy+(inner[...,:3]-gy)*np.where(gy>120,.15,.35); inner[...,:3]*=np.where(gy>120,1,.82); inner[...,:3]*=np.array([.965,.955,.985])
+        ed=np.clip((yy2-560-np.clip(xx2-560,0,400)*.35)/40,0,1); inner[...,3]*=np.where((xx2>640)|(xx2<430),ed,1)
+        lk=.965*k; y0=ys.min()+36; ty=sy+(sh-64-y0*.965)*k; L=legs.copy(); L[:y0,:,3]=0; over(B,L,sx+519*k-legs.shape[1]*lk/2,ty,lk)
+        fade=np.ones(sh,np.float32); fade[-64:]=np.linspace(1,0,64)**.8; inner[...,3]*=fade[:,None]; over(B,inner,sx,sy,k)
+        cx,y1,y2=W/2-112,oy+930,oy+1440; T=np.zeros_like(B); Y,X=np.mgrid[:H,:W]; hw=np.interp(Y,[y1,y2-70,y2],[50,60,0]); c0=cx-20*(Y-y1)/(y2-y1); m=np.clip(hw-abs(X-c0)+1,0,1)*(Y>=y1)*(Y<=y2)*np.clip((np.interp(Y,[y1,y2+60],[536,498])-X)/2,0,1)
+        st=((X+Y*.62)%92<5)*14.; T[...,:3]=(20+16*np.exp(-((X-c0+22)/20.)**2)+st)[...,None]; T[...,3]=m*255; over(B,T,0,0,1,shadow=(12,8,.5))
+        yb,xb=np.mgrid[:h,:w]; d=505-np.hypot(xb-512,yb-512); b=im.copy(); b[:470,:,3]=0; b[...,3]*=np.clip(d/46,0,1)*np.clip((xb-60)/60,0,1); b[...,3]*=1-np.clip((xb-872)/24,0,1)*np.clip((yb-690)/30,0,1); b[...,3]*=1-np.clip((186-xb)/20,0,1)*np.clip((yb-740)/30,0,1)
+        F=np.zeros_like(B); F[...,:3]=(26,24,25); F[...,3]=poly(B.shape,[(x,y+oy) for x,y in [(871, 632), (961, 642), (987, 674), (1002, 732), (995, 793), (1000, 858), (1004, 914), (903, 914)]],2)*255; over(B,F,0,0)
+        over(B,b,ox,oy); foot=ty+ly1*lk
     else:
         k,rim,ov={'sardhar':(.965,36,64),'rahimath':(1.10,34,70)}[n]; y0=ys.min()+rim; ty=h-ov-y0*k; lw=legs.shape[1]*k; cx={'sardhar':ox+519,'rahimath':ox+584}[n]
         L=legs.copy(); L[:y0,:,3]=0

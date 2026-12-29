@@ -1,26 +1,27 @@
 # Glowvai founder film
 
-69 s, 1080x1920, 30 fps. Final file: `glowvai-founder-story.mp4`.
+Telugu founder story, 1080x1920, 30 fps. Final file: `glowvai-founder-story.mp4`.
 
 | Folder | What it holds |
 | --- | --- |
-| `blender/` | Python (bpy) scripts for the 3D sets and props |
-| `assets/` | Rendered sets, founder cut-outs, textures, fonts, product images |
-| `src/film.*` | The film: scenes, type and camera, drawn as a function of time |
+| `src/script.json` | The Telugu narration, line by line. Every visual is timed from it |
+| `src/film.js`, `src/lib.js` | The film: scenes, type and camera, drawn as a function of time |
 | `src/audio.py`, `src/mix.py` | Original score, sound effects and final mix |
-| `audio/vo_lines.json` | 16 narration lines with start and end times |
+| `assets/app/` | Recordings of the app screens in `glowvai/*.html`, and earlier designs (`v/`) |
+| `blender/` | Python (bpy) scripts for the 3D sets and props |
 
 ## Rebuild
-Run from this folder, with Python 3 (numpy, scipy, soundfile, opencv), Node with Playwright, and ffmpeg.
+Run from `src/`, with Python 3 (numpy, scipy, soundfile, opencv), Node with Playwright, and ffmpeg.
 
-    (cd src && python3 audio.py && python3 mix.py)
+    python3 timeline.py && node shoot.js info
+    python3 audio.py && python3 mix.py
     mkdir -p /tmp/frames
-    for i in 0 1 2 3; do node src/shoot.js part $i 4 /tmp/frames & done; wait
-    python3 src/encode.py /tmp/frames glowvai-founder-story.mp4
+    for i in 0 1 2 3; do node shoot.js part $i 4 /tmp/frames & done; wait
+    cd .. && python3 src/encode.py /tmp/frames glowvai-founder-story.mp4
 
-## Add a voice
-Save recordings as `audio/vo/01.wav` … `16.wav`, matching `vo_lines.json` (or one
-69 s file as `audio/vo.wav`), then run `mix.py` and `encode.py`. Music ducks under the voice.
+## Add or change the voice
+Save one recording per line as `audio/vo/<id>.wav` (ids are in `src/script.json`: h1, h2, m1 ...)
+and rebuild. Scenes, captions, sound effects and music all move to fit the recordings.
 
 ## Change a face
 Add the new cut-out to `assets/raw/`, update that person's head outline and pivots in
@@ -29,4 +30,4 @@ Add the new cut-out to `assets/raw/`, update that person's head outline and pivo
 ## Credits
 - India map outlines: @svg-maps/india, CC BY 4.0
 - Fonts: SIL Open Font License, see `assets/fonts/OFL.txt`
-- Founder and product photos: glowvai.in
+- Founder photos: glowvai.in
