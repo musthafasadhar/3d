@@ -1,0 +1,22 @@
+from people import *
+W,H,S,out=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
+reset(W,H,S);lights(1.15,(0,0,0));cam((0,-12,.1),(0,0,-.42),4.35)
+sk='#A8683F';o,bv=head(sk,'#C4603F',1.04,.90,.98,.68);skm=mat('sk2',sk,.46,sss=.18,scale=.06);inn=mat('in','#8A4527',.6,sss=.2,scale=.05)
+for x in(-.70,.70):ear(skm,x,.03,1.08,inn)
+p,n=front(bv,0,-.02);sph(p+np.array([0,-.06,0]),(.155,.15,.135),mat('nose','#B06A44',.4,sss=.25,scale=.08))
+hm=hairmat('#17100d',.4,.3)
+eyes(bv,'round',look=(-.42,.16),x=.225,z=.20,r=.128)
+brows(bv,hm,z=.455,arch=.045,raise_=(.05,-.01),x0=.10,x1=.38,thick=.03)
+scalp(o,bv,26000,hm,.36,.058,2.6,line_z=.55,rad=.0052,seg=22,clumps=420,sides=.20,back=-.25,cl_t=.8)
+beard(o,16000,hm,.15)
+line(bv,[(x,-.40+.10*(x/.2)**2*.35+.03*(x/.2)) for x in np.linspace(-.17,.19,9)],.014,mat('lip','#6E2C1C',.5),.02)
+col='#2F78FF';m=torso(col,1.02,-1.18,skm)
+arm([(-.58,.0,-1.46),(-.98,-.10,-1.62),(-1.22,-.34,-1.86),(-1.24,-.66,-1.52),(-1.17,-.86,-1.0)],m,col,.215)
+arm([(.56,.0,-1.45),(.96,-.04,-1.62),(1.10,-.08,-2.05),(1.10,-.1,-2.8)],m,col,.23)
+# phone in the hand
+ph=mat('ph','#15181F',.25,coat=.8);bpy.ops.mesh.primitive_cube_add(size=1);q=bpy.context.object;q.scale=(.40,.045,.80);act(q);bpy.ops.object.transform_apply(scale=True);b=q.modifiers.new('b','BEVEL');b.width=.06 if 0 else .02;b.segments=5;smooth(q);q.data.materials.append(ph)
+q.location=(-1.14,-1.02,-.42);q.rotation_euler=(math.radians(-6),math.radians(-7),math.radians(-38))
+lens=mat('lens','#05070B',.05,coat=1)
+hand((-1.14,-.93,-.78),skm,(0,0,.3),[[(-1.26,-.95,-.80),(-1.37,-1.02,-.64),(-1.33,-1.10,-.50)],[(-1.00,-.92,-.82),(-.90,-1.05,-.70),(-.95,-1.13,-.62)],[(-1.00,-.92,-.72),(-.89,-1.05,-.58),(-.94,-1.13,-.50)],[(-1.0,-.92,-.62),(-.90,-1.04,-.46),(-.95,-1.13,-.39)]])
+tube([(x,-.60-.03*math.cos(x*8),-.385+.09*(x/.17)**2*.5) for x in np.linspace(-.14,.16,9)],.017,mat('lip2','#E58A78',.4),lambda t:.4+.6*math.sin(math.pi*t))
+render(out)
