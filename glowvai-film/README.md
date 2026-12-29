@@ -20,8 +20,9 @@ Run from `src/`, with Python 3 (numpy, scipy, soundfile, opencv), Node with Play
     cd .. && python3 src/encode.py /tmp/frames glowvai-founder-story.mp4
 
 ## Add or change the voice
-Save one recording per line as `audio/vo/<id>.wav` (ids are in `src/script.json`: h1, h2, m1 ...)
-and rebuild. Scenes, captions, sound effects and music all move to fit the recordings.
+Save recordings as `<line>_<sentence>_<take>.wav` (22.05 kHz mono; line ids are in `src/script.json`,
+sentences count from 0), then run `python3 voice.py <folder>` and rebuild. Scenes, captions, sound effects and music
+all move to fit the voice.
 
 ## Change a face
 Add the new cut-out to `assets/raw/`, update that person's head outline and pivots in
@@ -31,3 +32,5 @@ Add the new cut-out to `assets/raw/`, update that person's head outline and pivo
 - India map outlines: @svg-maps/india, CC BY 4.0
 - Fonts: SIL Open Font License, see `assets/fonts/OFL.txt`
 - Founder photos: glowvai.in
+
+Narration voice: Telugu male VITS model by SYSPIN (IISc Bengaluru), CC BY 4.0, pitch and speed adjusted.
