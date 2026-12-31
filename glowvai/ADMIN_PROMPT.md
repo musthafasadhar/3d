@@ -2,11 +2,11 @@
 
 File: `admin.html`. One self-contained page, no build step. All data in it is sample data.
 
-- Look: same as the app. Metropolis, blue #0050FF, white cards, 3D pictures, few words, 16px text, 44px taps.
-- Laptop: left menu with 9 items. Phone: bottom bar (Home, Orders, Map, Chats, All).
-- Every tool is at most two taps away, or found with "Find anything" (Ctrl K).
-- Every change shows a message with Undo.
+- Style: corporate CRM. Inter font, white and grey surfaces, #0050FF only for main buttons, links and the selected item. Simple line icons.
+- Menu: side menu in groups, an "All services" menu, and search (Ctrl K). On a phone: menu button and bottom shortcuts.
+- Pattern: every list has saved views, search, filter, sort, select, export and pages. Orders, customers, vendors, riders, products and refund claims open a full record page with details, actions, notes and history.
+- Most changes show a message with Undo and are written to the activity log.
 
-Pages: home, orders, map, chat, products, offers, banners, reviews, stores, riders, customers, students, team, sales, refunds, payouts, cash, push, installs, scans, email, referral, control, areas, activity, all.
+To convert: `S` holds the data (replace with your database), `N` is the menu, `L` defines each list, `REC` the record pages, `V` the other pages, `X`, `F` and `C` the actions (connect each to your API). Check sign in, roles and every action on the server. The sign in screen here is only a design.
 
-To convert: the `S` object holds the data (replace with your database), `V` draws each page, `X` and `F` are the actions (connect each to your API). Check the passcode and every action on the server. The lock screen here is only a design.
+Icons: Lucide (ISC licence). Font: Inter (SIL Open Font License).
