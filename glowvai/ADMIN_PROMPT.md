@@ -2,7 +2,9 @@
 
 File: `admin.html`. One self-contained page, no build step. All data in it is sample data.
 
-- Style: operations CRM. Navy side menu, white top bar, soft grey page, white panels with 8px corners. #0050FF for main buttons, links, routes and the selected item. Inter font, 13.5px text, 44px table rows, small status labels in green, amber, red and blue.
+- Style: compact enterprise tool. Dark top bar, white side menu, thin borders, 3px corners, no shadows on panels. Inter font, 13px text, 32px table rows, 28px buttons. Status is a small dot with plain text. #0050FF for actions, links, the selected item and chart data. Red only for late or a real problem.
+- Little text: numbers sit in one strip with only the change beside them. Hover a number or chart for the detail.
+- Visuals: line chart, column funnel, bars inside table cells, time left bars, target bars, heat map, rider trip timeline, live map. No pie charts, no sparkline cards, no coloured pills.
 - Menu: Operations, Vendors, Riders, Customers, Catalogue, Marketing, Analytics, Administration. Also an "All services" menu and search (Ctrl K). On a phone: menu button and bottom shortcuts.
 - Orders: board (New, Packing, Ready, Out for delivery) with drag and drop, or list with every status. Packing is a tick list per item.
 - Assigning: manual shows riders ranked with a reason. Automatic runs when an order is packed. Rules: nearest, fewest orders or best rating, distance limit, orders per rider, cash limit.
